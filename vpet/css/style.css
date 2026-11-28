@@ -326,3 +326,249 @@ body.sleeping .sleep-veil { opacity: 1; }
 }
 
 .coin-badge { background: #fff1bd; border-color: #d9ad36; color: #76530a; }
+
+body.zone-arvore {
+  background: linear-gradient(145deg, #dcebe2, #f5f2e8);
+}
+
+body.zone-arvore #app {
+  max-width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.tab-btn {
+  font-size: 9px;
+  padding: 12px 2px;
+}
+
+/* Aba dedicada da Árvore de Evoluções */
+.tree-tab-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #f5f2ea;
+}
+
+.tree-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #d8d2c5;
+  flex-shrink: 0;
+}
+
+.tree-toolbar-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: #273247;
+}
+
+.tree-toolbar-info span {
+  font-size: 10px;
+  color: #2f6f44;
+  font-weight: bold;
+}
+
+.tree-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.btn-tree-ctrl {
+  background: #f3f0e8;
+  border: 1px solid #c9d5c5;
+  color: #273247;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-tree-ctrl:hover {
+  background: #e2ede0;
+}
+
+.btn-tree-focus {
+  background: #dcebd7;
+  color: #294c30;
+}
+
+.tree-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 5px 10px;
+  background: #eae5d9;
+  border-bottom: 1px solid #d8d2c5;
+  font-size: 10px;
+  font-weight: bold;
+  color: #344054;
+  flex-shrink: 0;
+}
+
+.tree-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lg-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid #667085;
+}
+
+.lg-current { background: #fde68a; border-color: #d97706; }
+.lg-unlocked { background: #bbf7d0; border-color: #16a34a; }
+.lg-ready { background: #bae6fd; border-color: #0284c7; }
+.lg-locked { background: #e5e7eb; border-color: #9ca3af; }
+
+.tree-scroll {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  position: relative;
+  background-color: #f8f5ed;
+  background-image: radial-gradient(#cfc9ba 1px, transparent 1px);
+  background-size: 18px 18px;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+
+.tree-scroll.dragging {
+  cursor: grabbing;
+}
+
+.tree-stage {
+  position: relative;
+  transform-origin: 0 0;
+}
+
+.tree-svg-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.tree-branch {
+  fill: none;
+  stroke: #94a3b8;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tree-branch.branch-unlocked {
+  stroke: #16a34a;
+  stroke-width: 3;
+}
+
+.tree-branch.branch-next {
+  stroke: #0284c7;
+  stroke-width: 2.6;
+  stroke-dasharray: 6 3;
+}
+
+.tree-node-card {
+  position: absolute;
+  border-radius: 11px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  padding: 4px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tree-node-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.tree-node-card img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.tree-node-title {
+  font-size: 9px;
+  font-weight: bold;
+  color: #1f2937;
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-node-req {
+  font-size: 8px;
+  font-weight: bold;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.tree-node-card.st-current {
+  border-color: #d97706;
+  background: #fffbeb;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+}
+.tree-node-card.st-current .tree-node-req {
+  background: #fde68a;
+  color: #92400e;
+}
+
+.tree-node-card.st-unlocked {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+.tree-node-card.st-unlocked .tree-node-req {
+  background: #bbf7d0;
+  color: #166534;
+}
+
+.tree-node-card.st-ready {
+  border-color: #0284c7;
+  background: #f0f9ff;
+}
+.tree-node-card.st-ready .tree-node-req {
+  background: #bae6fd;
+  color: #075985;
+}
+
+.tree-node-card.st-locked {
+  background: #f3f4f6;
+  opacity: 0.85;
+}
+.tree-node-card.st-locked img {
+  filter: grayscale(85%) brightness(0.8);
+}

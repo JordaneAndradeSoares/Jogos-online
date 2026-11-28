@@ -30,7 +30,8 @@
       </div>
     </header>
 
-    <main class="main-stage">
+    <!-- Palco normal do Pet (abas Arena, Nutrição, Evolução, Repouso, Jogos) -->
+    <main id="main-stage" class="main-stage">
       <div class="creature-header">
         <span id="creature-stage-label" class="stage-tag">ESTÁGIO I</span>
         <h1 id="creature-name" class="creature-name">SLIME</h1>
@@ -45,12 +46,40 @@
       <div id="panel-content" class="panel-content"></div>
     </main>
 
+    <!-- Aba dedicada: ÁRVORE DE EVOLUÇÕES -->
+    <section id="tree-tab-view" class="tree-tab-view hidden">
+      <div class="tree-toolbar">
+        <div class="tree-toolbar-info">
+          <strong>ÁRVORE DE EVOLUÇÕES</strong>
+          <span id="tree-count-label">1 / 82 DESBLOQUEADAS</span>
+        </div>
+        <div class="tree-controls">
+          <button id="btn-tree-zoom-out" type="button" class="btn-tree-ctrl" title="Diminuir zoom">-</button>
+          <span id="tree-zoom-text">100%</span>
+          <button id="btn-tree-zoom-in" type="button" class="btn-tree-ctrl" title="Aumentar zoom">+</button>
+          <button id="btn-tree-center" type="button" class="btn-tree-ctrl btn-tree-focus" title="Centralizar criatura atual">ATUAL</button>
+        </div>
+      </div>
+
+      <div class="tree-legend">
+        <span><i class="lg-dot lg-current"></i> Atual</span>
+        <span><i class="lg-dot lg-unlocked"></i> Desbloqueada</span>
+        <span><i class="lg-dot lg-ready"></i> Pronta</span>
+        <span><i class="lg-dot lg-locked"></i> Bloqueada</span>
+      </div>
+
+      <div id="tree-scroll" class="tree-scroll">
+        <div id="tree-stage" class="tree-stage"></div>
+      </div>
+    </section>
+
     <div id="sleep-veil" class="sleep-veil"></div>
 
     <nav class="bottom-tabs">
       <button class="tab-btn active" data-tab="arena">ARENA</button>
-      <button class="tab-btn" data-tab="nutricao">NUTRICAO</button>
+      <button class="tab-btn" data-tab="nutricao">NUTRIÇÃO</button>
       <button class="tab-btn" data-tab="evolucao">EVOLUÇÃO</button>
+      <button class="tab-btn" data-tab="arvore">ÁRVORE</button>
       <button class="tab-btn" data-tab="repouso">REPOUSO</button>
       <button class="tab-btn" data-tab="minijogos">JOGOS</button>
     </nav>
