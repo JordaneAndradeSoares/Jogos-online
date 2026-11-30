@@ -112,7 +112,7 @@ function verificarLimiteMao(jogadorAtual) {
 }
 
 function comprarCarta(jogadorAtual) {
-    if (jogoEncerrado) return false;
+    if (jogoEncerrado || alvoDeEfeitoPendente) return false;
 
     if (jogadorAtual.deck.length === 0) {
         if (jogadorAtual === jogador) {
@@ -144,7 +144,7 @@ function distribuirMaoInicial(jogadorAtual) {
 
 function jogarCarta(jogadorAtual, carta) {
 
-    if (jogoEncerrado) {
+    if (jogoEncerrado || alvoDeEfeitoPendente) {
         return false;
     }
 
@@ -193,12 +193,14 @@ function jogarCarta(jogadorAtual, carta) {
 
     if (carta.tipo === "magia") {
         console.log(`${carta.nome} foi usada!`);
-        executarEfeitos(carta, jogadorAtual, "campo");
-        enviarParaCemiterio(carta, jogadorAtual);
-
-        mostrarCartas();
-        mostrarCampo();
-        atualizarInformacoes();
+        executarEfeitos(carta, jogadorAtual, "campo", () => {
+            // A magia só vai ao cemitério depois que todos os efeitos terminarem.
+            enviarParaCemiterio(carta, jogadorAtual);
+            mostrarCartas();
+            mostrarCampo();
+            atualizarInformacoes();
+            atualizarControlesCombate();
+        });
         return true;
     }
 
@@ -215,11 +217,12 @@ function jogarCarta(jogadorAtual, carta) {
     jogadorAtual.campo.push(carta);
 
     console.log(`${carta.nome} foi jogada!`);
-    executarEfeitos(carta, jogadorAtual, "campo");
-
-    mostrarCartas();
-    mostrarCampo();
-    atualizarInformacoes();
+    executarEfeitos(carta, jogadorAtual, "campo", () => {
+        mostrarCartas();
+        mostrarCampo();
+        atualizarInformacoes();
+        atualizarControlesCombate();
+    });
 
     return true;
 }
@@ -229,7 +232,7 @@ function jogarCarta(jogadorAtual, carta) {
 // --------------------------------------------------
 
 function iniciarTurno() {
-    if (jogoEncerrado) return;
+    if (jogoEncerrado || alvoDeEfeitoPendente) return;
 
     turno++;
     jogadorPassou = false;
@@ -260,7 +263,7 @@ function iniciarTurno() {
 }
 
 function encerrarTurno() {
-    if (jogoEncerrado || !vezDoJogador || jogadorPassou) return;
+    if (jogoEncerrado || alvoDeEfeitoPendente || !vezDoJogador || jogadorPassou) return;
     if (precisaDescartar) {
         console.log("Você precisa descartar uma carta primeiro!");
         return;
@@ -287,7 +290,7 @@ function encerrarTurno() {
 }
 
 function verificarPassagem() {
-    if (jogadorPassou && inimigoPassou && !jogoEncerrado) {
+    if (!alvoDeEfeitoPendente && jogadorPassou && inimigoPassou && !jogoEncerrado) {
         console.log("Os dois jogadores passaram. Começando nova rodada.");
         iniciarTurno();
     }

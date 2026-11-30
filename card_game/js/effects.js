@@ -2,18 +2,63 @@
 // SISTEMA DE EFEITOS E GATILHOS
 // --------------------------------------------------
 
-// Executa os efeitos de evento de uma carta: "campo" ou "cemiterio".
-function executarEfeitos(carta, jogadorAtual, gatilho) {
-    if (!carta || !Array.isArray(carta.efeitos)) return;
+// Guarda o efeito que está aguardando a escolha de um alvo.
+let alvoDeEfeitoPendente = null;
+let estadoBotaoEncerrarAntesDoAlvo = null;
 
-    carta.efeitos.forEach(efeito => {
-        if (efeito.gatilho !== gatilho) return;
-        executarAcaoEfeito(efeito, jogadorAtual, carta);
-    });
+// Executa os efeitos de evento de uma carta: "campo" ou "cemiterio".
+function executarEfeitos(carta, jogadorAtual, gatilho, aoConcluir = null) {
+    if (!carta || !Array.isArray(carta.efeitos)) {
+        if (aoConcluir) aoConcluir();
+        return;
+    }
+
+    const efeitos = carta.efeitos.filter(efeito => efeito.gatilho === gatilho);
+    executarFilaEfeitos(efeitos, jogadorAtual, carta, aoConcluir);
+}
+
+// Executa uma sequência de efeitos e pausa quando algum deles exige um alvo.
+function executarFilaEfeitos(efeitos, jogadorAtual, cartaFonte, aoConcluir = null) {
+    const fila = {
+        efeitos: [...efeitos],
+        indice: 0,
+        jogadorAtual,
+        cartaFonte,
+        aoConcluir
+    };
+
+    continuarFilaEfeitos(fila);
+}
+
+function continuarFilaEfeitos(fila) {
+    while (fila.indice < fila.efeitos.length && !jogoEncerrado) {
+        const efeito = fila.efeitos[fila.indice++];
+        executarAcaoEfeito(efeito, fila.jogadorAtual, fila.cartaFonte, fila);
+
+        // A fila só continua depois que o jogador escolher o alvo.
+        if (alvoDeEfeitoPendente) return;
+    }
+
+    if (!alvoDeEfeitoPendente && typeof fila.aoConcluir === "function") {
+        fila.aoConcluir();
+    }
+
+    liberarPausaSeNaoHouverAlvo();
+}
+
+function liberarPausaSeNaoHouverAlvo() {
+    if (alvoDeEfeitoPendente) return;
+
+    document.body.classList.remove("aguardando-alvo-efeito");
+
+    if (estadoBotaoEncerrarAntesDoAlvo !== null) {
+        botaoEncerrarTurno.disabled = estadoBotaoEncerrarAntesDoAlvo;
+        estadoBotaoEncerrarAntesDoAlvo = null;
+    }
 }
 
 // Executa a ação descrita pelo efeito.
-function executarAcaoEfeito(efeito, jogadorAtual, cartaFonte) {
+function executarAcaoEfeito(efeito, jogadorAtual, cartaFonte, filaAtual = null) {
     const quantidade = Number(efeito.quantidade || 1);
     const adversario = jogadorAtual === jogador ? inimigo : jogador;
 
@@ -41,25 +86,27 @@ function executarAcaoEfeito(efeito, jogadorAtual, cartaFonte) {
                 break;
             }
 
-            // O jogador escolhe pelo número exibido na lista.
-            let indice = 0;
             if (jogadorAtual === jogador) {
-                const opcoes = adversario.campo
-                    .map((c, i) => `${i + 1}. ${c.nome}`)
-                    .join("\n");
-                const resposta = prompt(`Escolha uma criatura inimiga:\n${opcoes}`);
-                if (resposta === null) break;
-                indice = Number(resposta) - 1;
-            } else {
-                // A IA destrói a criatura com menor defesa atual.
-                indice = adversario.campo.reduce((menor, atual, i, lista) =>
-                    obterDefesa(atual) < obterDefesa(lista[menor]) ? i : menor, 0);
-            }
+                if (estadoBotaoEncerrarAntesDoAlvo === null) {
+                    estadoBotaoEncerrarAntesDoAlvo = botaoEncerrarTurno.disabled;
+                }
 
-            if (!Number.isInteger(indice) || indice < 0 || indice >= adversario.campo.length) {
-                console.log("Escolha inválida. O efeito não foi executado.");
+                alvoDeEfeitoPendente = {
+                    cartaFonte,
+                    adversario,
+                    fila: filaAtual
+                };
+
+                document.body.classList.add("aguardando-alvo-efeito");
+                console.log("Escolha uma criatura inimiga clicando nela.");
+                mostrarCampo();
+                atualizarControlesCombate();
                 break;
             }
+
+            // A IA destrói a criatura com menor defesa atual.
+            const indice = adversario.campo.reduce((menor, atual, i, lista) =>
+                obterDefesa(atual) < obterDefesa(lista[menor]) ? i : menor, 0);
 
             const [destruida] = adversario.campo.splice(indice, 1);
             enviarParaCemiterio(destruida, adversario);
@@ -73,6 +120,39 @@ function executarAcaoEfeito(efeito, jogadorAtual, cartaFonte) {
     }
 
     atualizarInformacoes();
+}
+
+// Finaliza a escolha do alvo feita pelo jogador.
+function selecionarAlvoDeEfeito(carta, dono) {
+    if (!alvoDeEfeitoPendente) return false;
+
+    const pendente = alvoDeEfeitoPendente;
+
+    // Só aceita uma carta que ainda esteja no campo do adversário correto.
+    if (dono !== pendente.adversario || !dono.campo.includes(carta)) {
+        return true;
+    }
+
+    alvoDeEfeitoPendente = null;
+    document.body.classList.remove("aguardando-alvo-efeito");
+
+    const indice = dono.campo.indexOf(carta);
+    const [destruida] = dono.campo.splice(indice, 1);
+
+    enviarParaCemiterio(destruida, dono);
+    console.log(`${destruida.nome} foi destruída pelo efeito de ${pendente.cartaFonte.nome}.`);
+
+    // Retoma os próximos efeitos e a continuação da ação original.
+    if (pendente.fila) {
+        continuarFilaEfeitos(pendente.fila);
+    }
+
+    mostrarCampo();
+    mostrarCartas();
+    atualizarInformacoes();
+    atualizarControlesCombate();
+    liberarPausaSeNaoHouverAlvo();
+    return true;
 }
 
 // Envia qualquer carta ao cemitério e dispara seu gatilho.
@@ -117,7 +197,7 @@ function obterBonusAura(cartaAlvo, atributo) {
 
 // Ativa um efeito com gatilho "custo".
 function ativarEfeitoCusto(carta, jogadorAtual, indiceEfeito) {
-    if (jogoEncerrado || !jogadorAtual || !jogadorAtual.campo.includes(carta)) {
+    if (jogoEncerrado || alvoDeEfeitoPendente || !jogadorAtual || !jogadorAtual.campo.includes(carta)) {
         return false;
     }
 
@@ -147,10 +227,12 @@ function ativarEfeitoCusto(carta, jogadorAtual, indiceEfeito) {
     jogadorAtual.energia -= custoEfeito;
     console.log(`${carta.nome}: efeito ativado pagando ${custoEfeito} de energia.`);
 
-    executarAcaoEfeito(efeito, jogadorAtual, carta);
+    executarFilaEfeitos([efeito], jogadorAtual, carta, () => {
+        mostrarCampo();
+        mostrarCartas();
+        atualizarInformacoes();
+        atualizarControlesCombate();
+    });
 
-    mostrarCampo();
-    mostrarCartas();
-    atualizarInformacoes();
     return true;
 }

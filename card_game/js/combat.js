@@ -8,7 +8,7 @@
 
 function selecionarAtacante(carta) {
 
-    if (jogoEncerrado || !vezDoJogador) {
+    if (jogoEncerrado || alvoDeEfeitoPendente || !vezDoJogador) {
         return;
     }
 
@@ -93,7 +93,7 @@ function escolherBloqueiosIA(atacantes) {
 
 function selecionarAtacanteParaBloquear(carta) {
 
-    if (jogoEncerrado || faseCombate !== "bloqueioJogador") {
+    if (jogoEncerrado || alvoDeEfeitoPendente || faseCombate !== "bloqueioJogador") {
         return;
     }
 
@@ -118,7 +118,7 @@ function selecionarAtacanteParaBloquear(carta) {
 
 function selecionarBloqueador(carta) {
 
-    if (jogoEncerrado || faseCombate !== "bloqueioJogador") {
+    if (jogoEncerrado || alvoDeEfeitoPendente || faseCombate !== "bloqueioJogador") {
         return;
     }
 
@@ -191,7 +191,7 @@ function enviarDestruidasParaCemiterio(jogadorAtual) {
 
 function resolverCombate(atacantes, bloqueiosAtuais, atacanteEhJogador) {
 
-    if (jogoEncerrado) {
+    if (jogoEncerrado || alvoDeEfeitoPendente) {
         return;
     }
 
@@ -272,7 +272,7 @@ function resolverCombate(atacantes, bloqueiosAtuais, atacanteEhJogador) {
 
 function confirmarAtaquesJogador() {
 
-    if (jogoEncerrado || !vezDoJogador) {
+    if (jogoEncerrado || alvoDeEfeitoPendente || !vezDoJogador) {
         return;
     }
 
@@ -327,7 +327,7 @@ function confirmarAtaquesJogador() {
 
 function confirmarBloqueiosJogador() {
 
-    if (jogoEncerrado || faseCombate !== "bloqueioJogador") {
+    if (jogoEncerrado || alvoDeEfeitoPendente || faseCombate !== "bloqueioJogador") {
         return;
     }
 

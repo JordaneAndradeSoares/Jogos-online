@@ -54,7 +54,7 @@ function mostrarCartas() {
 
         elementoCarta.addEventListener("click", function() {
 
-            if (jogoEncerrado) {
+            if (jogoEncerrado || alvoDeEfeitoPendente) {
                 return;
             }
 
@@ -417,6 +417,8 @@ function mostrarCampo() {
 
         elementoCarta.addEventListener("click", function() {
 
+            if (alvoDeEfeitoPendente) return;
+
             if (faseCombate === "jogador") {
                 selecionarAtacante(carta);
 
@@ -439,6 +441,10 @@ function mostrarCampo() {
         if (carta.tipo === "terreno") elementoCarta.classList.add("carta-terreno");
 
         elementoCarta.dataset.instanciaId = carta.instanciaId;
+
+        if (alvoDeEfeitoPendente) {
+            elementoCarta.classList.add("carta-alvo-efeito");
+        }
 
         if (carta.tipo === "criatura") {
             if (carta.turnosAtordoada === 1) {
@@ -476,6 +482,11 @@ function mostrarCampo() {
         `;
 
         elementoCarta.addEventListener("click", function() {
+
+            if (alvoDeEfeitoPendente) {
+                selecionarAlvoDeEfeito(carta, inimigo);
+                return;
+            }
 
             if (faseCombate === "bloqueioJogador") {
                 selecionarAtacanteParaBloquear(carta);

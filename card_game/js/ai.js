@@ -8,6 +8,8 @@
 
 function executarJogadasIA() {
 
+    if (alvoDeEfeitoPendente) return;
+
     console.log("IA analisando suas cartas...");
 
     while (inimigo.energia > 0 && !jogoEncerrado) {
@@ -36,6 +38,8 @@ function executarJogadasIA() {
 }
 
 function executarAtaquesIA() {
+
+    if (alvoDeEfeitoPendente) return;
 
     atacantesInimigo = inimigo.campo.filter(
         carta => carta.tipo === "criatura" && !estaAtordoada(carta)
@@ -88,7 +92,7 @@ function executarAtaquesIA() {
 
 function turnoInimigo() {
 
-    if (jogoEncerrado) {
+    if (jogoEncerrado || alvoDeEfeitoPendente) {
         return;
     }
 
@@ -111,7 +115,7 @@ function turnoInimigo() {
 // A IA registra sua passagem. A rodada só avança quando os dois passaram.
 function finalizarTurnoIA() {
 
-    if (jogoEncerrado || inimigoPassou) {
+    if (jogoEncerrado || alvoDeEfeitoPendente || inimigoPassou) {
         return;
     }
 

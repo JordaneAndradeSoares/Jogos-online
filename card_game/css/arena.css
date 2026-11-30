@@ -145,3 +145,32 @@
     cursor: not-allowed;
     filter: grayscale(0.7);
 }
+
+
+/* Pausa as interações do jogo enquanto um efeito aguarda a escolha de alvo. */
+body.aguardando-alvo-efeito #cartas-do-jogador,
+body.aguardando-alvo-efeito #campo-do-jogador,
+body.aguardando-alvo-efeito #btn-encerrar-turno,
+body.aguardando-alvo-efeito #btn-acao-combate,
+body.aguardando-alvo-efeito #abrir-cemiterio-jogador,
+body.aguardando-alvo-efeito #abrir-cemiterio-inimigo {
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+body.aguardando-alvo-efeito button {
+    pointer-events: none;
+}
+
+body.aguardando-alvo-efeito #campo-do-inimigo .carta-alvo-efeito {
+    pointer-events: auto;
+    cursor: crosshair;
+    border-color: gold;
+    box-shadow: 0 0 14px gold;
+    animation: brilho-alvo-efeito 1s ease-in-out infinite alternate;
+}
+
+@keyframes brilho-alvo-efeito {
+    from { box-shadow: 0 0 5px gold; }
+    to { box-shadow: 0 0 18px gold; }
+}

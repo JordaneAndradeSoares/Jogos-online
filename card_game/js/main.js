@@ -179,6 +179,14 @@ function verificarFimDeJogo() {
 
 function atualizarControlesCombate() {
 
+    if (alvoDeEfeitoPendente) {
+        statusCombate.textContent = "Escolha uma criatura inimiga para concluir o efeito.";
+        informacoesBloqueio.textContent = "A partida está pausada até a escolha do alvo.";
+        botaoAcaoCombate.disabled = true;
+        botaoEncerrarTurno.disabled = true;
+        return;
+    }
+
     if (jogoEncerrado) {
 
         statusCombate.textContent = "Partida encerrada.";
@@ -226,7 +234,7 @@ function atualizarControlesCombate() {
 
 function confirmarAcaoCombate() {
 
-    if (jogoEncerrado) {
+    if (jogoEncerrado || alvoDeEfeitoPendente) {
         return;
     }
 
