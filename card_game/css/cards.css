@@ -1,535 +1,325 @@
-.card {
-position: relative;
-width: 120px;
-height: 180px;
-background: white;
-border: 4px solid black;
-box-sizing: border-box;
-display: flex;
-flex-direction: column;
-padding: 4px;
-gap: 4px;
-color: black;
-font-family: sans-serif;
-user-select: none;
-flex-shrink: 0;
-box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-transition: transform 0.2s;
-}
+/* Estilos das cartas na mão, no campo e nos cemitérios. */
 
-.card:hover { transform: translateY(-5px); }
-
-.card.face-down {
-background: linear-gradient(135deg, #2c3e50, #3498db);
-border: 2px solid #fff;
-}
-
-.card-top-section {
-position: relative;
-border: 3px solid black;
-height: 24px;
-display: flex;
-align-items: center;
-padding-left: 4px;
-font-weight: bold;
-font-size: 11px;
-background: white;
-}
-
-.card-cost-circle {
-position: absolute;
-right: -10px;
-top: -10px;
-width: 26px;
-height: 26px;
-border-radius: 50%;
-border: 3px solid red;
-background: white;
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: bold;
-font-size: 12px;
-z-index: 2;
-}
-
-.card-img-box {
-flex: 1;
-border: 3px solid black;
-overflow: hidden;
-background: #eee;
-}
-
-.card-img-box img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-}
-
-.card-bottom-section {
-position: relative;
-height: 60px;
-border: 3px solid black;
-padding: 4px;
-font-size: 9px;
-background: white;
-overflow: hidden;
-box-sizing: border-box;
-}
-
-.card-description {
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    box-sizing: border-box;
-    padding: 0 24px 18px 0;
-    line-height: 1.2;
-    scrollbar-width: thin;
-}
-
-.card-description::-webkit-scrollbar {
-    width: 5px;
-}
-
-.card-description::-webkit-scrollbar-thumb {
-    background: #777;
-    border-radius: 5px;
-}
-
-.card-description::-webkit-scrollbar-track {
-    background: #eee;
-}
-
-/* Destaque das cartas que podem ser invocadas/jogadas neste momento. */
-.card.summon-available {
-    outline: 4px solid #00b894;
-    outline-offset: 3px;
-    box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.22), 0 0 16px rgba(0, 184, 148, 0.65);
-}
-
-.card.summon-available::after {
-    position: absolute;
-    left: 50%;
-    bottom: -22px;
-    transform: translateX(-50%);
-    background: #00b894;
+/* Cartas no campo */
+.carta-campo {
+    background-color: #252525;
+    border: 2px solid lightskyblue;
+    border-radius: 10px;
+    padding: 8px;
     color: white;
-    font-size: 8px;
-    font-weight: 900;
-    padding: 3px 6px;
-    border-radius: 4px;
-    white-space: nowrap;
-    z-index: 30;
-    pointer-events: none;
+    min-width: 0;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.2s, border-color 0.2s;
 }
 
-
-.card-stats-box {
-position: absolute;
-right: -6px;
-bottom: -6px;
-border: 3px solid black;
-background: white;
-padding: 2px 6px;
-font-weight: bold;
-font-size: 12px;
-z-index: 2;
+/* Imagens das criaturas no campo */
+.carta-campo img {
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
 }
 
-.controls {
-display: flex;
-flex-direction: column;
-gap: 10px;
-width: 100%;
+/* Nome das criaturas no campo */
+.carta-campo h3 {
+    color: aqua;
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-.action-btn {
-width: 100%;
-padding: 10px;
-background: #0984e3;
-color: white;
-border: none;
-border-radius: 6px;
-cursor: pointer;
-font-weight: bold;
-text-align: center;
+/* Informações das criaturas no campo */
+.carta-campo p {
+    font-size: 12px;
 }
 
-.action-btn:hover { opacity: 0.9; }
-
-.modal {
-display: none;
-position: fixed;
-top: 0; left: 0; width: 100%; height: 100%;
-background: rgba(0,0,0,0.7);
-justify-content: center;
-align-items: center;
-flex-direction: column;
-gap: 15px;
-z-index: 10000;
+/* Cemitérios */
+.cemiterio {
+    width: 150px;
+    min-width: 150px;
+    height: fit-content;
+    min-height: 40px;
+    background: #333;
+    border: 2px dashed lightskyblue;
+    border-radius: 8px;
+    padding: 8px;
+    box-sizing: border-box;
+    margin-top: 15px;
+    color: lightskyblue;
 }
 
-.modal-content {
-display: flex;
-gap: 10px;
+/* Título clicável do cemitério */
+.cemiterio summary {
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px 4px;
+    list-style: none;
+    overflow-wrap: anywhere;
 }
 
-.gy-modal-content {
-display: flex;
-flex-wrap: wrap;
-gap: 10px;
-max-width: 500px;
-max-height: 60vh;
-overflow-y: auto;
-justify-content: center;
-background: rgba(0,0,0,0.5);
-padding: 15px;
-border-radius: 8px;
+/* Remove o marcador padrão */
+.cemiterio summary::-webkit-details-marker {
+    display: none;
 }
 
-.stats-table {
-display: flex;
-flex-direction: column;
-gap: 3px;
-font-size: 12px;
+/* Indicador de cemitério fechado */
+.cemiterio summary::after {
+    content: " ▼";
 }
 
-.stat-row {
-display: flex;
-justify-content: space-between;
-gap: 15px;
-align-items: center;
+/* Indicador de cemitério aberto */
+.cemiterio[open] summary::after {
+    content: " ▲";
 }
 
-.header-row {
-font-weight: bold;
-color: #b2bec3;
-border-bottom: 1px solid #636e72;
-padding-bottom: 2px;
-margin-bottom: 2px;
-}
-
-.p1-col {
-color: #00b894;
-text-align: right;
-min-width: 65px;
-font-weight: bold;
-}
-
-.p2-col {
-color: #d63031;
-text-align: left;
-min-width: 65px;
-font-weight: bold;
-}
-
-.label-col {
-text-align: center;
-color: #dfe6e9;
-min-width: 55px;
-}
-
-/* Conteúdo verdadeiro da carta oculta do jogador */
-.card-real-content {
-display: none;
-width: 100%;
-height: 100%;
-}
-
-.card.own-face-down:hover .card-hidden-content {
-display: none;
-}
-
-.card.own-face-down:hover .card-real-content {
-display: flex;
-flex-direction: column;
-width: 100%;
-height: 100%;
-}
-
-.card.own-face-down:hover {
-background: white;
-border: 4px solid black;
-color: black;
-}
-
-.card-real-content .card-top-section,
-.card-real-content .card-img-box,
-.card-real-content .card-bottom-section {
-flex-shrink: 0;
-}
-
-.card-real-content .card-img-box {
-flex: 1;
-}
-
-.stat-up {
-color: #18a558;
-font-weight: 700;
-}
-
-.stat-down {
-color: #d62828;
-font-weight: 700;
-}
-
-.card-energy-values {
-position: absolute;
-right: -10px;
-top: -10px;
-display: flex;
-flex-direction: column;
-gap: 4px;
-z-index: 2;
-}
-
-.card-energy-values .card-cost-circle,
-.card-generation-circle {
-position: relative;
-right: auto;
-top: auto;
-width: 26px;
-height: 26px;
-border-radius: 50%;
-border: 3px solid black;
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: bold;
-font-size: 12px;
-background: white;
-}
-
-.card-energy-values .card-cost-circle {
-border-color: red !important;
-color: black !important;
-}
-
-.card-generation-circle {
-border-color: blue !important;
-color: black !important;
-}
-
-.card-energy-values .card-cost-circle {
-border: 3px solid red !important;
-background: white !important;
-color: black !important;
-}
-
-.card-energy-values .card-generation-circle {
-border: 3px solid blue !important;
-background: white !important;
-color: black !important;
-}
-
-/* Texto de atordoamento sobre a imagem da própria carta */
-.stunned-label {
-position: absolute;
-left: 50%;
-top: 32%;
-transform: translate(-50%, -50%);
-width: 92%;
-text-align: center;
-color: #8e44ad;
-font-size: 15px;
-font-weight: 900;
-letter-spacing: 1px;
-text-transform: uppercase;
-text-shadow:
-1px 1px 2px #ffffff,
--1px -1px 2px #ffffff,
-0 0 4px rgba(255, 255, 255, 0.95);
-z-index: 20;
-pointer-events: none;
-}
-
-/* 
-   MONTAGEM DE DECK
-   Usa o mesmo visual das cartas durante a partida.
-*/
-
-.deck-builder-card-wrap {
+/* Área das cartas do cemitério */
+.cartas-cemiterio {
     display: flex;
     flex-direction: column;
     align-items: center;
-
-    /*
-     * A carta visual pode ultrapassar ligeiramente sua
-     * caixa de 180px por causa dos elementos internos.
-     * Reservamos espaço suficiente antes dos controles.
-     */
-    min-width: 124px;
-    min-height: 285px;
-
-    position: relative;
-}
-
-.deck-builder-card-preview {
-    width: 120px;
-
-    /*
-     * Espaço reservado para a carta inteira + eventual
-     * overflow visual dos elementos internos.
-     */
-    height: 235px;
-    flex: 0 0 235px;
-
-    position: relative;
-    z-index: 1;
-}
-
-/* A carta mantém exatamente o tamanho visual usado no jogo. */
-.deck-builder-card-preview .card {
-    width: 120px;
-    height: 180px;
-
-    cursor: default;
-
-    /*
-     * Impede que o hover da carta mova a carta sobre os
-     * controles.
-     */
-    transform: none !important;
-}
-
-/* Nunca aplicar o deslocamento padrão do .card:hover na montagem. */
-.deck-builder-card-preview .card:hover {
-    transform: none !important;
-}
-
-/*
- * Os controles ficam DEPOIS da área reservada para a carta.
- * Assim nunca ficam sobre a carta, mesmo que algum conteúdo
- * interno ultrapasse os 180px.
- */
-.deck-builder-controls {
-    width: 120px;
-    height: 40px;
-
-    flex: 0 0 40px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 6px;
-
-    position: relative;
-    z-index: 100;
-
-    margin-top: 0;
-}
-
-/* Botões − e + */
-.deck-builder-controls .action-btn {
-    width: 32px;
-    height: 32px;
-
-    padding: 0;
-
-    font-size: 18px;
-    line-height: 32px;
-
-    flex: 0 0 32px;
-}
-
-/* Contador 0/3 */
-.deck-builder-card-count {
-    min-width: 38px;
-
-    text-align: center;
-
-    font-weight: bold;
-    color: white;
-
-    line-height: 32px;
-}
-
-/*
- * Garante que cada linha do grid tenha espaço suficiente
- * para carta + controles.
- */
-#deck-builder-cards {
-    align-items: start;
-    row-gap: 20px;
-}
-
-
-/* ==========================================================
-   DESCRIÇÃO DA CARTA: texto curto na carta + popup ao passar
-   o mouse sobre a área da descrição.
-   ========================================================== */
-.card-bottom-section {
-    overflow: visible;
-}
-
-.card-description {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    box-sizing: border-box;
-    padding: 0 24px 2px 0;
-    line-height: 1.2;
-}
-
-.card-description-text {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    line-height: inherit;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    cursor: help;
-}
-
-.card-description:hover::after {
-    content: attr(data-description);
-    position: absolute;
-    left: 0;
-    bottom: calc(100% + 7px);
-    width: 230px;
-    max-height: 150px;
+    gap: 8px;
+    margin-top: 10px;
+    max-height: 350px;
     overflow-y: auto;
     overflow-x: hidden;
+}
+
+/* Cartas dentro do cemitério */
+.cartas-cemiterio .carta-campo {
+    width: 100%;
+    opacity: 0.65;
+    filter: grayscale(70%);
+}
+
+/* Mão do jogador */
+#mao-do-jogador {
+    position: relative;
+    z-index: 5;
+    padding: 0 20px 20px;
+    margin-top: -135px;
+}
+
+/* Cartas alinhadas em um leque discreto e centralizado */
+#cartas-do-jogador {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: 100%;
+    max-width: 1000px;
+    min-height: 250px;
+    margin: 0 auto;
+    padding: 58px 24px 24px;
     box-sizing: border-box;
-    padding: 9px 10px;
-    background: #07101e;
+    overflow: visible;
+    position: relative;
+}
+
+/* Aparência das cartas */
+.carta {
+    background-color: #252525;
+    border: 2px solid aqua;
+    border-radius: 8px;
+
+    width: 100px;
+    height: 300px;
+    min-width: 0;
+
+    padding: 7px;
+    box-sizing: border-box;
+    color: white;
+    cursor: pointer;
+    position: relative;
+
+    flex: 0 0 100px;
+    margin-left: -34px;
+
+    transform-origin: bottom center;
+    transition:
+        transform 0.22s ease,
+        margin 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+/* Imagem das cartas na mão */
+#cartas-do-jogador .carta img {
+    width: 100%;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+#cartas-do-jogador .carta:first-child {
+    margin-left: 0;
+}
+
+/* Criaturas selecionadas para atacar */
+.carta-atacante-selecionada {
+    border: 3px solid #00bfff;
+    box-shadow:
+        0 0 10px #00bfff,
+        0 0 22px #00bfff;
+}
+
+/* Criatura selecionada como atacante da IA */
+.carta-alvo-ataque {
+    border: 3px solid #ff9900;
+    box-shadow:
+        0 0 10px #ff9900,
+        0 0 22px #ff9900;
+}
+
+/* Criaturas escolhidas como bloqueadoras */
+.carta-bloqueadora-selecionada {
+    border: 3px solid #c084fc;
+    box-shadow:
+        0 0 10px #c084fc,
+        0 0 22px #c084fc;
+}
+
+/* Criaturas que podem ser selecionadas */
+.carta-selecionavel {
+    cursor: pointer;
+}
+
+.carta-selecionavel:hover {
+    border-color: white;
+}
+
+/* Leque calculado pelo JavaScript para manter a mão simétrica com qualquer quantidade de cartas. */
+#cartas-do-jogador .carta {
+    transform: rotate(var(--inclinacao-leque, 0deg))
+        translateY(var(--deslocamento-leque, 0px));
+}
+
+/* O estado de descarte mantém a mesma disposição do leque */
+#cartas-do-jogador .carta-descartar {
+    border-color: #ff5555;
+}
+
+/* A carta sob o cursor sobe e fica à frente das demais */
+#cartas-do-jogador .carta:hover {
+    transform: translateY(-28px) rotate(0deg) scale(1.06);
+    z-index: 30;
+    margin-left: -12px;
+    margin-right: 12px;
+}
+
+#cartas-do-jogador .carta {
+    width: 100px;
+    flex: 0 0 100px;
+    margin-left: -34px;
+}
+
+/* Atributos de ataque e defesa das cartas */
+.atributos-carta {
+    font-size: 18px;
+    font-weight: bold;
+    color: aqua;
+    text-align: center;
+    margin: 8px 0;
+}
+
+/* Cartas dentro do popup */
+#cartas-popup-cemiterio {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Cartas visualizadas no popup */
+#cartas-popup-cemiterio .carta-campo {
+    width: 150px;
+    min-height: 180px;
+    opacity: 1;
+    filter: none;
+}
+
+/* Cartas que podem ser jogadas */
+.carta-jogavel {
+    border: 2px solid #00ff66;
+    box-shadow:
+        0 0 8px #00ff66,
+        0 0 18px rgba(0, 255, 102, 0.7);
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, border 0.2s ease;
+}
+
+/* Destaque ao passar o mouse */
+.carta-jogavel:hover {
+    box-shadow:
+        0 0 12px #00ff66,
+        0 0 28px rgba(0, 255, 102, 0.9);
+    transform: translateY(-5px);
+}
+
+/* Criaturas atordoadas com mais de 1 turno restante ficam vermelhas. */
+.carta-atordoada {
+    border: 2px solid #ff2222 !important;
+    box-shadow:
+        0 0 8px #ff2222,
+        0 0 18px rgba(255, 34, 34, 0.8);
+    filter: brightness(0.85);
+}
+
+/* Criaturas que vão se desatordoar no próximo turno ficam laranjas. */
+.carta-atordoada-proximo-turno {
+    border: 2px solid #ff9800 !important;
+    box-shadow:
+        0 0 8px #ff9800,
+        0 0 18px rgba(255, 152, 0, 0.8);
+    filter: brightness(0.9);
+}
+
+/* Efeitos aparecem somente quando o mouse passa sobre a carta. */
+.carta,
+.carta-campo {
+    position: relative;
+}
+
+.carta:hover,
+.carta-campo:hover {
+    z-index: 100;
+}
+
+.tooltip-efeitos {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%);
+    width: 220px;
+    max-width:  min(220px, 80vw);
+    padding: 10px;
+    box-sizing: border-box;
+    background: #171717;
     color: #fff;
-    border: 2px solid #00b894;
-    border-radius: 6px;
-    box-shadow: 0 5px 18px rgba(0,0,0,.55);
-    font-size: 11px;
-    line-height: 1.35;
-    font-weight: normal;
+    border: 1px solid #d6b45b;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: left;
     white-space: normal;
     overflow-wrap: anywhere;
-    z-index: 5000;
+    z-index: 1000;
     pointer-events: none;
 }
 
-.card-description:hover::before {
-    content: '';
-    position: absolute;
-    left: 14px;
-    bottom: calc(100% + 2px);
-    width: 8px;
-    height: 8px;
-    background: #07101e;
-    border-right: 2px solid #00b894;
-    border-bottom: 2px solid #00b894;
-    transform: rotate(45deg);
-    z-index: 5001;
-    pointer-events: none;
+.carta:hover .tooltip-efeitos,
+.carta-campo:hover .tooltip-efeitos {
+    display: block;
 }
 
-@media (max-width: 900px) and (orientation: landscape) {
-    .card-description:hover::after {
-        width: 190px;
-        max-height: 120px;
-        font-size: 9px;
-    }
+
+/* Terrenos são permanentes defensivos e não possuem ataque. */
+.carta-campo.carta-terreno {
+    border-color: #c9a45c;
 }

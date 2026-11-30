@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini TCG</title>
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/arena.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Tela de montagem do baralho: aparece antes da partida. -->
+    <section id="tela-montagem-deck">
+        <div class="painel-montagem-deck">
+            <header class="cabecalho-montagem-deck">
+                <h1>Monte seu baralho</h1>
+                <p>Escolha 40 cartas. Você pode usar até 3 cópias de cada carta.</p>
+            </header>
+
+            <div class="abas-montagem-deck">
+                <button type="button" class="aba-deck-ativa" data-tipo-deck="todos">Todas</button>
+                <button type="button" data-tipo-deck="criatura">Criaturas</button>
+                <button type="button" data-tipo-deck="terreno">Terrenos</button>
+                <button type="button" data-tipo-deck="magia">Magias</button>
+            </div>
+
+            <div class="corpo-montagem-deck">
+                <section class="selecao-cartas-deck">
+                    <input id="busca-cartas-deck" type="search" placeholder="Pesquisar carta pelo nome..." autocomplete="off">
+                    <div id="catalogo-montagem-deck"></div>
+                </section>
+
+                <aside class="resumo-deck">
+                    <h2>Seu baralho</h2>
+                    <strong id="contador-deck">0/40 cartas</strong>
+
+                    <div id="lista-deck-selecionado"></div>
+
+                    <button type="button" id="btn-deck-aleatorio">
+                        Escolher 40 cartas aleatoriamente
+                    </button>
+
+                    <button type="button" id="btn-limpar-deck">
+                        Limpar seleção
+                    </button>
+
+                    <button type="button" id="btn-iniciar-com-deck" disabled>
+                        Escolha mais 40 cartas
+                    </button>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <div id="layout-jogo">
+
+            <!-- Painel lateral esquerdo -->
+            <aside id="painel-lateral">
+
+                <section id="informacoes-jogo">
+                    <h2>Informações</h2>
+
+                    <p id="mostrador-turno">Turno: 1</p>
+
+                    <p id="informacoes-baralho"></p>
+
+                    <button type="button" id="btn-encerrar-turno">
+                        Passar turno
+                    </button>
+                </section>
+
+                <section id="controles-combate">
+                    <h2>Combate</h2>
+
+                    <p id="status-combate">
+                        Selecione suas criaturas para atacar.
+                    </p>
+
+                    <p id="informacoes-bloqueio"></p>
+
+                    <button type="button" id="btn-acao-combate">
+                        Confirmar ataques
+                    </button>
+                </section>
+
+            </aside>
+
+            <!-- Conteúdo central -->
+            <div id="conteudo-jogo">
+
+                <section id="area-de-jogo">
+
+                    <!-- Campo de batalha -->
+                    <section id="campo-de-batalha">
+
+                        <div class="container">
+
+                            <!-- Campo do inimigo -->
+                            <section id="jogador-inimigo">
+
+                                <h2>Inimigo</h2>
+
+                                <div class="area-campo-cemiterio">
+
+                                    <div id="campo-do-inimigo"></div>
+
+                                    <button type="button"
+                                        class="botao-cemiterio"
+                                        id="abrir-cemiterio-inimigo">
+                                        Cemitério do Inimigo
+                                    </button>
+
+                                </div>
+
+                            </section>
+
+                            <!-- Campo do jogador -->
+                            <section id="jogador">
+
+                                <h2>Jogador</h2>
+
+                                <div class="area-campo-cemiterio">
+
+                                    <div id="campo-do-jogador"></div>
+
+                                    <button type="button"
+                                        class="botao-cemiterio"
+                                        id="abrir-cemiterio-jogador">
+                                        Seu Cemitério
+                                    </button>
+
+                                </div>
+
+                            </section>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Mão do jogador -->
+                    <section id="mao-do-jogador">
+
+                        <div id="cartas-do-jogador"></div>
+
+                    </section>
+
+                    <!-- Setas de combate -->
+                    <svg id="setas-combate"></svg>
+
+                </section>
+
+            </div>
+
+            <!-- Painel lateral direito -->
+            <aside id="painel-lateral-direita">
+
+                <section id="informacoes-inimigo">
+
+                    <h2>Inimigo</h2>
+
+                    <div class="informacoes-jogador">
+
+                        <p>
+                          <span id="vida-inimigo">20</span>
+                        </p>
+
+                        <p>
+                          <span id="energia-inimigo">2/2</span>
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <section id="informacoes-jogador">
+
+                    <h2>Jogador</h2>
+
+                    <div class="informacoes-jogador">
+
+                        <p>
+                            <span id="vida-jogador">20</span>
+                        </p>
+
+                        <p>
+                            <span id="energia-jogador">2/2</span>
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- Popup dos cemitérios -->
+    <div id="popup-cemiterio" class="popup-cemiterio">
+
+        <div class="conteudo-popup-cemiterio">
+
+            <button type="button"
+                id="fechar-popup-cemiterio"
+                class="fechar-popup">
+                X
+            </button>
+
+            <h2 id="titulo-popup-cemiterio">
+                Cemitério
+            </h2>
+
+            <div id="cartas-popup-cemiterio"></div>
+
+        </div>
+
+    </div>
+
+    <!-- Tela de vitória ou derrota -->
+    <div id="tela-final">
+
+        <div id="painel-final">
+
+            <h1 id="titulo-final">VITÓRIA!</h1>
+
+            <p id="mensagem-final"></p>
+
+            <button type="button" id="btn-jogar-novamente">
+                Jogar novamente
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Arquivos JavaScript -->
+    <script src="js/cards.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/arena.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
