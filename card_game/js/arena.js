@@ -6,6 +6,14 @@
 // EXIBIR CARTAS NA MÃO
 // --------------------------------------------------
 
+function criarEspacosDoCampo(campo) {
+    for (let i = 0; i < 6; i++) {
+        const espaco = document.createElement("div");
+        espaco.classList.add("espaco-carta-campo");
+        campo.appendChild(espaco);
+    }
+}
+
 function mostrarCartas() {
 
     maoJogador.innerHTML = "";
@@ -309,6 +317,10 @@ function mostrarCampo() {
     campoJogador.innerHTML = "";
     campoInimigo.innerHTML = "";
 
+    // Cria os seis espaços disponíveis em cada campo.
+    criarEspacosDoCampo(campoJogador);
+    criarEspacosDoCampo(campoInimigo);
+
     // Criaturas do jogador
     jogador.campo.forEach(carta => {
 
@@ -413,7 +425,9 @@ function mostrarCampo() {
             }
         });
 
-        campoJogador.appendChild(elementoCarta);
+        // Coloca a carta no espaço correspondente.
+        const indiceEspaco = jogador.campo.indexOf(carta);
+        campoJogador.children[indiceEspaco].appendChild(elementoCarta);
     });
 
     // Criaturas do inimigo
@@ -468,7 +482,9 @@ function mostrarCampo() {
             }
         });
 
-        campoInimigo.appendChild(elementoCarta);
+        // Coloca a carta no espaço correspondente.
+        const indiceEspaco = inimigo.campo.indexOf(carta);
+        campoInimigo.children[indiceEspaco].appendChild(elementoCarta);
     });
 
     desenharSetasCombate();

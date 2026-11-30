@@ -304,7 +304,7 @@ button:disabled {
     }
 
     #mao-do-jogador {
-        margin-top: -60px;
+        margin-top: -300px;
     }
 
     #mao-do-jogador {
@@ -324,7 +324,7 @@ button:disabled {
     #cartas-do-jogador .carta {
         width: 125px;
         flex: 0 0 125px;
-        margin-left: -38px;
+        margin-left: -200px;
     }
 
     #cartas-do-jogador .carta:first-child {
@@ -432,6 +432,7 @@ button:disabled {
 
 .painel-montagem-deck {
     width: min(1400px, 100%);
+    height: calc(100vh - 48px);
     max-height: calc(100vh - 48px);
     display: flex;
     flex-direction: column;
@@ -442,6 +443,7 @@ button:disabled {
     border-radius: 16px;
     background: #171d22;
     box-shadow: 0 0 28px rgba(0, 255, 255, 0.18);
+    overflow: hidden;
 }
 
 .cabecalho-montagem-deck h1 { margin: 0 0 8px; color: aqua; }
@@ -457,9 +459,18 @@ button:disabled {
     gap: 18px;
     min-height: 0;
     flex: 1;
+    overflow: hidden;
 }
 
-.selecao-cartas-deck { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.selecao-cartas-deck {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+}
+
 #busca-cartas-deck {
     width: 100%; padding: 12px; box-sizing: border-box; border: 1px solid #66818a;
     border-radius: 8px; background: #0e151a; color: white; font-size: 15px;
@@ -468,10 +479,19 @@ button:disabled {
 #catalogo-montagem-deck {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
     gap: 10px;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
     overflow-y: auto;
-    padding: 4px 8px 4px 4px;
-    min-height: 280px;
+    overflow-x: hidden;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #40535d;
+    border-radius: 10px;
+    background: #10171c;
 }
 
 .item-catalogo-deck {
@@ -504,9 +524,37 @@ button:disabled {
 #btn-iniciar-com-deck { background: #00a86b; color: white; min-height: 44px; }
 
 @media (max-width: 850px) {
-    #tela-montagem-deck { padding: 10px; align-items: flex-start; }
-    .painel-montagem-deck { max-height: none; padding: 14px; }
-    .corpo-montagem-deck { grid-template-columns: 1fr; }
-    #catalogo-montagem-deck { max-height: 48vh; }
-    .resumo-deck { min-height: 230px; }
+    #tela-montagem-deck {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .painel-montagem-deck {
+        height: auto;
+        max-height: none;
+        min-height: calc(100vh - 20px);
+        padding: 14px;
+    }
+
+    .corpo-montagem-deck {
+        grid-template-columns: 1fr;
+        overflow: visible;
+    }
+
+    .selecao-cartas-deck {
+        min-height: 0;
+        overflow: visible;
+    }
+
+    #catalogo-montagem-deck {
+        height: 55vh;
+        min-height: 220px;
+        flex: none;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .resumo-deck {
+        min-height: 230px;
+    }
 }
