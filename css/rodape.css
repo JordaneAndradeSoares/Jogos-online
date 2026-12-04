@@ -1,0 +1,141 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background-color: transparent;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+
+.faixa-rodape {
+    width: 100%;
+    flex: 1;
+    margin: 0;
+    padding: 40px 20px 60px;
+    background-color: #040914;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.cta-card {
+    background: linear-gradient(
+        135deg,
+        #1565c0 0%,
+        #0b1f3a 50%,
+        #050b18 100%
+    );
+    margin: 0 auto;
+    padding: 50px 60px;
+    border-radius: 20px;
+    color: #ffffff;
+    max-width: 900px;
+    width: 90%;
+    border: 2px solid #1565c0;
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(0, 229, 255, 0.15);
+}
+
+.cta-card h3 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 35px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow:
+        0 0 5px #00e5ff,
+        0 0 15px rgba(0, 229, 255, 0.6);
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: #ffffff;
+    transition: 0.3s;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid rgba(21, 101, 192, 0.5);
+    border-radius: 10px;
+    background: rgba(5, 11, 24, 0.45);
+}
+
+.contact-item:hover {
+    color: #ffffff;
+    border-color: #00e5ff;
+    background: rgba(21, 101, 192, 0.35);
+    box-shadow:
+        0 0 10px rgba(0, 229, 255, 0.4),
+        0 0 20px rgba(0, 229, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+.icone {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 8px;
+}
+
+.texto-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.nome-site {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .faixa-rodape {
+        padding: 30px 10px 45px;
+    }
+
+    .cta-card {
+        margin: 0 auto;
+        padding: 30px 20px;
+        width: 100%;
+    }
+
+    .cta-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .contact-info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .contact-item {
+        font-size: 1rem;
+    }
+
+    .contact-item:hover {
+        transform: none;
+    }
+}
