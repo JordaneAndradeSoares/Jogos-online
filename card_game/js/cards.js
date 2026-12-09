@@ -11,7 +11,7 @@ window.cartas = [
         defesa: 1,
         ataque: 1,
         custo: 1,
-        imagem: "imagens/cards/criaturas/1.png",
+        imagem: "imagens/criaturas/1.png",
         descricao: "Jogar: compre 1 carta. Aura: esta criatura recebe +1/+1.",
         efeitos: [
             { gatilho: "campo", acao: "comprarCarta", quantidade: 1 },
@@ -26,7 +26,7 @@ window.cartas = [
         defesa: 5,
         ataque: 6,
         custo: 5,
-        imagem: "imagens/cards/criaturas/2.png",
+        imagem: "imagens/criaturas/2.png",
         descricao: "Jogar: cause 2 de dano ao inimigo. Aura: esta criatura recebe +1 de defesa.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 2 },
@@ -41,7 +41,7 @@ window.cartas = [
         defesa: 2,
         ataque: 3,
         custo: 2,
-        imagem: "imagens/cards/criaturas/3.png",
+        imagem: "imagens/criaturas/3.png",
         descricao: "Jogar: recupere 2 pontos de vida. Aura: esta criatura recebe +1 de ataque.",
         efeitos: [
             { gatilho: "campo", acao: "recuperarVida", quantidade: 2 },
@@ -56,7 +56,7 @@ window.cartas = [
         defesa: 7,
         ataque: 2,
         custo: 5,
-        imagem: "imagens/cards/criaturas/4.png",
+        imagem: "imagens/criaturas/4.png",
         descricao: "Jogar: cause 2 de dano ao inimigo. Aura: esta criatura recebe +1 de defesa.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 2 },
@@ -71,7 +71,7 @@ window.cartas = [
         defesa: 4,
         ataque: 5,
         custo: 4,
-        imagem: "imagens/cards/criaturas/5.png",
+        imagem: "imagens/criaturas/5.png",
         descricao: "Jogar: compre 1 carta. Cemitério: cause 1 de dano ao inimigo.",
         efeitos: [
             { gatilho: "campo", acao: "comprarCarta", quantidade: 1 },
@@ -86,7 +86,7 @@ window.cartas = [
         defesa: 2,
         ataque: 4,
         custo: 3,
-        imagem: "imagens/cards/criaturas/6.png",
+        imagem: "imagens/criaturas/6.png",
         descricao: "Jogar: cause 1 de dano ao inimigo. Aura: esta criatura recebe +1 de ataque.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 1 },
@@ -101,7 +101,7 @@ window.cartas = [
         defesa: 9,
         ataque: 5,
         custo: 7,
-        imagem: "imagens/cards/criaturas/7.png",
+        imagem: "imagens/criaturas/7.png",
         descricao: "Jogar: destrua uma criatura inimiga. Aura: esta criatura recebe +1 de defesa.",
         efeitos: [
             { gatilho: "campo", acao: "destruirCriaturaInimiga" },
@@ -116,7 +116,7 @@ window.cartas = [
         defesa: 2,
         ataque: 2,
         custo: 2,
-        imagem: "imagens/cards/criaturas/8.png",
+        imagem: "imagens/criaturas/8.png",
         descricao: "Jogar: recupere 1 ponto de vida. Aura: esta criatura recebe +1/+1.",
         efeitos: [
             { gatilho: "campo", acao: "recuperarVida", quantidade: 1 },
@@ -131,7 +131,7 @@ window.cartas = [
         defesa: 8,
         ataque: 8,
         custo: 8,
-        imagem: "imagens/cards/criaturas/9.png",
+        imagem: "imagens/criaturas/9.png",
         descricao: "Jogar: cause 3 de dano ao inimigo. Aura: esta criatura recebe +2 de defesa.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 3 },
@@ -146,7 +146,7 @@ window.cartas = [
         defesa: 4,
         ataque: 6,
         custo: 5,
-        imagem: "imagens/cards/criaturas/10.png",
+        imagem: "imagens/criaturas/10.png",
         descricao: "Jogar: compre 1 carta. Cemitério: recupere 2 pontos de vida.",
         efeitos: [
             { gatilho: "campo", acao: "comprarCarta", quantidade: 1 },
@@ -161,7 +161,7 @@ window.cartas = [
         defesa: 6,
         ataque: 3,
         custo: 4,
-        imagem: "imagens/cards/criaturas/11.png",
+        imagem: "imagens/criaturas/11.png",
         descricao: "Jogar: cause 2 de dano ao inimigo. Aura: suas outras criaturas recebem +1 de ataque.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 2 },
@@ -176,7 +176,7 @@ window.cartas = [
         defesa: 7,
         ataque: 9,
         custo: 9,
-        imagem: "imagens/cards/criaturas/12.png",
+        imagem: "imagens/criaturas/12.png",
         descricao: "Jogar: destrua uma criatura inimiga. Cemitério: compre 1 carta.",
         efeitos: [
             { gatilho: "campo", acao: "destruirCriaturaInimiga" },
@@ -191,7 +191,7 @@ window.cartas = [
         defesa: 3,
         ataque: 5,
         custo: 4,
-        imagem: "imagens/cards/criaturas/13.png",
+        imagem: "imagens/criaturas/13.png",
         descricao: "Jogar: recupere 3 pontos de vida. Aura: esta criatura recebe +1 de ataque.",
         efeitos: [
             { gatilho: "campo", acao: "recuperarVida", quantidade: 3 },
@@ -206,7 +206,7 @@ window.cartas = [
         defesa: 8,
         ataque: 4,
         custo: 6,
-        imagem: "imagens/cards/criaturas/14.png",
+        imagem: "imagens/criaturas/14.png",
         descricao: "Jogar: cause 3 de dano ao inimigo. Aura: esta criatura recebe +1 de defesa.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 3 },
@@ -221,7 +221,7 @@ window.cartas = [
         defesa: 5,
         ataque: 7,
         custo: 6,
-        imagem: "imagens/cards/criaturas/15.png",
+        imagem: "imagens/criaturas/15.png",
         descricao: "Jogar: cause 2 de dano ao inimigo. Cemitério: cause 2 de dano ao inimigo.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 2 },
@@ -236,7 +236,7 @@ window.cartas = [
         defesa: 3,
         ataque: 3,
         custo: 2,
-        imagem: "imagens/cards/criaturas/16.png",
+        imagem: "imagens/criaturas/16.png",
         descricao: "Jogar: compre 1 carta. Aura: esta criatura recebe +1/+1.",
         efeitos: [
             { gatilho: "campo", acao: "comprarCarta", quantidade: 1 },
@@ -251,7 +251,7 @@ window.cartas = [
         defesa: 10,
         ataque: 7,
         custo: 9,
-        imagem: "imagens/cards/criaturas/17.png",
+        imagem: "imagens/criaturas/17.png",
         descricao: "Jogar: destrua uma criatura inimiga. Cemitério: recupere 3 pontos de vida.",
         efeitos: [
             { gatilho: "campo", acao: "destruirCriaturaInimiga" },
@@ -266,7 +266,7 @@ window.cartas = [
         defesa: 6,
         ataque: 8,
         custo: 7,
-        imagem: "imagens/cards/criaturas/18.png",
+        imagem: "imagens/criaturas/18.png",
         descricao: "Jogar: cause 3 de dano ao inimigo. Aura: suas outras criaturas recebem +1 de ataque.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 3 },
@@ -281,7 +281,7 @@ window.cartas = [
         defesa: 5,
         ataque: 4,
         custo: 4,
-        imagem: "imagens/cards/criaturas/19.png",
+        imagem: "imagens/criaturas/19.png",
         descricao: "Jogar: recupere 2 pontos de vida. Cemitério: compre 1 carta.",
         efeitos: [
             { gatilho: "campo", acao: "recuperarVida", quantidade: 2 },
@@ -296,7 +296,7 @@ window.cartas = [
         defesa: 9,
         ataque: 10,
         custo: 10,
-        imagem: "imagens/cards/criaturas/20.png",
+        imagem: "imagens/criaturas/20.png",
         descricao: "Jogar: destrua uma criatura inimiga. Aura: esta criatura recebe +2/+2.",
         efeitos: [
             { gatilho: "campo", acao: "destruirCriaturaInimiga" },
@@ -314,7 +314,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 4,
         custo: 2,
-        imagem: "imagens/cards/terrenos/1.png",
+        imagem: "imagens/terrenos/1.png",
         descricao: "Aura: suas criaturas recebem +1 de defesa.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 0, defesa: 1, alvo: "proprias" }
@@ -326,7 +326,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 5,
         custo: 3,
-        imagem: "imagens/cards/terrenos/2.png",
+        imagem: "imagens/terrenos/2.png",
         descricao: "Aura: suas criaturas recebem +1 de ataque.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 1, defesa: 0, alvo: "proprias" }
@@ -338,7 +338,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 3,
         custo: 2,
-        imagem: "imagens/cards/terrenos/3.png",
+        imagem: "imagens/terrenos/3.png",
         descricao: "Aura: suas criaturas recebem +1/+1.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 1, defesa: 1, alvo: "proprias" }
@@ -350,7 +350,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 6,
         custo: 4,
-        imagem: "imagens/cards/terrenos/4.png",
+        imagem: "imagens/terrenos/4.png",
         descricao: "Aura: suas criaturas recebem +2 de defesa.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 0, defesa: 2, alvo: "proprias" }
@@ -362,7 +362,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 4,
         custo: 3,
-        imagem: "imagens/cards/terrenos/5.png",
+        imagem: "imagens/terrenos/5.png",
         descricao: "Aura: suas criaturas recebem +2 de ataque.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 2, defesa: 0, alvo: "proprias" }
@@ -374,7 +374,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 7,
         custo: 5,
-        imagem: "imagens/cards/terrenos/6.png",
+        imagem: "imagens/terrenos/6.png",
         descricao: "Aura: suas criaturas recebem +1/+1.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 1, defesa: 1, alvo: "proprias" }
@@ -386,7 +386,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 5,
         custo: 3,
-        imagem: "imagens/cards/terrenos/7.png",
+        imagem: "imagens/terrenos/7.png",
         descricao: "Aura: suas criaturas recebem +1 de defesa.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 0, defesa: 1, alvo: "proprias" }
@@ -398,7 +398,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 6,
         custo: 4,
-        imagem: "imagens/cards/terrenos/8.png",
+        imagem: "imagens/terrenos/8.png",
         descricao: "Aura: suas criaturas recebem +1 de ataque.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 1, defesa: 0, alvo: "proprias" }
@@ -410,7 +410,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 8,
         custo: 6,
-        imagem: "imagens/cards/terrenos/9.png",
+        imagem: "imagens/terrenos/9.png",
         descricao: "Aura: suas criaturas recebem +1 de ataque e +2 de defesa.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 1, defesa: 2, alvo: "proprias" }
@@ -422,7 +422,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 4,
         custo: 2,
-        imagem: "imagens/cards/terrenos/10.png",
+        imagem: "imagens/terrenos/10.png",
         descricao: "Aura: suas criaturas recebem +2 de ataque.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 2, defesa: 0, alvo: "proprias" }
@@ -434,7 +434,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 7,
         custo: 5,
-        imagem: "imagens/cards/terrenos/11.png",
+        imagem: "imagens/terrenos/11.png",
         descricao: "Aura: suas criaturas recebem +2 de defesa.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 0, defesa: 2, alvo: "proprias" }
@@ -446,7 +446,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 5,
         custo: 3,
-        imagem: "imagens/cards/terrenos/12.png",
+        imagem: "imagens/terrenos/12.png",
         descricao: "Aura: suas criaturas recebem +1/+1.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 1, defesa: 1, alvo: "proprias" }
@@ -458,7 +458,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 9,
         custo: 7,
-        imagem: "imagens/cards/terrenos/13.png",
+        imagem: "imagens/terrenos/13.png",
         descricao: "Aura: suas criaturas recebem +2 de ataque e +1 de defesa.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 2, defesa: 1, alvo: "proprias" }
@@ -470,7 +470,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 3,
         custo: 2,
-        imagem: "imagens/cards/terrenos/14.png",
+        imagem: "imagens/terrenos/14.png",
         descricao: "Aura: suas criaturas recebem +1 de defesa.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 0, defesa: 1, alvo: "proprias" }
@@ -482,7 +482,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 6,
         custo: 4,
-        imagem: "imagens/cards/terrenos/15.png",
+        imagem: "imagens/terrenos/15.png",
         descricao: "Aura: suas criaturas recebem +1 de ataque.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 1, defesa: 0, alvo: "proprias" }
@@ -494,7 +494,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 8,
         custo: 6,
-        imagem: "imagens/cards/terrenos/16.png",
+        imagem: "imagens/terrenos/16.png",
         descricao: "Aura: suas criaturas recebem +2/+2.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 2, defesa: 2, alvo: "proprias" }
@@ -506,7 +506,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 5,
         custo: 3,
-        imagem: "imagens/cards/terrenos/17.png",
+        imagem: "imagens/terrenos/17.png",
         descricao: "Aura: suas criaturas recebem +2 de defesa.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 0, defesa: 2, alvo: "proprias" }
@@ -518,7 +518,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 7,
         custo: 5,
-        imagem: "imagens/cards/terrenos/18.png",
+        imagem: "imagens/terrenos/18.png",
         descricao: "Aura: suas criaturas recebem +2 de ataque.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 2, defesa: 0, alvo: "proprias" }
@@ -530,7 +530,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 9,
         custo: 7,
-        imagem: "imagens/cards/terrenos/19.png",
+        imagem: "imagens/terrenos/19.png",
         descricao: "Aura: suas criaturas recebem +1/+1.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 1, defesa: 1, alvo: "proprias" }
@@ -542,7 +542,7 @@ window.cartas = [
         tipo: "terreno",
         defesa: 10,
         custo: 8,
-        imagem: "imagens/cards/terrenos/20.png",
+        imagem: "imagens/terrenos/20.png",
         descricao: "Aura: suas criaturas recebem +2/+2.",
         efeitos: [
             { gatilho: "aura", acao: "modificarAtributos", ataque: 2, defesa: 2, alvo: "proprias" }
@@ -561,7 +561,7 @@ window.cartas = [
         nome: "Magia 1",
         tipo: "magia",
         custo: 2,
-        imagem: "imagens/cards/magias/1.png",
+        imagem: "imagens/magias/1.png",
         descricao: "Jogar: cause 3 de dano ao inimigo.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 3 }
@@ -572,7 +572,7 @@ window.cartas = [
         nome: "Magia 2",
         tipo: "magia",
         custo: 2,
-        imagem: "imagens/cards/magias/2.png",
+        imagem: "imagens/magias/2.png",
         descricao: "Jogar: recupere 3 pontos de vida.",
         efeitos: [
             { gatilho: "campo", acao: "recuperarVida", quantidade: 3 }
@@ -583,7 +583,7 @@ window.cartas = [
         nome: "Magia 3",
         tipo: "magia",
         custo: 3,
-        imagem: "imagens/cards/magias/3.png",
+        imagem: "imagens/magias/3.png",
         descricao: "Jogar: compre 2 cartas.",
         efeitos: [
             { gatilho: "campo", acao: "comprarCarta", quantidade: 2 }
@@ -594,7 +594,7 @@ window.cartas = [
         nome: "Magia 4",
         tipo: "magia",
         custo: 2,
-        imagem: "imagens/cards/magias/4.png",
+        imagem: "imagens/magias/4.png",
         descricao: "Jogar: cause 2 de dano ao inimigo.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 2 }
@@ -605,7 +605,7 @@ window.cartas = [
         nome: "Magia 5",
         tipo: "magia",
         custo: 3,
-        imagem: "imagens/cards/magias/5.png",
+        imagem: "imagens/magias/5.png",
         descricao: "Jogar: recupere 5 pontos de vida.",
         efeitos: [
             { gatilho: "campo", acao: "recuperarVida", quantidade: 5 }
@@ -616,7 +616,7 @@ window.cartas = [
         nome: "Magia 6",
         tipo: "magia",
         custo: 6,
-        imagem: "imagens/cards/magias/6.png",
+        imagem: "imagens/magias/6.png",
         descricao: "Jogar: destrua uma criatura inimiga.",
         efeitos: [
             { gatilho: "campo", acao: "destruirCriaturaInimiga" }
@@ -627,7 +627,7 @@ window.cartas = [
         nome: "Magia 7",
         tipo: "magia",
         custo: 1,
-        imagem: "imagens/cards/magias/7.png",
+        imagem: "imagens/magias/7.png",
         descricao: "Jogar: compre 1 carta.",
         efeitos: [
             { gatilho: "campo", acao: "comprarCarta", quantidade: 1 }
@@ -638,7 +638,7 @@ window.cartas = [
         nome: "Magia 8",
         tipo: "magia",
         custo: 4,
-        imagem: "imagens/cards/magias/8.png",
+        imagem: "imagens/magias/8.png",
         descricao: "Jogar: cause 4 de dano ao inimigo.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 4 }
@@ -649,7 +649,7 @@ window.cartas = [
         nome: "Magia 9",
         tipo: "magia",
         custo: 4,
-        imagem: "imagens/cards/magias/9.png",
+        imagem: "imagens/magias/9.png",
         descricao: "Jogar: recupere 4 pontos de vida.",
         efeitos: [
             { gatilho: "campo", acao: "recuperarVida", quantidade: 4 }
@@ -660,7 +660,7 @@ window.cartas = [
         nome: "Magia 10",
         tipo: "magia",
         custo: 7,
-        imagem: "imagens/cards/magias/10.png",
+        imagem: "imagens/magias/10.png",
         descricao: "Jogar: destrua uma criatura inimiga.",
         efeitos: [
             { gatilho: "campo", acao: "destruirCriaturaInimiga" }
@@ -671,7 +671,7 @@ window.cartas = [
         nome: "Magia 11",
         tipo: "magia",
         custo: 5,
-        imagem: "imagens/cards/magias/11.png",
+        imagem: "imagens/magias/11.png",
         descricao: "Jogar: cause 5 de dano ao inimigo.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 5 }
@@ -682,7 +682,7 @@ window.cartas = [
         nome: "Magia 12",
         tipo: "magia",
         custo: 4,
-        imagem: "imagens/cards/magias/12.png",
+        imagem: "imagens/magias/12.png",
         descricao: "Jogar: compre 2 cartas.",
         efeitos: [
             { gatilho: "campo", acao: "comprarCarta", quantidade: 2 }
@@ -693,7 +693,7 @@ window.cartas = [
         nome: "Magia 13",
         tipo: "magia",
         custo: 5,
-        imagem: "imagens/cards/magias/13.png",
+        imagem: "imagens/magias/13.png",
         descricao: "Jogar: recupere 6 pontos de vida.",
         efeitos: [
             { gatilho: "campo", acao: "recuperarVida", quantidade: 6 }
@@ -704,7 +704,7 @@ window.cartas = [
         nome: "Magia 14",
         tipo: "magia",
         custo: 1,
-        imagem: "imagens/cards/magias/14.png",
+        imagem: "imagens/magias/14.png",
         descricao: "Jogar: cause 1 de dano ao inimigo.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 1 }
@@ -715,7 +715,7 @@ window.cartas = [
         nome: "Magia 15",
         tipo: "magia",
         custo: 8,
-        imagem: "imagens/cards/magias/15.png",
+        imagem: "imagens/magias/15.png",
         descricao: "Jogar: destrua uma criatura inimiga.",
         efeitos: [
             { gatilho: "campo", acao: "destruirCriaturaInimiga" }
@@ -726,7 +726,7 @@ window.cartas = [
         nome: "Magia 16",
         tipo: "magia",
         custo: 6,
-        imagem: "imagens/cards/magias/16.png",
+        imagem: "imagens/magias/16.png",
         descricao: "Jogar: compre 3 cartas.",
         efeitos: [
             { gatilho: "campo", acao: "comprarCarta", quantidade: 3 }
@@ -737,7 +737,7 @@ window.cartas = [
         nome: "Magia 17",
         tipo: "magia",
         custo: 7,
-        imagem: "imagens/cards/magias/17.png",
+        imagem: "imagens/magias/17.png",
         descricao: "Jogar: cause 6 de dano ao inimigo.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 6 }
@@ -748,7 +748,7 @@ window.cartas = [
         nome: "Magia 18",
         tipo: "magia",
         custo: 2,
-        imagem: "imagens/cards/magias/18.png",
+        imagem: "imagens/magias/18.png",
         descricao: "Jogar: recupere 2 pontos de vida.",
         efeitos: [
             { gatilho: "campo", acao: "recuperarVida", quantidade: 2 }
@@ -759,7 +759,7 @@ window.cartas = [
         nome: "Magia 19",
         tipo: "magia",
         custo: 2,
-        imagem: "imagens/cards/magias/19.png",
+        imagem: "imagens/magias/19.png",
         descricao: "Jogar: compre 1 carta.",
         efeitos: [
             { gatilho: "campo", acao: "comprarCarta", quantidade: 1 }
@@ -770,7 +770,7 @@ window.cartas = [
         nome: "Magia 20",
         tipo: "magia",
         custo: 9,
-        imagem: "imagens/cards/magias/20.png",
+        imagem: "imagens/magias/20.png",
         descricao: "Jogar: cause 8 de dano ao inimigo.",
         efeitos: [
             { gatilho: "campo", acao: "causarDano", quantidade: 8 }
