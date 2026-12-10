@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu</title>
+    <link rel="stylesheet" href="./styles/menu.css" />
+</head>
+
+<body>
+    <div id="root" class="menu-root" data-controller="com.poo2026_2.controller.MenuController">
+        <div id="palco" style="position: relative; max-height: 1080px; max-width: 1920px; min-height: 1080px; min-width: 1920px; height: 1080px; width: 1920px;">
+
+        <img src="./images/menu/menu-background.png" alt="" style="position: absolute; top: 0; left: 0; height: 1080px; width: 1920px; object-fit: fill; pointer-events: none;" />
+
+        <img id="fundoNoite" src="./images/menu/menu-background-night.png" alt="" style="position: absolute; top: 0; left: 0; height: 1080px; width: 1920px; object-fit: fill; pointer-events: none; display: none;" />
+
+        <div id="vaporCaneca1" style="position: absolute; left: 126px; top: 62px; pointer-events: none;"></div>
+        <div id="vaporCaneca2" style="position: absolute; left: 224px; top: 66px; pointer-events: none;"></div>
+        <div id="vaporCaneca3" style="position: absolute; left: 320px; top: 68px; pointer-events: none;"></div>
+
+        <div id="camadaPersonagens" style="position: absolute; top: 0; left: 0; pointer-events: none; height: 1080px; width: 1920px;"></div>
+
+        <div id="areaTitulo" style="position: absolute; left: 600px; top: 70px; pointer-events: none; height: 340px; width: 720px; display: grid; place-items: center;">
+            <img
+            id="imgTitulo"
+            src="./images/menu/titulo.png"
+            alt=""
+            style="height: 340px; width: 720px; object-fit: contain; pointer-events: none;"
+            />
+        </div>
+
+        <!-- BOTOES (4 de 460x92, espacados de 22) -->
+        <div style="position: absolute; left: 730px; top: 470px; display: flex; flex-direction: column; gap: 22px; align-items: center;">
+            <button type="button" id="btnJogar" class="menu-btn" data-action="#iniciarJogo" style="height: 92px; width: 460px;">Jogar</button>
+            <button type="button" id="btnConfiguracoes" class="menu-btn" data-action="#abrirConfiguracoes" style="height: 92px; width: 460px;">Configurações</button>
+            <button type="button" id="btnCreditos" class="menu-btn" data-action="#abrirCreditos" style="height: 92px; width: 460px;">Créditos</button>
+        </div>
+
+        </div>
+    </div>
+
+    <script>
+        (function () {
+        const LARGURA_BASE = 1920;
+        const ALTURA_BASE = 1080;
+        const palco = document.getElementById("palco");
+
+        function ajustarEscala() {
+            if (!palco) return;
+            const escalaX = window.innerWidth / LARGURA_BASE;
+            const escalaY = window.innerHeight / ALTURA_BASE;
+            const escala = Math.min(escalaX, escalaY);
+            palco.style.transform = `scale(${escala})`;
+        }
+
+        window.addEventListener("resize", ajustarEscala);
+        window.addEventListener("DOMContentLoaded", ajustarEscala);
+        ajustarEscala();
+        })();
+    </script>
+
+    <script src="./js/animacoesMenu.js"></script>
+</body>
+
+</html>
