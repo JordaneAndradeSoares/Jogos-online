@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professores vs Zumbiversitários - Seleção de Nível</title>
+  <link rel="stylesheet" href="../styles/fases.css" />
+</head>
+
+<body>
+  <div id="root" class="selecao-root" tabindex="0">
+    <div id="palco" class="selecao-palco">
+
+      <!-- LINHAS PONTILHADAS (linhaN liga o nivel N ao N+1) -->
+      <svg class="trilha-svg" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true">
+        <line id="linha1" class="linha-caminho" x1="247" y1="658" x2="344" y2="450" />
+        <line id="linha2" class="linha-caminho" x1="491" y1="445" x2="632" y2="700" />
+        <line id="linha3" class="linha-caminho" x1="758" y1="687" x2="821" y2="481" />
+        <line id="linha4" class="linha-caminho" x1="1010" y1="405" x2="1077" y2="442" />
+        <line id="linha5" class="linha-caminho" x1="1342" y1="626" x2="1447" y2="715" />
+        <line id="linha6" class="linha-caminho" x1="1605" y1="662" x2="1666" y2="385" />
+      </svg>
+
+      <!-- NÍVEIS 1 A 7 (300x300, foto circular, borda, número no topo direito e cadeado embaixo à esquerda) -->
+      <button type="button" id="nivel1" data-nivel="1" class="nivel-no" style="left: 29px; top: 655px;">
+        <span class="nivel-clip">
+          <span class="nivel-fundo"></span>
+          <img class="nivel-foto" alt="" />
+        </span>
+        <span class="nivel-borda"></span>
+        <span class="nivel-numero">1</span>
+        <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
+      </button>
+
+      <button type="button" id="nivel2" data-nivel="2" class="nivel-no" style="left: 262px; top: 153px;">
+        <span class="nivel-clip">
+          <span class="nivel-fundo"></span>
+          <img class="nivel-foto" alt="" />
+        </span>
+        <span class="nivel-borda"></span>
+        <span class="nivel-numero">2</span>
+        <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
+      </button>
+
+      <button type="button" id="nivel3" data-nivel="3" class="nivel-no" style="left: 561px; top: 692px;">
+        <span class="nivel-clip">
+          <span class="nivel-fundo"></span>
+          <img class="nivel-foto" alt="" />
+        </span>
+        <span class="nivel-borda"></span>
+        <span class="nivel-numero">3</span>
+        <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
+      </button>
+
+      <button type="button" id="nivel4" data-nivel="4" class="nivel-no" style="left: 718px; top: 176px;">
+        <span class="nivel-clip">
+          <span class="nivel-fundo"></span>
+          <img class="nivel-foto" alt="" />
+        </span>
+        <span class="nivel-borda"></span>
+        <span class="nivel-numero">4</span>
+        <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
+      </button>
+
+      <button type="button" id="nivel5" data-nivel="5" class="nivel-no" style="left: 1069px; top: 371px;">
+        <span class="nivel-clip">
+          <span class="nivel-fundo"></span>
+          <img class="nivel-foto" alt="" />
+        </span>
+        <span class="nivel-borda"></span>
+        <span class="nivel-numero">5</span>
+        <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
+      </button>
+
+      <button type="button" id="nivel6" data-nivel="6" class="nivel-no" style="left: 1420px; top: 670px;">
+        <span class="nivel-clip">
+          <span class="nivel-fundo"></span>
+          <img class="nivel-foto" alt="" />
+        </span>
+        <span class="nivel-borda"></span>
+        <span class="nivel-numero">6</span>
+        <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
+      </button>
+
+      <button type="button" id="nivel7" data-nivel="7" class="nivel-no" style="left: 1551px; top: 77px;">
+        <span class="nivel-clip">
+          <span class="nivel-fundo"></span>
+          <img class="nivel-foto" alt="" />
+        </span>
+        <span class="nivel-borda"></span>
+        <span class="nivel-numero">7</span>
+        <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
+      </button>
+
+      <!-- FASE FINAL SECRETA: pontinho preto -->
+      <button type="button" id="pontoFinal" class="ponto-final" style="left: 1810px; top: 990px;" hidden aria-label="Fase final">
+        <span class="ponto-final-circulo"></span>
+      </button>
+
+      <!-- POP-UP DO PROFESSOR -->
+      <aside id="painelInfo" class="painel-info" style="left: 890px; top: 900px;" hidden>
+        <div class="painel-info-linha">
+          <div class="painel-info-textos">
+            <h2 id="infoTitulo" class="info-titulo">Professor</h2>
+            <p id="infoDetalhe" class="info-detalhe">Poder do professor</p>
+            <p id="infoEstado" class="info-estado">Estado</p>
+          </div>
+          <div class="painel-info-arma-wrap">
+            <img id="infoArma" class="info-arma" alt="" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- BOTÃO VOLTAR -->
+      <button type="button" id="btnVoltar" class="botao-voltar" style="left: 65px; top: 31px;" aria-label="Voltar">
+        <svg class="botao-voltar-icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <script src="../js/audioConfig.js"></script>
+  <script src="../js/fases.js"></script>
+</body>
+
+</html>

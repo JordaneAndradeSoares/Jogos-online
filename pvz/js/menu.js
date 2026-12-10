@@ -675,4 +675,18 @@
       true
     );
   }
+
+  // =========================================================================
+  // 5. Jogar
+  // =========================================================================
+  
+  const btnJogar = document.getElementById("btnJogar") || document.querySelector(".menu-btn");
+  
+  if (btnJogar) {
+    btnJogar.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.menuMusica?.parar?.();
+      window.location.assign("./html/Fases.html");
+    });
+  }
 })();
