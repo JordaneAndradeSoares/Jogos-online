@@ -572,9 +572,11 @@
     criarFumacaCanecas();
     const itens = criarPersonagens(camadaPersonagens);
     iniciarLoop(itens);
+   
     configurarSonsBotoes();
     iniciarClimaNoturno();
     configurarMusicaMenu();
+    configurarBotaoCreditos();
   }
 
   if (document.readyState === "loading") {
@@ -582,4 +584,35 @@
   } else {
     inicializarAnimacoesMenu();
   }
+
+  function abrirWordAntigo() {
+    if (typeof window.menuMusica?.parar === "function") {
+      window.menuMusica.parar();
+    }
+    window.location.assign("./html/WordAntigo.html");
+  }
+
+  function configurarBotaoCreditos() {
+    const btnCreditos =
+      document.getElementById("btnCreditos") ||
+      document.querySelector('[data-action="#abrirCreditos"]');
+
+    if (!btnCreditos) {
+      console.warn("Botão #btnCreditos não encontrado.");
+      return;
+    }
+
+    if (btnCreditos.dataset.creditosConfigurado === "1") return;
+    btnCreditos.dataset.creditosConfigurado = "1";
+
+    btnCreditos.addEventListener(
+      "click",
+      (evento) => {
+        evento.preventDefault();
+        abrirWordAntigo();
+      },
+      true
+    );
+  }
+
 })();

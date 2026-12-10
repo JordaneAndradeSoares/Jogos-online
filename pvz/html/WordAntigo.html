@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documento1 - Microsoft Word</title>
+  <link rel="stylesheet" href="../styles/wordantigo.css" />
+</head>
+
+<body>
+  <div id="root" class="word-root" tabindex="0" data-controller="com.poo2026_2.controller.WordAntigoController">
+    <div class="word-window" style="max-width: 1250px; max-height: 950px;">
+
+      <!-- TOPO -->
+      <header class="word-top">
+        <!-- Barra de título -->
+        <div class="title-bar">
+          <img src="../images/word/word_icon.png" alt="" width="17" height="17" class="window-icon" />
+          <span class="window-title">Documento1 - Microsoft Word</span>
+          <span class="spacer"></span>
+          <button type="button" class="window-control" data-action="minimizar">_</button>
+          <button type="button" class="window-control" data-action="maximizar">□</button>
+          <button type="button" id="btnFechar" class="window-control-close" data-action="voltar">×</button>
+        </div>
+
+        <!-- Barra de menu -->
+        <nav class="classic-menu" aria-label="Menu principal">
+          <ul class="menu-list">
+            <li class="menu-item">
+              <button type="button" class="menu-trigger">Arquivo</button>
+              <ul class="menu-dropdown">
+                <li><button type="button" data-action="novo">Novo</button></li>
+                <li><button type="button" data-action="abrir">Abrir...</button></li>
+                <li><button type="button" data-action="salvar">Salvar</button></li>
+                <li><button type="button" data-action="salvarComo">Salvar como...</button></li>
+                <li class="menu-separator" role="separator"></li>
+                <li><button type="button" data-action="imprimir">Imprimir...</button></li>
+                <li class="menu-separator" role="separator"></li>
+                <li><button type="button" data-action="voltar">Fechar (ESC)</button></li>
+              </ul>
+            </li>
+
+            <li class="menu-item">
+              <button type="button" class="menu-trigger">Editar</button>
+              <ul class="menu-dropdown">
+                <li><button type="button" data-action="desfazer">Desfazer</button></li>
+                <li><button type="button" data-action="refazer">Refazer</button></li>
+                <li class="menu-separator" role="separator"></li>
+                <li><button type="button" data-action="recortar">Recortar</button></li>
+                <li><button type="button" data-action="copiar">Copiar</button></li>
+                <li><button type="button" data-action="colar">Colar</button></li>
+                <li><button type="button" data-action="selecionarTudo">Selecionar tudo</button></li>
+              </ul>
+            </li>
+
+            <li class="menu-item">
+              <button type="button" class="menu-trigger">Exibir</button>
+              <ul class="menu-dropdown">
+                <li>
+                  <label class="menu-checkbox">
+                    <input type="checkbox" checked data-action="alternarRegua" />
+                    <span>Régua</span>
+                  </label>
+                </li>
+              </ul>
+            </li>
+
+            <li class="menu-item">
+              <button type="button" class="menu-trigger">Inserir</button>
+              <ul class="menu-dropdown">
+                <li><button type="button" data-action="inserirData">Data e hora</button></li>
+              </ul>
+            </li>
+
+            <li class="menu-item">
+              <button type="button" class="menu-trigger">Formatar</button>
+              <ul class="menu-dropdown">
+                <li><button type="button" data-action="aplicarFonte">Fonte</button></li>
+              </ul>
+            </li>
+
+            <li class="menu-item">
+              <button type="button" class="menu-trigger">Ferramentas</button>
+              <ul class="menu-dropdown">
+                <li><button type="button" data-action="contarPalavras">Contar palavras</button></li>
+              </ul>
+            </li>
+
+            <li class="menu-item">
+              <button type="button" class="menu-trigger">Tabela</button>
+              <ul class="menu-dropdown">
+                <li><button type="button" data-action="indisponivel">Inserir tabela (indisponível)</button></li>
+              </ul>
+            </li>
+
+            <li class="menu-item">
+              <button type="button" class="menu-trigger">Janela</button>
+              <ul class="menu-dropdown">
+                <li><button type="button">WordAntigo</button></li>
+              </ul>
+            </li>
+
+            <li class="menu-item">
+              <button type="button" class="menu-trigger">Ajuda</button>
+              <ul class="menu-dropdown">
+                <li><button type="button" data-action="ajuda">Sobre</button></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Barra de ferramentas padrão -->
+        <div class="classic-toolbar">
+          <button type="button" class="tool-button" data-action="novo" aria-label="Novo">
+            <img src="../images/word/new.png" alt="" width="17" height="17" />
+          </button>
+          <button type="button" class="tool-button" data-action="abrir" aria-label="Abrir">
+            <img src="../images/word/open.png" alt="" width="17" height="17" />
+          </button>
+          <button type="button" class="tool-button" data-action="salvar" aria-label="Salvar">
+            <img src="../images/word/save.png" alt="" width="17" height="17" />
+          </button>
+          <span class="toolbar-separator" role="separator"></span>
+          <button type="button" class="tool-button" data-action="imprimir" aria-label="Imprimir">
+            <img src="../images/word/print.png" alt="" width="17" height="17" />
+          </button>
+          <span class="toolbar-separator" role="separator"></span>
+          <button type="button" class="tool-button" data-action="recortar" aria-label="Recortar">
+            <img src="../images/word/cut.png" alt="" width="17" height="17" />
+          </button>
+          <button type="button" class="tool-button" data-action="copiar" aria-label="Copiar">
+            <img src="../images/word/copy.png" alt="" width="17" height="17" />
+          </button>
+          <button type="button" class="tool-button" data-action="colar" aria-label="Colar">
+            <img src="../images/word/paste.png" alt="" width="17" height="17" />
+          </button>
+          <span class="toolbar-separator" role="separator"></span>
+          <button type="button" class="tool-button" data-action="desfazer" aria-label="Desfazer">↶</button>
+          <button type="button" class="tool-button" data-action="refazer" aria-label="Refazer">↷</button>
+          <span class="spacer"></span>
+          <span class="zoom-label">100%</span>
+        </div>
+
+        <!-- Barra de formatação -->
+        <div class="classic-toolbar">
+          <select id="estilo" class="classic-combo" style="width: 115px;">
+            <option value="Normal" selected>Normal</option>
+          </select>
+
+          <select id="fonte" class="classic-combo" style="width: 170px;" data-action="aplicarFonte">
+            <option value="Times New Roman" selected>Times New Roman</option>
+          </select>
+
+          <select id="tamanho" class="classic-combo" style="width: 66px;" data-action="aplicarFonte">
+            <option value="12" selected>12</option>
+          </select>
+
+          <span class="toolbar-separator" role="separator"></span>
+
+          <button type="button" id="btnNegrito" class="format-button bold-button" aria-pressed="false" data-action="aplicarFonte">N</button>
+          <button type="button" id="btnItalico" class="format-button italic-button" aria-pressed="false" data-action="aplicarFonte">I</button>
+          <button type="button" id="btnSublinhado" class="format-button underline-button" aria-pressed="false" data-action="aplicarFonte">S</button>
+
+          <span class="toolbar-separator" role="separator"></span>
+
+          <button type="button" id="alinharEsquerda" class="format-button is-selected" aria-pressed="true" data-action="alinharEsquerda">≡</button>
+          <button type="button" id="alinharCentro" class="format-button" aria-pressed="false" data-action="alinharCentro">☰</button>
+          <button type="button" id="alinharDireita" class="format-button" aria-pressed="false" data-action="alinharDireita">≡</button>
+
+          <span class="toolbar-separator" role="separator"></span>
+
+          <button type="button" class="tool-button" data-action="inserirMarcador">•</button>
+          <button type="button" class="tool-button" data-action="inserirNumeracao">1.</button>
+        </div>
+
+        <!-- Régua horizontal -->
+        <div class="ruler-row">
+          <span class="ruler-corner">▣</span>
+          <div id="reguaHorizontal" class="ruler-horizontal">
+            <span class="ruler-numbers">    1         2         3         4         5         6         7         8         9        10        11        12        13        14        15        16        17</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- CENTRO -->
+      <main class="work-area">
+        <!-- Régua vertical -->
+        <aside id="reguaVertical" class="vertical-ruler">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+          <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+        </aside>
+
+        <!-- Área de rolagem das páginas -->
+        <div class="document-scroll">
+          <div class="page-surround">
+
+            <!-- ===================== PÁGINA 1: CAPA ===================== -->
+            <section id="paginaCapa" class="paper document-page cover-page" style="min-width: 595px; width: 794px; max-width: 794px; min-height: 1050px; height: 1122px;">
+              <img src="../images/documento/logo_ufv.png" alt="Logo UFV" width="195" height="145" class="cover-logo" />
+              <p class="cover-heading">UNIVERSIDADE FEDERAL DE VIÇOSA · CAMPUS FLORESTAL</p>
+              <p class="cover-heading">CIÊNCIA DA COMPUTAÇÃO</p>
+              <div style="height: 95px;"></div>
+              <p class="cover-heading">CCF 313 - PROGRAMAÇÃO ORIENTADA A OBJETOS</p>
+              <p class="cover-title">TP1</p>
+              <div style="height: 95px;"></div>
+              <p class="cover-name">Mateus Henrique Machado Braz - [6594]</p>
+              <p class="cover-name">Gean Augusto Lino de Oliveira - [6578]</p>
+              <p class="cover-name">Thomaz Augusto Araujo Silva - [6577]</p>
+              <p class="cover-name">Jordane Andrade Soares - [5106]</p>
+              <p class="cover-name">Luiz Henrique Laudares - [6596]</p>
+              <p class="cover-name">Rafael de Matos Silva - [6575]</p>
+              <p class="cover-name">Passur Caio Lélis Alves - [6590]</p>
+              <span class="spacer-grow"></span>
+              <p class="cover-name">Florestal - MG</p>
+            </section>
+
+            <!-- ===================== PÁGINA 2: INTEGRANTES (1/2) ===================== -->
+            <section id="paginaIntegrantes1" class="paper document-page" style="min-width: 595px; width: 794px; max-width: 794px; min-height: 1050px; height: 1122px;">
+              <div class="page-number">2</div>
+              <p class="document-date">17 de Novembro de 2026</p>
+              <div style="height: 16px;"></div>
+
+              <div class="person-row">
+                <div class="person-photo-box" style="min-width: 150px; width: 150px; max-width: 150px; min-height: 160px; height: 160px;">
+                  <img src="../images/documento/rafael.png" alt="Rafael de Matos Silva" width="145" height="160" />
+                </div>
+                <span class="person-name">Rafael de Matos Silva</span>
+              </div>
+
+              <div class="person-row">
+                <div class="person-photo-box" style="min-width: 150px; width: 150px; max-width: 150px; min-height: 160px; height: 160px;">
+                  <img src="../images/documento/gean.png" alt="Gean Augusto Lino de Oliveira" width="145" height="160" />
+                </div>
+                <span class="person-name">Gean Augusto Lino de Oliveira</span>
+              </div>
+
+              <div class="person-row">
+                <div class="person-photo-box" style="min-width: 150px; width: 150px; max-width: 150px; min-height: 160px; height: 160px;">
+                  <img src="../images/documento/thomaz.png" alt="Thomaz Augusto Araújo Silva" width="145" height="160" />
+                </div>
+                <span class="person-name">Thomaz Augusto Araújo Silva</span>
+              </div>
+
+              <div class="person-row">
+                <div class="person-photo-box" style="min-width: 150px; width: 150px; max-width: 150px; min-height: 160px; height: 160px;">
+                  <img src="../images/documento/passu.png" alt="Passur Caio Lélis Alves" width="145" height="160" />
+                </div>
+                <span class="person-name">Passur Caio Lélis Alves</span>
+              </div>
+            </section>
+
+            <!-- ===================== PÁGINA 3: INTEGRANTES (2/2) ===================== -->
+            <section id="paginaIntegrantes2" class="paper document-page" style="min-width: 595px; width: 794px; max-width: 794px; min-height: 1050px; height: 1122px;">
+              <div class="page-number">3</div>
+
+              <div class="person-row">
+                <div class="person-photo-box" style="min-width: 150px; width: 150px; max-width: 150px; min-height: 160px; height: 160px;">
+                  <img src="../images/documento/mateus.png" alt="Mateus Henrique Machado Braz" width="145" height="160" />
+                </div>
+                <span class="person-name">Mateus Henrique Machado Braz</span>
+              </div>
+
+              <div class="person-row">
+                <div class="person-photo-box" style="min-width: 150px; width: 150px; max-width: 150px; min-height: 160px; height: 160px;">
+                  <img src="../images/documento/jordane.png" alt="Jordane Andrade Soares" width="145" height="160" />
+                </div>
+                <span class="person-name">Jordane Andrade Soares</span>
+              </div>
+
+              <div class="person-row">
+                <div class="person-photo-box" style="min-width: 150px; width: 150px; max-width: 150px; min-height: 160px; height: 160px;">
+                  <img src="../images/documento/luiz.png" alt="Luiz Henrique Laudares" width="145" height="160" />
+                </div>
+                <span class="person-name">Luiz Henrique Laudares</span>
+              </div>
+
+              <textarea id="editor" hidden aria-hidden="true"></textarea>
+            </section>
+
+          </div>
+        </div>
+      </main>
+
+      <!-- RODAPÉ / BARRA DE STATUS -->
+      <footer class="status-bar">
+        <span>Pág 1</span>
+        <span>Seção 1</span>
+        <span>1/3</span>
+        <span id="statusPosicao">Lin 1   Col 1</span>
+        <span class="spacer"></span>
+        <span id="statusArquivo">Documento1</span>
+        <span>Português (Brasil)</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="../js/wordAntigo.js"></script>
+</body>
+
+</html>
