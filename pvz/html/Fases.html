@@ -12,18 +12,18 @@
   <div id="root" class="selecao-root" tabindex="0">
     <div id="palco" class="selecao-palco">
 
-      <!-- LINHAS PONTILHADAS (linhaN liga o nivel N ao N+1) -->
+      <!-- LINHAS PONTILHADAS LIGANDO CADA NÓ N AO N+1 (CENTRO APROXIMADO DOS NÓS DE 300x300) -->
       <svg class="trilha-svg" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true">
-        <line id="linha1" class="linha-caminho" x1="247" y1="658" x2="344" y2="450" />
-        <line id="linha2" class="linha-caminho" x1="491" y1="445" x2="632" y2="700" />
-        <line id="linha3" class="linha-caminho" x1="758" y1="687" x2="821" y2="481" />
-        <line id="linha4" class="linha-caminho" x1="1010" y1="405" x2="1077" y2="442" />
-        <line id="linha5" class="linha-caminho" x1="1342" y1="626" x2="1447" y2="715" />
-        <line id="linha6" class="linha-caminho" x1="1605" y1="662" x2="1666" y2="385" />
+        <line id="linha1" class="linha-caminho" x1="255" y1="670" x2="365" y2="410" />
+        <line id="linha2" class="linha-caminho" x1="515" y1="410" x2="625" y2="680" />
+        <line id="linha3" class="linha-caminho" x1="775" y1="680" x2="885" y2="395" />
+        <line id="linha4" class="linha-caminho" x1="1035" y1="395" x2="1155" y2="520" />
+        <line id="linha5" class="linha-caminho" x1="1305" y1="560" x2="1445" y2="690" />
+        <line id="linha6" class="linha-caminho" x1="1595" y1="690" x2="1675" y2="365" />
       </svg>
 
-      <!-- NÍVEIS 1 A 7 (300x300, foto circular, borda, número no topo direito e cadeado embaixo à esquerda) -->
-      <button type="button" id="nivel1" data-nivel="1" class="nivel-no" style="left: 29px; top: 655px;">
+      <!-- NÓ 1 (embaixo à esquerda) -->
+      <button type="button" id="nivel1" data-nivel="1" class="nivel-no" style="left: 105px; top: 650px;">
         <span class="nivel-clip">
           <span class="nivel-fundo"></span>
           <img class="nivel-foto" alt="" />
@@ -33,7 +33,8 @@
         <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
       </button>
 
-      <button type="button" id="nivel2" data-nivel="2" class="nivel-no" style="left: 262px; top: 153px;">
+      <!-- NÓ 2 (em cima, à direita do 1) -->
+      <button type="button" id="nivel2" data-nivel="2" class="nivel-no" style="left: 255px; top: 145px;">
         <span class="nivel-clip">
           <span class="nivel-fundo"></span>
           <img class="nivel-foto" alt="" />
@@ -43,7 +44,8 @@
         <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
       </button>
 
-      <button type="button" id="nivel3" data-nivel="3" class="nivel-no" style="left: 561px; top: 692px;">
+      <!-- NÓ 3 (embaixo, no centro) -->
+      <button type="button" id="nivel3" data-nivel="3" class="nivel-no" style="left: 515px; top: 655px;">
         <span class="nivel-clip">
           <span class="nivel-fundo"></span>
           <img class="nivel-foto" alt="" />
@@ -53,7 +55,8 @@
         <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
       </button>
 
-      <button type="button" id="nivel4" data-nivel="4" class="nivel-no" style="left: 718px; top: 176px;">
+      <!-- NÓ 4 (em cima, entre o 2 e o 5) -->
+      <button type="button" id="nivel4" data-nivel="4" class="nivel-no" style="left: 775px; top: 170px;">
         <span class="nivel-clip">
           <span class="nivel-fundo"></span>
           <img class="nivel-foto" alt="" />
@@ -63,7 +66,8 @@
         <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
       </button>
 
-      <button type="button" id="nivel5" data-nivel="5" class="nivel-no" style="left: 1069px; top: 371px;">
+      <!-- NÓ 5 (meio-direita) -->
+      <button type="button" id="nivel5" data-nivel="5" class="nivel-no" style="left: 1110px; top: 410px;">
         <span class="nivel-clip">
           <span class="nivel-fundo"></span>
           <img class="nivel-foto" alt="" />
@@ -73,7 +77,8 @@
         <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
       </button>
 
-      <button type="button" id="nivel6" data-nivel="6" class="nivel-no" style="left: 1420px; top: 670px;">
+      <!-- NÓ 6 (embaixo, à direita do 5) -->
+      <button type="button" id="nivel6" data-nivel="6" class="nivel-no" style="left: 1345px; top: 660px;">
         <span class="nivel-clip">
           <span class="nivel-fundo"></span>
           <img class="nivel-foto" alt="" />
@@ -83,7 +88,8 @@
         <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
       </button>
 
-      <button type="button" id="nivel7" data-nivel="7" class="nivel-no" style="left: 1551px; top: 77px;">
+      <!-- NÓ 7 (em cima, canto superior direito) -->
+      <button type="button" id="nivel7" data-nivel="7" class="nivel-no" style="left: 1525px; top: 75px;">
         <span class="nivel-clip">
           <span class="nivel-fundo"></span>
           <img class="nivel-foto" alt="" />
@@ -93,13 +99,13 @@
         <img class="nivel-cadeado" src="../images/game/itens/cadeado.png" alt="" />
       </button>
 
-      <!-- FASE FINAL SECRETA: pontinho preto -->
-      <button type="button" id="pontoFinal" class="ponto-final" style="left: 1810px; top: 990px;" hidden aria-label="Fase final">
+      <!-- FASE FINAL SECRETA -->
+      <button type="button" id="pontoFinal" class="ponto-final" style="left: 1840px; top: 1005px;" hidden aria-label="Fase final">
         <span class="ponto-final-circulo"></span>
       </button>
 
-      <!-- POP-UP DO PROFESSOR -->
-      <aside id="painelInfo" class="painel-info" style="left: 890px; top: 900px;" hidden>
+      <!-- POP-UP / CARTÃO DO PROFESSOR -->
+      <aside id="painelInfo" class="painel-info" style="left: 1345px; top: 430px;" hidden>
         <div class="painel-info-linha">
           <div class="painel-info-textos">
             <h2 id="infoTitulo" class="info-titulo">Professor</h2>
@@ -113,7 +119,7 @@
       </aside>
 
       <!-- BOTÃO VOLTAR -->
-      <button type="button" id="btnVoltar" class="botao-voltar" style="left: 65px; top: 31px;" aria-label="Voltar">
+      <button type="button" id="btnVoltar" class="botao-voltar" style="left: 145px; top: 38px;" aria-label="Voltar">
         <svg class="botao-voltar-icone" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z" />
         </svg>

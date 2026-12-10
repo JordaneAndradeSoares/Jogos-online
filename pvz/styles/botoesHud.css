@@ -1,0 +1,120 @@
+/* 3 botões circulares pretos empilhados no canto superior direito do HUD */
+.controles-hud-empilhados {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-hud-pilha {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #141416;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-hud-pilha:hover {
+    background: #232328;
+    border-color: rgba(255, 255, 255, 0.45);
+    transform: scale(1.06);
+}
+
+.btn-hud-pilha:active {
+    transform: scale(0.96);
+}
+
+.btn-hud-pilha:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.btn-hud-pilha svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+    pointer-events: none;
+}
+
+.btn-hud-pilha.ativo {
+    background: #2f855a;
+    border-color: #9ae6b4;
+}
+
+/* Modal de Configurações e Banner de Pause */
+.modal-hud-jogo,
+.banner-pause-jogo {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-hud-jogo[hidden],
+.banner-pause-jogo[hidden] {
+    display: none;
+}
+
+.caixa-modal-hud,
+.caixa-pause-hud {
+    min-width: 300px;
+    max-width: 90vw;
+    background: #18181c;
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.caixa-modal-hud h3,
+.caixa-pause-hud h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.linha-config-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.acoes-modal-hud {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+.btn-acao-modal {
+    background: #2b2b33;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-acao-modal:hover {
+    background: #3b3b46;
+}

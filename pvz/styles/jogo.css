@@ -1,0 +1,377 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#jogoRoot {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #172018;
+}
+
+#palcoJogo {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  flex-shrink: 0;
+  transform-origin: center center;
+}
+
+.palco-jogo.modo-dia,
+#palcoJogo.modo-dia {
+  background-image: url("../images/game/fundo-game.png");
+}
+
+.palco-jogo.modo-noite,
+#palcoJogo.modo-noite {
+  background-image: url("../images/game/fundo-game-night.png");
+}
+
+/* HUD superior */
+.hud-topo {
+  position: relative;
+  z-index: 20;
+  height: 180px;
+  padding: 18px 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hud-badge {
+  background: #f4eedc;
+  color: #1c1917;
+  border: 3px solid #59391f;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.btn-hud {
+  background: #1c1917;
+  color: #ffffff;
+  border: 3px solid #f4eedc;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.btn-hud:hover {
+  transform: scale(1.04);
+  background: #332c27;
+}
+
+.btn-destaque {
+  background: #2e8b57;
+}
+
+#indicadorCafe {
+  position: absolute;
+  top: 118px;
+  left: 92px;
+  transform: translateX(-50%);
+  z-index: 25;
+  color: #111111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  text-shadow: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Barra de seleção de professores */
+.barra-professores {
+    position: absolute;
+    top: 10px;
+    left: 240px;
+    z-index: 25;
+    display: flex;
+    gap: 12px;
+}
+
+.card-professor {
+  background: #f4eedc;
+  color: #1c1917;
+  border: 3px solid #59391f;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.card-professor:hover {
+  transform: translateY(-2px);
+}
+
+.card-professor.selecionado {
+  outline: 3px solid #2e8b57;
+  background: #e8f5e9;
+  transform: translateY(-2px);
+}
+
+/* Área jogável */
+.campo-batalha {
+    position: relative;
+    width: 1920px;
+    height: 900px;
+    overflow: hidden;
+}
+
+.camada-cafes {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.cafe-item {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  transition: transform 0.12s ease;
+}
+
+.cafe-item:hover {
+  transform: scale(1.12);
+}
+
+.cafe-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Linhas horizontais */
+.camada-linhas {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 790px;
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    z-index: 5;
+}
+
+.linha-batalha {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.linha-batalha:last-child {
+  border-bottom: none;
+}
+
+.porta-sprite {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 108px;
+  height: 150px;
+  object-fit: contain;
+  display: block;
+  z-index: 12;
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+
+.porta-sprite.aberta {
+  transform: translateY(-50%) scale(1.03);
+}
+
+.carrinho-sprite {
+  position: absolute;
+  left: 128px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 132px;
+  height: 112px;
+  object-fit: contain;
+  display: block;
+  z-index: 11;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  transition: transform 0.85s linear, opacity 0.2s ease 0.8s;
+}
+
+.carrinho-sprite.disparado {
+  transform: translate(1950px, -50%);
+  opacity: 0;
+}
+
+/* Camadas de professores e tiros */
+.camada-professores,
+.camada-tiros {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+}
+
+.tiro-sprite {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Modal de fim de fase */
+.overlay-fim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+.overlay-fim[hidden] {
+  display: none;
+}
+
+.caixa-fim {
+  background: #f4eedc;
+  border: 6px solid #59391f;
+  border-radius: 16px;
+  padding: 32px 44px;
+  text-align: center;
+  color: #1c1917;
+}
+
+.caixa-fim h2 {
+  margin: 0 0 12px 0;
+  font-size: 36px;
+}
+
+.caixa-fim p {
+  margin: 0 0 24px 0;
+  font-size: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Botões de seleção na barra superior */
+.card-professor {
+  position: relative;
+  width: 140px;
+  height: 160px;
+  padding: 0;
+  overflow: hidden;
+  background: #f4eedc;
+  color: #1c1917;
+  border: 3px solid #59391f;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-professor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.custo-professor {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  z-index: 2;
+  font-size: 16px;
+  line-height: 1;
+  color: #141414;
+  text-shadow:
+    -1px -1px 0 #f4eedc,
+     1px -1px 0 #f4eedc,
+    -1px  1px 0 #f4eedc,
+     1px  1px 0 #f4eedc;
+  pointer-events: none;
+}
+
+.professor-sprite {
+  position: absolute;
+  width: 155px;
+  height: 165px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.controles-velocidade {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-velocidade {
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-velocidade:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-velocidade.ativo {
+  background: #ffd54f;
+  color: #141414;
+  border-color: #ffd54f;
+}

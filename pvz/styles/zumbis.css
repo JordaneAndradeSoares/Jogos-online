@@ -1,0 +1,60 @@
+/* Remove contornos, bordas de botão e qualquer texto/badge perto dos zumbis */
+.zumbi-sprite,
+.zumbi-sprite:hover,
+.zumbi-sprite:focus,
+.zumbi-sprite:focus-visible,
+.zumbi-sprite:active {
+    position: absolute;
+    z-index: 25;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    width: 120px;
+    height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.zumbi-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    pointer-events: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.zumbi-badge,
+.zumbi-badge-status {
+    display: none !important;
+}
+
+.zumbi-sprite[data-tipo="rapido"],
+.zumbi-sprite.zumbi-rapido {
+    width: 112px;
+    height: 155px;
+}
+
+.zumbi-sprite[data-tipo="tanque"],
+.zumbi-sprite.zumbi-tanque,
+.zumbi-sprite.zumbi-gigante {
+    width: 145px;
+    height: 195px;
+}
+
+.zumbi-sprite.dano-flash .zumbi-img {
+    filter: brightness(1.55) saturate(1.35);
+}

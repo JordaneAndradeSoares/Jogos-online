@@ -49,13 +49,16 @@
 
         function ajustarEscala() {
             if (!palco) return;
-            const escalaX = window.innerWidth / LARGURA_BASE;
-            const escalaY = window.innerHeight / ALTURA_BASE;
+            const largura = document.documentElement.clientWidth || window.innerWidth;
+            const altura = document.documentElement.clientHeight || window.innerHeight;
+            const escalaX = largura / LARGURA_BASE;
+            const escalaY = altura / ALTURA_BASE;
             const escala = Math.min(escalaX, escalaY);
             palco.style.transform = `scale(${escala})`;
         }
 
         window.addEventListener("resize", ajustarEscala);
+        window.addEventListener("orientationchange", ajustarEscala);
         window.addEventListener("DOMContentLoaded", ajustarEscala);
         ajustarEscala();
         })();

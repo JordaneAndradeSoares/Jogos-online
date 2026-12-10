@@ -1,0 +1,47 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+}
+
+/* Contêiner de qualquer tela / fase */
+.tela-responsiva,
+#jogoRoot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Palco interno de referência (ex.: 1920x1080) escalado ao contêiner */
+#palcoJogo {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  flex: 0 0 auto;
+  transform-origin: center center;
+}
+
+/* Camada jogável e overlays ocupam exatamente o espaço disponível */
+#camadaLinhas,
+#camadaCafes,
+#camadaProfessores,
+#camadaTiros,
+.overlay-vitoria-terminal {
+  width: 100%;
+  height: 100%;
+}

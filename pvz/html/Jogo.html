@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professores vs Zumbiversitários - Fase</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../styles/zumbis.css">
+  <link rel="stylesheet" href="../styles/jogo.css" />
+  <link rel="stylesheet" href="../styles/vitoria.css" />
+  <link rel="stylesheet" href="../styles/botoesHud.css" />
+</head>
+
+<body>
+  <div id="jogoRoot" class="jogo-root" tabindex="0">
+    <div id="palcoJogo" class="palco-jogo modo-dia">
+
+      <header class="hud-topo">
+        <div class="hud-info">
+          <span id="indicadorCafe" class="hud-badge">Café: 50</span>
+        </div>
+
+        <div id="barraProfessores" class="barra-professores">
+            <button type="button" class="card-professor" data-professor="daniel" data-custo="100" title="Daniel (100)">
+                <img src="../images/game/personagens/profiles/daniel-profile.png" alt="Daniel" />
+                <span class="custo-professor">100</span>
+            </button>
+
+            <button type="button" class="card-professor" data-professor="thais" data-custo="125" title="Thais (125)">
+                <img src="../images/game/personagens/profiles/thais-profile.png" alt="Thais" />
+                <span class="custo-professor">125</span>
+            </button>
+
+            <button type="button" class="card-professor" data-professor="lucas" data-custo="100" title="Lucas (100)">
+                <img src="../images/game/personagens/profiles/lucas-profile.png" alt="Lucas" />
+                <span class="custo-professor">100</span>
+            </button>
+
+            <button type="button" class="card-professor" data-professor="marcus" data-custo="150" title="Marcus (150)">
+                <img src="../images/game/personagens/profiles/marcus-profile.png" alt="Marcus" />
+                <span class="custo-professor">150</span>
+            </button>
+
+            <button type="button" class="card-professor" data-professor="philipe" data-custo="150" title="Philipe (150)">
+                <img src="../images/game/personagens/profiles/philipe-profile.png" alt="Philipe" />
+                <span class="custo-professor">150</span>
+            </button>
+
+            <button type="button" class="card-professor" data-professor="glaucia" data-custo="225" title="Gláucia (225)">
+                <img src="../images/game/personagens/profiles/glaucia-profile.png" alt="Gláucia" />
+                <span class="custo-professor">225</span>
+            </button>
+
+            <button type="button" class="card-professor" data-professor="fabricio" data-custo="300" title="Fabrício (300)">
+                <img src="../images/game/personagens/profiles/fabricio-profile.png" alt="Fabrício" />
+                <span class="custo-professor">300</span>
+            </button>
+        </div>
+      </header>
+
+      <main id="campoBatalha" class="campo-batalha">
+        <div id="camadaCafes" class="camada-cafes" aria-live="polite"></div>
+        <div id="camadaLinhas" class="camada-linhas"></div>
+        <div id="camadaProfessores" class="camada-professores"></div>
+        <div id="camadaTiros" class="camada-tiros"></div>
+      </main>
+
+      <div id="overlayFim" class="overlay-vitoria-terminal" hidden>
+        <div class="terminal-vitoria-box">
+          <div id="logVitoriaTerminal" class="terminal-linhas">
+            <p>Inicializando próxima fase...</p>
+            <p>Carregando personagens...</p>
+            <p>Verificando habilidades...</p>
+            <p>Preparando tabuleiro...</p>
+            <p class="destaque-sucesso">Todas as verificações concluídas!</p>
+            <p class="destaque-sucesso">Fase seguinte liberada!</p>
+            <p id="textoFim" class="destaque-sucesso">BUILD SUCCESS :)</p>
+          </div>
+
+          <div class="terminal-botoes">
+            <button id="btnJogarNovamente" type="button" class="btn-terminal ativo">
+              Jogar novamente
+            </button>
+            <button id="btnProximaFase" type="button" class="btn-terminal">
+              Próxima fase
+            </button>
+            <button id="btnVoltarFases" type="button" class="btn-terminal">
+              Voltar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles do HUD da gameplay -->
+      <div class="controles-hud-empilhados" id="controlesHudEmpilhados" aria-label="Controles do jogo">
+        <button type="button" class="btn-hud-pilha" id="btnMenuCentral" title="Voltar ao menu central" aria-label="Voltar ao menu central">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2L3 10.5v1.8h2v8.5h5.5v-6h3v6H19v-8.5h2v-1.8L12 3.2zm5 15.6h-2v-6H9v6H7v-8.1l5-4.1 5 4.1v8.1z" /></svg>
+        </button>
+        <button type="button" class="btn-hud-pilha" id="btnConfiguracoes" title="Configurações" aria-label="Configurações">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.55-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.39 1.03.71 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z" /></svg>
+        </button>
+        <button type="button" class="btn-hud-pilha" id="btnPausarJogo" title="Pausar jogo" aria-label="Pausar jogo" aria-pressed="false">
+          <svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="3.3" height="13" rx="1" /><rect x="14.2" y="5.5" width="3.3" height="13" rx="1" /></svg>
+          <svg class="icone-play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5.5v13l10.5-6.5L8 5.5z" /></svg>
+        </button>
+      </div>
+
+      <div class="modal-hud-jogo" id="modalConfiguracoes" hidden>
+        <div class="caixa-modal-hud">
+          <h3>Configurações</h3>
+          <label class="linha-config-hud"><span>Volume</span><input type="range" id="controleVolumeJogo" min="0" max="100" value="80" /></label>
+          <label class="linha-config-hud"><input type="checkbox" id="checkboxMostrarDicas" checked /><span>Mostrar indicadores visuais</span></label>
+          <div class="acoes-modal-hud"><button type="button" class="btn-acao-modal" id="btnFecharConfiguracoes">Fechar</button></div>
+        </div>
+      </div>
+
+      <div class="banner-pause-jogo" id="bannerPauseJogo" hidden>
+        <div class="caixa-pause-hud"><h3>Jogo Pausado</h3><button type="button" class="btn-acao-modal" id="btnRetomarJogo">Retomar</button></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="controlesVelocidadeJogo" class="controles-velocidade" role="group" aria-label="Velocidade do jogo">
+    <button type="button" class="btn-velocidade" data-velocidade="0.25">0.25x</button>
+    <button type="button" class="btn-velocidade" data-velocidade="0.75">0.75x</button>
+    <button type="button" class="btn-velocidade ativo" data-velocidade="1">1x</button>
+    <button type="button" class="btn-velocidade" data-velocidade="2">2x</button>
+    <button type="button" class="btn-velocidade" data-velocidade="4">4x</button>
+  </div>
+
+  <!-- JS -->
+  <script src="../js/audioConfig.js"></script>
+  <script src="../js/jogo.js"></script>
+  <script src="../js/zumbis.js"></script>
+  <script src="../js/botoesHud.js"></script>
+  
+</body>
+
+</html>

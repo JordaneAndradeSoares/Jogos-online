@@ -1,26 +1,27 @@
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html,
 body {
-  margin: 0;
-  padding: 0;
   width: 100%;
   height: 100%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  background-color: #d7d9dc;
-  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
 }
 
 .selecao-root {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 42%, #f4f5f7 0%, #dcdfe3 70%, #c8ccd2 100%);
+  background: radial-gradient(circle at 50% 45%, #f5f6f8 0%, #dee2e6 72%, #c9ced6 100%);
   outline: none;
 }
 
@@ -28,12 +29,7 @@ body {
   position: relative;
   width: 1920px;
   height: 1080px;
-  min-width: 1920px;
-  min-height: 1080px;
-  max-width: 1920px;
-  max-height: 1080px;
-  transform-origin: center center;
-  user-select: none;
+  flex: 0 0 auto;
 }
 
 /* Linhas pontilhadas entre os níveis */
@@ -48,8 +44,8 @@ body {
 
 .linha-caminho {
   fill: none;
-  stroke: #4c2a19;
-  stroke-width: 10;
+  stroke: #4d2917;
+  stroke-width: 11;
   stroke-linecap: round;
   stroke-dasharray: 16 20;
 }
@@ -90,6 +86,7 @@ body {
   height: 300px;
   border-radius: 50%;
   overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
 }
 
 .nivel-fundo {
@@ -109,10 +106,10 @@ body {
 
 .nivel-borda {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 294px;
-  height: 294px;
+  top: 2px;
+  left: 2px;
+  width: 296px;
+  height: 296px;
   border-radius: 50%;
   border: 6px solid #ffffff;
   pointer-events: none;
@@ -139,8 +136,8 @@ body {
 /* Número no canto superior direito */
 .nivel-numero {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 10px;
+  right: 10px;
   width: 68px;
   height: 68px;
   border-radius: 50%;
@@ -156,15 +153,15 @@ body {
   z-index: 6;
 }
 
-/* Cadeado na base esquerda com tamanho fixo e contido */
+/* Cadeado na base esquerda */
 .nivel-cadeado {
   position: absolute;
   bottom: 6px;
   left: 6px;
-  width: 78px !important;
-  height: 78px !important;
-  max-width: 78px !important;
-  max-height: 78px !important;
+  width: 78px;
+  height: 78px;
+  max-width: 78px;
+  max-height: 78px;
   object-fit: contain;
   pointer-events: none;
   z-index: 7;
@@ -197,15 +194,16 @@ body {
   display: block;
 }
 
-/* Painel flutuante de informações */
+/* Painel flutuante de informações (estilo da imagem) */
 .painel-info {
   position: absolute;
   width: 520px;
-  background-color: #f4eedc;
-  border: 6px solid #59391f;
+  min-height: 190px;
+  background-color: #f6f1e2;
+  border: 5px solid #59391f;
   border-radius: 14px;
   padding: 18px 22px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
   pointer-events: none;
   z-index: 25;
 }
@@ -214,12 +212,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .painel-info-textos {
-  width: 330px;
-  flex-shrink: 0;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -248,6 +246,7 @@ body {
 
 .painel-info-arma-wrap {
   width: 126px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -259,7 +258,7 @@ body {
   object-fit: contain;
 }
 
-/* Botão voltar */
+/* Botão voltar circular */
 .botao-voltar {
   position: absolute;
   width: 154px;

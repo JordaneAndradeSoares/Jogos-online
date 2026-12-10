@@ -126,13 +126,20 @@
     }
 
     _atualizarEscala() {
-      if (!this.root || !this.palco) return;
-      const rw = this.root.clientWidth || window.innerWidth;
-      const rh = this.root.clientHeight || window.innerHeight;
-      const s = Math.min(rw / LARGURA_PALCO, rh / ALTURA_PALCO);
-      if (s > 0) {
-        this.palco.style.transform = `scale(${s})`;
-      }
+        if (!this.root || !this.palco) return;
+
+        const larguraDisponivel = this.root.clientWidth;
+        const alturaDisponivel = this.root.clientHeight;
+
+        if (larguraDisponivel <= 0 || alturaDisponivel <= 0) return;
+
+        const escalaLargura = larguraDisponivel / LARGURA_PALCO;
+        const escalaAltura = alturaDisponivel / ALTURA_PALCO;
+
+        const escala = Math.min(escalaLargura, escalaAltura);
+
+        this.palco.style.transformOrigin = "center center";
+        this.palco.style.transform = `scale(${escala})`;
     }
 
     _faseLiberada(numero) {
@@ -150,8 +157,9 @@
     }
 
     _configurarNos() {
+      
       const totalNos = PROFESSORES_DESBLOQUEAVEIS.length;
-      const totalFases = Math.min(totalNos, Math.max(1, this.totalFasesCatalogo));
+      const totalFases = totalNos;
 
       for (let n = 1; n <= totalNos; n++) {
         const no = this.palco?.querySelector(`#nivel${n}`);
@@ -165,7 +173,8 @@
         }
 
         if (linha) linha.classList.remove("linha-oculta");
-
+        this._mostrar(no, true);
+        
         const concluida = n <= this.progressao.fasesConcluidas;
         const liberada = this._faseLiberada(n);
         const professor = PROFESSORES_DESBLOQUEAVEIS[n - 1];
