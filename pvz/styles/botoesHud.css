@@ -118,3 +118,117 @@
 .btn-acao-modal:hover {
     background: #3b3b46;
 }
+
+/* Janela de configurações no estilo BIOS, compacta para manter a fase visível */
+.modal-hud-jogo {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.34);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-hud-jogo[hidden] { display: none; }
+
+.caixa-modal-hud.bios-mini {
+    width: min(760px, 86vw);
+    max-height: min(560px, 82vh);
+    min-width: 0;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    color: #000078;
+    background: #b8b8b8;
+    border: 3px solid #2b2b30;
+    border-radius: 2px;
+    box-shadow: 0 12px 36px rgba(0,0,0,.55);
+    font-family: "Courier New", monospace;
+}
+
+.bios-mini-topbar {
+    min-height: 48px;
+    padding: 7px 12px;
+    display: grid;
+    grid-template-columns: 72px 1fr 72px;
+    align-items: center;
+    color: #fff;
+    background: #000080;
+}
+.bios-mini-topbar h2 {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(15px, 2vw, 21px);
+    letter-spacing: 1px;
+}
+.bios-mini-exit, .bios-mini-footer button {
+    border: 1px solid #fff;
+    border-radius: 0;
+    padding: 5px 10px;
+    color: #fff;
+    background: #000080;
+    font: inherit;
+    cursor: pointer;
+}
+.bios-mini-exit { justify-self: end; }
+.bios-mini-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    min-height: 220px;
+}
+.bios-mini-config { padding: 22px 28px; }
+.bios-mini-config h3, .bios-mini-help h3 {
+    margin: 0 0 20px;
+    font-size: 16px;
+    color: #000078;
+}
+.bios-mini-label { display: block; margin-bottom: 10px; font-weight: bold; }
+#controleVolumeJogo {
+    width: 100%;
+    accent-color: #000080;
+    cursor: pointer;
+}
+.bios-mini-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    color: #555;
+    font-size: 11px;
+}
+.bios-mini-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.bios-mini-check input { width: 18px; height: 18px; accent-color: #000080; }
+.bios-mini-help {
+    padding: 22px 18px;
+    border-left: 2px solid #7d7d7d;
+    background: #9e9e9e;
+}
+.bios-mini-help h3 { color: #262626; }
+.bios-mini-help p { margin: 0; line-height: 1.45; font-size: 13px; }
+.bios-mini-footer {
+    min-height: 40px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: #fff;
+    background: #000080;
+    font-size: 11px;
+}
+.bios-mini-footer button { margin-left: auto; padding: 4px 12px; }
+
+@media (max-width: 560px) {
+    .caixa-modal-hud.bios-mini { width: min(94vw, 430px); max-height: 86vh; }
+    .bios-mini-main { grid-template-columns: 1fr; }
+    .bios-mini-config { padding: 18px; }
+    .bios-mini-help { display: none; }
+    .bios-mini-footer { gap: 10px; }
+}

@@ -8,6 +8,7 @@
 
         const modalConfig = document.getElementById("modalConfiguracoes");
         const btnFecharConfig = document.getElementById("btnFecharConfiguracoes");
+        const btnFecharConfigRodape = document.getElementById("btnFecharConfiguracoesRodape");
         const controleVolume = document.getElementById("controleVolumeJogo");
         const checkboxDicas = document.getElementById("checkboxMostrarDicas");
 
@@ -15,6 +16,7 @@
         const btnRetomar = document.getElementById("btnRetomarJogo");
 
         let pausado = false;
+        let pausadoAntesConfiguracoes = false;
 
         function atualizarEstadoPause(novoEstado) {
             pausado = Boolean(novoEstado);
@@ -33,7 +35,7 @@
             }
 
             if (bannerPause) {
-                bannerPause.hidden = !pausado;
+                bannerPause.hidden = !pausado || (modalConfig && !modalConfig.hidden);
             }
 
             document.dispatchEvent(
@@ -47,13 +49,25 @@
 
         btnConfig?.addEventListener("click", () => {
             if (!modalConfig) return;
+
+            pausadoAntesConfiguracoes = pausado;
+
             modalConfig.hidden = false;
+            atualizarEstadoPause(true);
         });
 
-        btnFecharConfig?.addEventListener("click", () => {
+        const fecharConfiguracoes = () => {
             if (!modalConfig) return;
+
             modalConfig.hidden = true;
-        });
+
+            atualizarEstadoPause(pausadoAntesConfiguracoes);
+        };
+
+        document.addEventListener("jogo:configuracoes-fechadas", fecharConfiguracoes);
+
+        btnFecharConfig?.addEventListener("click", fecharConfiguracoes);
+        btnFecharConfigRodape?.addEventListener("click", fecharConfiguracoes);
 
         modalConfig?.addEventListener("click", (event) => {
             if (event.target === modalConfig) {

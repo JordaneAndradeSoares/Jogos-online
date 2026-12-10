@@ -229,11 +229,6 @@ html, body {
   transition: transform 0.85s linear, opacity 0.2s ease 0.8s;
 }
 
-.carrinho-sprite.disparado {
-  transform: translate(1950px, -50%);
-  opacity: 0;
-}
-
 /* Camadas de professores e tiros */
 .camada-professores,
 .camada-tiros {

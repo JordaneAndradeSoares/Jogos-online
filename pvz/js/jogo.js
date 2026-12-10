@@ -16,6 +16,19 @@
         portaAberta: "../images/game/itens/saida-aberta.png"
     };
 
+    function tocarSomJogo(caminho, categoria = "efeitos", volumeBase = 1) {
+        const audio = new Audio(caminho);
+
+        if (window.pvzAudioConfig) {
+            audio.volume = window.pvzAudioConfig.calcularVolume(
+                categoria,
+                volumeBase
+            );
+        }
+
+        audio.play().catch(() => {});
+    }
+
     function criarSpritesProfessor(pasta, prefixo, total = 12) {
         const lista = [];
         for (let i = 1; i <= total; i++) {
@@ -346,7 +359,9 @@
                     portaEl,
                     portaX: 12,
                     portaAberta: false,
-                    carrinhoDisponivel: true
+                    carrinhoDisponivel: true,
+                    carrinhoEmMovimento: false,
+                    carrinhoX: 128
                 };
 
                 portaEl.onerror = () => {
@@ -454,7 +469,9 @@
             if (this.encerrada || !this.professorSelecionado) return;
 
             const cfg = CATALOGO_PROFESSORES[this.professorSelecionado];
+            const chaveProfessor = this.professorSelecionado;
             const linha = this.linhas[linhaIdx];
+
             if (!cfg || !linha) return;
 
             const baseEl = this.camadaProfessores || linha.el;
@@ -534,6 +551,11 @@
                 ativo: true
             });
 
+            tocarSomJogo(
+                `../audio/voicelines/${chaveProfessor}.mp3`,
+                "vozes"
+            );
+
             this.professorSelecionado = null;
             document
                 .querySelectorAll(".card-professor")
@@ -597,6 +619,27 @@
                 el,
                 ativo: true
             });
+
+            const sonsAtaque = {
+                daniel: "tiro3.mp3",
+                philipe: "tiro2.mp3",
+                thais: "tiro1.mp3",
+                lucas: "pancasa.mp3",
+                marcus: "lego.mp3",
+                fabricio: "lase.mp3",
+                glaucia: "fogo.mp3"
+            };
+
+            const nomeProfessor = String(professor.nome).toLowerCase();
+            const somAtaque = sonsAtaque[nomeProfessor];
+
+            if (somAtaque) {
+                tocarSomJogo(
+                    `../audio/tiros/${somAtaque}`,
+                    "efeitos",
+                    0.55
+                );
+            }
         }
 
         _vincularEventos() {
@@ -871,23 +914,55 @@
 
         _ativarCarrinhoLinha(linhaIdx) {
             const linha = this.linhas[linhaIdx];
+
             if (!linha || !linha.carrinhoDisponivel) return;
+
             linha.carrinhoDisponivel = false;
+            linha.carrinhoEmMovimento = true;
+            linha.carrinhoX = 128;
 
             if (linha.carrinhoEl) {
-                linha.carrinhoEl.classList.add("disparado");
-                const sumirId = window.setTimeout(() => {
-                    if (linha.carrinhoEl && linha.carrinhoEl.isConnected) {
-                        linha.carrinhoEl.style.display = "none";
-                        linha.carrinhoEl.remove();
-                    }
-                }, 900);
-                this.timers.push(sumirId);
+                linha.carrinhoEl.style.left = `${linha.carrinhoX}px`;
+                linha.carrinhoEl.style.opacity = "1";
+                linha.carrinhoEl.style.transform = "translateY(-50%)";
             }
+        }
 
-            for (const z of [...this.zumbisAtivos]) {
-                if (z.vivo && z.linha === linhaIdx) {
-                    this._removerZumbi(z, true);
+        _atualizarCarrinhos(dt) {
+            for (const linha of this.linhas) {
+                if (!linha.carrinhoEmMovimento) continue;
+
+                // Velocidade do carrinho.
+                linha.carrinhoX += 1000 * dt;
+
+                if (linha.carrinhoEl) {
+                    linha.carrinhoEl.style.left = `${linha.carrinhoX}px`;
+                }
+
+                // Verifica colisão individual com cada zumbi.
+                for (const z of [...this.zumbisAtivos]) {
+                    if (!z || !z.vivo || z.linha !== linha.indice) continue;
+
+                    const larguraCarrinho = 132;
+                    const larguraZumbi = 120;
+
+                    const colisao =
+                        linha.carrinhoX < z.x + larguraZumbi &&
+                        linha.carrinhoX + larguraCarrinho > z.x;
+
+                    if (colisao) {
+                        this._removerZumbi(z, true);
+                    }
+                }
+
+                // Remove o carrinho quando chegar ao final da linha.
+                if (linha.carrinhoX > LARGURA_PALCO) {
+                    linha.carrinhoEmMovimento = false;
+
+                    if (linha.carrinhoEl) {
+                        linha.carrinhoEl.remove();
+                        linha.carrinhoEl = null;
+                    }
                 }
             }
         }
@@ -991,6 +1066,8 @@
 
                 const moduloZumbis = window.ModuloZumbis;
                 for (const z of [...this.zumbisAtivos]) {
+
+                    this._atualizarCarrinhos(dt);
                     if (!z || !z.vivo || z.hp <= 0) continue;
 
                     if (z.chave === "trote" && !z.pulando && !z.jaPulouProfessor && typeof z.podeIniciarPuloEmProfessor === "function") {

@@ -23,6 +23,8 @@
 
       this.aoApertarTecla = (e) => {
         if (e.key === "Escape") {
+          const modalGameplay = document.getElementById("modalConfiguracoes");
+          if (modalGameplay && modalGameplay.hidden) return;
           e.preventDefault();
           this.voltar(e);
         }
@@ -81,6 +83,16 @@
     }
 
     voltar(event) {
+      const modalGameplay = document.getElementById("modalConfiguracoes");
+      
+      if (modalGameplay && !modalGameplay.hidden) {
+
+        modalGameplay.hidden = true;
+        document.dispatchEvent(new CustomEvent("jogo:configuracoes-fechadas"));
+        return;
+        
+      }
+
       const gerenciador = this.gerenciadorDeTelas || window.gerenciadorDeTelas;
       if (gerenciador && typeof gerenciador.fecharConfiguracoes === "function") {
         gerenciador.fecharConfiguracoes();
