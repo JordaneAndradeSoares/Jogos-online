@@ -1,0 +1,310 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Consolas", "Courier New", "Lucida Console", monospace;
+}
+
+.bios-root {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #1f1f23;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.bios-screen {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 740px;
+  background-color: #b8b8b8;
+  border: 3px solid #2b2b30;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Barra superior */
+.bios-topbar {
+  background-color: #000080;
+  color: #ffffff;
+  min-height: 68px;
+  padding: 10px 22px;
+  display: grid;
+  grid-template-columns: 120px 1fr 120px;
+  align-items: center;
+}
+
+.bios-topbar-spacer {
+  display: block;
+}
+
+.bios-topbar-title {
+  margin: 0;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.bios-exit-btn {
+  justify-self: end;
+  background-color: #000080;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-family: inherit;
+  font-size: 20px;
+  padding: 8px 26px;
+  cursor: pointer;
+}
+
+.bios-exit-btn:hover {
+  background-color: #1414a8;
+}
+
+.bios-exit-btn:active {
+  background-color: #ffffff;
+  color: #000080;
+}
+
+/* Corpo principal */
+.bios-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.bios-config-column {
+  flex: 1;
+  background-color: #b8b8b8;
+  padding: 28px 54px 36px 54px;
+  display: flex;
+  flex-direction: column;
+}
+
+.bios-section-title {
+  margin: 0 0 26px 0;
+  color: #000078;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.bios-control-group {
+  margin-bottom: 22px;
+  max-width: 920px;
+}
+
+.bios-label {
+  display: block;
+  color: #000078;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+/* Slider estilo BIOS */
+.bios-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  background-color: #d6d6d6;
+  border: 1px solid #888888;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+}
+
+.bios-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #e6e6e6;
+  border: 1px solid #777777;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.bios-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #e6e6e6;
+  border: 1px solid #777777;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.bios-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: #555555;
+  font-size: 14px;
+  margin-top: 8px;
+  padding: 0 4px;
+}
+
+/* Checkbox Mute All Sounds */
+.bios-mute-group {
+  margin-top: 8px;
+}
+
+.bios-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bios-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  background-color: #e8e8e8;
+  border: 2px solid #9c9c9c;
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+}
+
+.bios-checkbox:checked {
+  background-color: #000080;
+  border-color: #000080;
+}
+
+.bios-checkbox:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bios-checkbox-label {
+  color: #000078;
+  font-size: 20px;
+}
+
+/* Botões Apply e Back */
+.bios-actions {
+  margin-top: 34px;
+  padding-left: 245px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.bios-btn {
+  min-width: 175px;
+  height: 54px;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 20px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.bios-btn-apply {
+  background-color: #000080;
+  color: #ffffff;
+}
+
+.bios-btn-apply:hover {
+  background-color: #1414a8;
+}
+
+.bios-btn-back {
+  background-color: #666666;
+  color: #dcdcdc;
+}
+
+.bios-btn-back:hover {
+  background-color: #777777;
+  color: #ffffff;
+}
+
+/* Coluna lateral Item Specific Help */
+.bios-help-column {
+  width: 315px;
+  flex-shrink: 0;
+  background-color: #9e9e9e;
+  border-left: 2px solid #7d7d7d;
+  padding: 28px 26px;
+}
+
+.bios-help-title {
+  margin: 0 0 22px 0;
+  color: #262626;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.bios-help-text {
+  margin: 0;
+  color: #000078;
+  font-size: 18px;
+  line-height: 1.38;
+  white-space: pre-line;
+}
+
+/* Barra inferior */
+.bios-footer {
+  background-color: #000080;
+  color: #ffffff;
+  min-height: 44px;
+  padding: 8px 22px;
+  display: flex;
+  align-items: center;
+  gap: 46px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 960px) {
+  .bios-main {
+    flex-direction: column;
+  }
+
+  .bios-help-column {
+    width: 100%;
+    border-left: none;
+    border-top: 2px solid #7d7d7d;
+  }
+
+  .bios-actions {
+    padding-left: 0;
+  }
+
+  .bios-topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .bios-topbar-spacer {
+    display: none;
+  }
+
+  .bios-topbar-title {
+    text-align: left;
+    font-size: 24px;
+  }
+}

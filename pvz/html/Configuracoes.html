@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIOS Setup Utility - Configurações</title>
+  <link rel="stylesheet" href="../styles/configuracoes.css" />
+</head>
+
+<body>
+  <div id="root" class="bios-root" tabindex="0" data-controller="com.poo2026_2.controller.ExtrasController">
+    <div class="bios-screen">
+
+      <!-- Barra superior -->
+      <header class="bios-topbar">
+        <span class="bios-topbar-spacer"></span>
+        <h1 class="bios-topbar-title">BIOS Setup Utility</h1>
+        <button type="button" id="btnExitTop" class="bios-exit-btn" data-action="voltar">Exit</button>
+      </header>
+
+      <!-- Área principal -->
+      <div class="bios-main">
+        <section class="bios-config-column" aria-label="System Configuration">
+          <h2 class="bios-section-title">System Configuration</h2>
+
+          <!-- Music Volume -->
+          <div class="bios-control-group" data-help="music">
+            <label for="sliderMusica" class="bios-label">Music Volume:</label>
+            <input
+              type="range"
+              id="sliderMusica"
+              class="bios-slider"
+              min="0"
+              max="100"
+              step="1"
+              value="45"
+              data-action="alterarMusica"
+            />
+            <div class="bios-ticks" aria-hidden="true">
+              <span>0</span>
+              <span>25</span>
+              <span>50</span>
+              <span>75</span>
+              <span>100</span>
+            </div>
+          </div>
+
+          <!-- Sound Effects Volume -->
+          <div class="bios-control-group" data-help="sfx">
+            <label for="sliderEfeitos" class="bios-label">Sound Effects Volume:</label>
+            <input
+              type="range"
+              id="sliderEfeitos"
+              class="bios-slider"
+              min="0"
+              max="100"
+              step="1"
+              value="100"
+              data-action="alterarEfeitos"
+            />
+            <div class="bios-ticks" aria-hidden="true">
+              <span>0</span>
+              <span>25</span>
+              <span>50</span>
+              <span>75</span>
+              <span>100</span>
+            </div>
+          </div>
+
+          <!-- Voices Volume -->
+          <div class="bios-control-group" data-help="voices">
+            <label for="sliderVozes" class="bios-label">Voices Volume:</label>
+            <input
+              type="range"
+              id="sliderVozes"
+              class="bios-slider"
+              min="0"
+              max="100"
+              step="1"
+              value="100"
+              data-action="alterarVozes"
+            />
+            <div class="bios-ticks" aria-hidden="true">
+              <span>0</span>
+              <span>25</span>
+              <span>50</span>
+              <span>75</span>
+              <span>100</span>
+            </div>
+          </div>
+
+          <!-- Mute All Sounds -->
+          <div class="bios-control-group bios-mute-group" data-help="mute">
+            <label for="checkMudo" class="bios-checkbox-row">
+              <input
+                type="checkbox"
+                id="checkMudo"
+                class="bios-checkbox"
+                data-action="alternarMudo"
+              />
+              <span class="bios-checkbox-label">Mute All Sounds</span>
+            </label>
+          </div>
+
+          <!-- Ações -->
+          <div class="bios-actions">
+            <button type="button" id="btnAplicar" class="bios-btn bios-btn-apply" data-action="aplicar">
+              Apply
+            </button>
+            <button type="button" id="btnVoltar" class="bios-btn bios-btn-back" data-action="voltar">
+              Back
+            </button>
+          </div>
+        </section>
+
+        <!-- Coluna lateral de ajuda -->
+        <aside class="bios-help-column" aria-label="Item Specific Help">
+          <h2 class="bios-help-title">Item Specific Help</h2>
+          <p id="biosHelpText" class="bios-help-text">
+            Configure your game
+            settings. Adjust music,
+            sound effects and voices
+            volume. Enable mute to
+            silence all sounds.
+            Press Apply to save.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Rodapé -->
+      <footer class="bios-footer">
+        <span>ENTER: Select</span>
+        <span>ESC: Back</span>
+        <span>Apply: Save</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="../js/audioConfig.js"></script>
+  <script src="../js/configuracoes.js"></script>
+  <script src="../js/audioConfig.js"></script>
+</body>
+
+</html>

@@ -285,10 +285,15 @@
   // =========================================================================
   const somBotaoHover = new Audio("./audio/botao-hover.mp3");
   somBotaoHover.preload = "auto";
+  window.pvzAudioConfig?.registrarAudio(somBotaoHover, "efeitos", 1.0);
 
   function tocarSomBotao(tipo = "hover") {
     try {
+      const cfg = window.pvzAudioConfig?.lerConfig();
+      if (cfg?.mudo) return;
+
       if (tipo === "hover") {
+        window.pvzAudioConfig?.registrarAudio(somBotaoHover, "efeitos", 1.0);
         somBotaoHover.currentTime = 0;
         somBotaoHover.play().catch(() => {});
         return;
@@ -310,10 +315,13 @@
       const agora = ctx.currentTime;
 
       if (tipo === "click") {
+        const ganhoClick = window.pvzAudioConfig
+          ? window.pvzAudioConfig.calcularVolume("efeitos", 0.14)
+          : 0.14;
         osc.type = "triangle";
         osc.frequency.setValueAtTime(520, agora);
         osc.frequency.exponentialRampToValueAtTime(240, agora + 0.09);
-        gain.gain.setValueAtTime(0.14, agora);
+        gain.gain.setValueAtTime(Math.max(0.0001, ganhoClick), agora);
         gain.gain.exponentialRampToValueAtTime(0.001, agora + 0.1);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -346,14 +354,19 @@
   ];
   SONS_TROVAO.forEach((audio) => {
     audio.preload = "auto";
+    window.pvzAudioConfig?.registrarAudio(audio, "efeitos", 1.0);
   });
 
   let indiceTrovaoAtual = 0;
 
   function tocarTrovao() {
     try {
+      const cfg = window.pvzAudioConfig?.lerConfig();
+      if (cfg?.mudo || !SONS_TROVAO.length) return;
+
       const audio = SONS_TROVAO[indiceTrovaoAtual % SONS_TROVAO.length];
       indiceTrovaoAtual++;
+      window.pvzAudioConfig?.registrarAudio(audio, "efeitos", 1.0);
       audio.currentTime = 0;
       audio.play().catch(() => {});
     } catch (_) {}
@@ -481,6 +494,7 @@
   MUSICA_MENU.loop = true;
   MUSICA_MENU.preload = "auto";
   MUSICA_MENU.volume = 0.45;
+  window.pvzAudioConfig?.registrarAudio(MUSICA_MENU, "musica", 0.45);
 
   let musicaMenuAtiva = true;
 
@@ -497,8 +511,15 @@
   }
 
   function tocarMusicaMenu() {
+    const cfg = window.pvzAudioConfig?.lerConfig();
+    if (cfg?.mudo) {
+      MUSICA_MENU.pause();
+      return;
+    }
+
     if (!musicaMenuAtiva || !menuEstaVisivel() || document.hidden) return;
 
+    window.pvzAudioConfig?.registrarAudio(MUSICA_MENU, "musica", 0.45);
     MUSICA_MENU.play().catch(() => {
       // Aguarda a primeira interação do usuário caso o navegador bloqueie autoplay
     });
@@ -533,6 +554,16 @@
       }
     });
 
+    window.addEventListener("focus", () => {
+      window.pvzAudioConfig?.aplicarEmTodosAudios();
+      tocarMusicaMenu();
+    });
+
+    window.addEventListener("pvz:config-alterada", () => {
+      window.pvzAudioConfig?.aplicarEmTodosAudios();
+      tocarMusicaMenu();
+    });
+
     // Observa caso o menu seja escondido ou removido do DOM ao trocar de tela
     const palco = document.getElementById("palco");
     if (palco && palco.parentNode) {
@@ -559,7 +590,12 @@
       },
       parar: pararMusicaMenu,
       volume: (valor) => {
-        MUSICA_MENU.volume = Math.max(0, Math.min(1, Number(valor)));
+        const vol = Math.max(0, Math.min(1, Number(valor)));
+        if (window.pvzAudioConfig?.salvarConfig) {
+          window.pvzAudioConfig.salvarConfig({ volumeMusica: vol });
+        } else {
+          MUSICA_MENU.volume = vol;
+        }
       }
     };
   }
@@ -572,11 +608,12 @@
     criarFumacaCanecas();
     const itens = criarPersonagens(camadaPersonagens);
     iniciarLoop(itens);
-   
+
     configurarSonsBotoes();
     iniciarClimaNoturno();
     configurarMusicaMenu();
     configurarBotaoCreditos();
+    configurarBotaoConfiguracoes();
   }
 
   if (document.readyState === "loading") {
@@ -615,4 +652,27 @@
     );
   }
 
+  // =========================================================================
+  // 4. Configurações do jogo
+  // =========================================================================
+  function configurarBotaoConfiguracoes() {
+    const btnConfig =
+      document.getElementById("btnConfiguracoes") ||
+      document.querySelector('[data-action="#abrirConfiguracoes"]');
+
+    if (!btnConfig || btnConfig.dataset.configConfigurado === "1") return;
+    btnConfig.dataset.configConfigurado = "1";
+
+    btnConfig.addEventListener(
+      "click",
+      (evento) => {
+        evento.preventDefault();
+        if (typeof window.menuMusica?.parar === "function") {
+          window.menuMusica.parar();
+        }
+        window.location.assign("./html/configuracoes.html");
+      },
+      true
+    );
+  }
 })();
