@@ -630,7 +630,7 @@
                 glaucia: "fogo.mp3"
             };
 
-            const nomeProfessor = String(professor.nome).toLowerCase();
+            const nomeProfessor = Object.keys(CATALOGO_PROFESSORES).find(chave => CATALOGO_PROFESSORES[chave] === professor.cfg);
             const somAtaque = sonsAtaque[nomeProfessor];
 
             if (somAtaque) {
@@ -1062,12 +1062,15 @@
                         }
                     }
                 }
+                
                 this.tirosAtivos = this.tirosAtivos.filter((t) => t.ativo);
 
+                this._atualizarCarrinhos(dt);
+
                 const moduloZumbis = window.ModuloZumbis;
+
                 for (const z of [...this.zumbisAtivos]) {
 
-                    this._atualizarCarrinhos(dt);
                     if (!z || !z.vivo || z.hp <= 0) continue;
 
                     if (z.chave === "trote" && !z.pulando && !z.jaPulouProfessor && typeof z.podeIniciarPuloEmProfessor === "function") {
