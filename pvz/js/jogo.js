@@ -194,9 +194,12 @@
     }
 
     function obterNumeroFase() {
+
         const params = new URLSearchParams(window.location.search);
         const n = Number.parseInt(params.get("fase") || "", 10);
+
         if (Number.isInteger(n) && n >= 1) return n;
+
         const sel = Number.parseInt(window.SelecaoNivelController?.faseSelecionada || "", 10);
         return Number.isInteger(sel) && sel >= 1 ? sel : 1;
     }
@@ -299,7 +302,18 @@
                 btn.className = "card-professor";
                 btn.dataset.professor = chave;
                 btn.dataset.custo = String(cfg.custo);
-                btn.title = `${cfg.nome} (${cfg.custo})`;
+
+                const nomesProfessores = {
+                    daniel: "Daniel",
+                    thais: "Thaís",
+                    lucas: "Lucas",
+                    marcus: "Marcus",
+                    philipe: "Philipe",
+                    glaucia: "Gláucia",
+                    fabricio: "Fabrício"
+                };
+
+                btn.title = nomesProfessores[chave] || chave;
 
                 const img = document.createElement("img");
                 img.src = cfg.profile || `../images/game/personagens/profiles/${chave}-profile.png`;
