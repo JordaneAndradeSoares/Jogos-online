@@ -670,7 +670,7 @@
         if (typeof window.menuMusica?.parar === "function") {
           window.menuMusica.parar();
         }
-        window.location.assign("./html/configuracoes.html");
+        window.location.assign("./html/Configuracoes.html");
       },
       true
     );
