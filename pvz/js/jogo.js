@@ -662,12 +662,12 @@
 
             document.getElementById("btnVoltarFases")?.addEventListener("click", () => {
                 this._limparTimers();
-                window.location.assign("./Fases_2.html");
+                window.location.assign("./Fases.html");
             });
 
             document.getElementById("btnContinuarFases")?.addEventListener("click", () => {
                 this._limparTimers();
-                window.location.assign("./Fases_2.html");
+                window.location.assign("./Fases.html");
             });
 
             document.getElementById("btnJogarNovamente")?.addEventListener("click", () => {
