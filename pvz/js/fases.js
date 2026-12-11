@@ -304,7 +304,7 @@
       if (gerenciador && typeof gerenciador.mudarTela === "function") {
         gerenciador.mudarTela("Jogo.fxml");
       } else {
-        window.location.assign(`./jogo.html?fase=${n}`);
+        window.location.assign(`./Jogo.html?fase=${n}`);
       }
     }
 

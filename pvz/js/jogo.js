@@ -672,13 +672,13 @@
 
             document.getElementById("btnJogarNovamente")?.addEventListener("click", () => {
                 this._limparTimers();
-                window.location.assign(`./jogo.html?fase=${this.numeroFase}`);
+                window.location.assign(`./Jogo.html?fase=${this.numeroFase}`);
             });
 
             document.getElementById("btnProximaFase")?.addEventListener("click", () => {
                 this._limparTimers();
                 const proxima = this.numeroFase + 1;
-                window.location.assign(`./jogo.html?fase=${proxima}`);
+                window.location.assign(`./Jogo.html?fase=${proxima}`);
             });
         }
 
