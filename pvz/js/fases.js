@@ -110,7 +110,6 @@
       this._configurarPontoFinal();
 
       if (this.btnVoltar) {
-        this.btnVoltar.addEventListener("mouseenter", () => this._tocarSomHoverBotao());
         this.btnVoltar.addEventListener("click", (e) => {
           e.preventDefault();
           this.voltar();
@@ -209,14 +208,27 @@
       const liberada = DESBLOQUEAR_TODOS || Boolean(this.progressao.faseFinalLiberada);
       this._mostrar(this.pontoFinal, liberada);
     }
+ 
+    aoClicarFinal(evento) {
+      if (evento) evento.preventDefault();
 
-    aoClicarFinal(_evento) {
-      const gerenciador = this.gerenciadorDeTelas || window.gerenciadorDeTelas;
-      if (gerenciador && typeof gerenciador.mudarTela === "function") {
-        gerenciador.mudarTela("UltimaFase.fxml");
-      } else {
-        window.location.assign("./ultimaFase.html");
+      const liberada =
+        DESBLOQUEAR_TODOS ||
+        Boolean(this.progressao.faseFinalLiberada);
+
+      if (!liberada) return;
+
+      if (typeof window.AudioManager?.pararMusica === "function") {
+        window.AudioManager.pararMusica();
+      } else if (typeof window.menuMusica?.parar === "function") {
+        window.menuMusica.parar();
       }
+
+      this.faseSelecionada = 9;
+      window.SelecaoNivelController.faseSelecionada = 9;
+
+      // Abre a fase final (mesmo sistema das outras fases).
+      window.location.assign(`./Jogo.html?fase=9`);
     }
 
     _carregarArma(professor, imgEl) {

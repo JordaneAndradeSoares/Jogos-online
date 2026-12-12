@@ -5,7 +5,6 @@
     const TOTAL_COLUNAS = 9;
     const COLUNA_INICIAL_PROFESSOR = 1;
     const DISTANCIA_ABERTURA_PORTA = 260;
-    const LIMITE_ESQUERDA = 240;
     const CHAVE_PROGRESSO = "pvz_progressao_niveis_v1";
 
     const SPRITES = {
@@ -29,126 +28,73 @@
         audio.play().catch(() => {});
     }
 
-    function criarSpritesProfessor(pasta, prefixo, total = 12) {
-        const lista = [];
-        for (let i = 1; i <= total; i++) {
-            lista.push(`../images/game/personagens/professores/${pasta}/${prefixo}${i}.png`);
-        }
-        return lista;
+    const CATALOGO_PROFESSORES = window.CATALOGO_PROFESSORES;
+
+    if (!CATALOGO_PROFESSORES) {
+        throw new Error("O arquivo professores.js não foi carregado.");
     }
 
-    const CATALOGO_PROFESSORES = {
-        daniel: {
-            custo: 100,
-            hp: 300,
-            cadencia: 1.4,
-            dano: 20,
-            velocidadeTiro: 560,
-            profile: "../images/game/personagens/profiles/daniel-profile.png",
-            sprites: criarSpritesProfessor("daniel", "daniel", 12),
-            spriteTiro: "../images/weapons/daniel.png"
-        },
-        thais: {
-            custo: 125,
-            hp: 300,
-            cadencia: 1.4,
-            dano: 20,
-            velocidadeTiro: 560,
-            profile: "../images/game/personagens/profiles/thais-profile.png",
-            sprites: criarSpritesProfessor("thais", "thais", 12),
-            spriteTiro: "../images/weapons/thais.png"
-        },
-        lucas: {
-            custo: 100,
-            hp: 400,
-            cadencia: 1.5,
-            dano: 25,
-            velocidadeTiro: 560,
-            profile: "../images/game/personagens/profiles/lucas-profile.png",
-            sprites: criarSpritesProfessor("lucas", "lucas", 12),
-            spriteTiro: "../images/weapons/lucas.png"
-        },
-        marcus: {
-            custo: 150,
-            hp: 800,
-            cadencia: 1.6,
-            dano: 20,
-            velocidadeTiro: 540,
-            profile: "../images/game/personagens/profiles/marcus-profile.png",
-            sprites: criarSpritesProfessor("marcus", "marcus", 12),
-            spriteTiro: "../images/weapons/marcus.png"
-        },
-        philipe: {
-            custo: 150,
-            hp: 300,
-            cadencia: 1.425,
-            dano: 20,
-            velocidadeTiro: 560,
-            profile: "../images/game/personagens/profiles/philipe-profile.png",
-            sprites: criarSpritesProfessor("philipe", "philipe", 12),
-            spriteTiro: "../images/weapons/philipe.png"
-        },
-        glaucia: {
-            custo: 225,
-            hp: 350,
-            cadencia: 1.5,
-            dano: 45,
-            velocidadeTiro: 580,
-            profile: "../images/game/personagens/profiles/glaucia-profile.png",
-            sprites: criarSpritesProfessor("glaucia", "glaucia", 12),
-            spriteTiro: "../images/weapons/glaucia.png"
-        },
-        fabricio: {
-            custo: 300,
-            hp: 450,
-            cadencia: 1.2,
-            dano: 50,
-            velocidadeTiro: 620,
-            profile: "../images/game/personagens/profiles/fabricio-profile.png",
-            sprites: criarSpritesProfessor("fabricio", "fabricio", 12),
-            spriteTiro: "../images/weapons/fabricio.png"
-        }
-    };
+    if (!window.CAFETEIRA_CONFIG || !window.Cafeteira) {
+        throw new Error("O arquivo cafeteira.js não foi carregado.");
+    }
+
+    CATALOGO_PROFESSORES.cafeteira = window.CAFETEIRA_CONFIG;
 
     const CONFIG_FASES = {
+
+        // pode usar o daniel e a cafeteira
         1: {
-            cafeInicial: 50,
-            permitidos: ["daniel", "thais", "lucas", "marcus", "philipe", "glaucia", "fabricio"],
+            cafeInicial: 9999,
+            permitidos: ["cafeteira", "daniel"],
             onda: ["comum", "comum", "comum", "comum", "comum", "comum"]
         },
+
+        // pode usar a thais + todos os professores da fase anterior
         2: {
-            cafeInicial: 75,
-            permitidos: ["daniel", "thais", "lucas", "marcus", "philipe", "glaucia", "fabricio"],
+            cafeInicial: 9999,
+            permitidos: ["cafeteira", "daniel", "thais"],
             onda: ["comum", "rapido", "comum", "rapido", "comum", "comum", "rapido"]
         },
+
+        // pode usar o philipe + todos os professores da fase anterior
         3: {
-            cafeInicial: 100,
-            permitidos: ["daniel", "thais", "lucas", "marcus", "philipe", "glaucia", "fabricio"],
+            cafeInicial: 9999,
+            permitidos: ["cafeteira", "daniel", "thais", "philipe"],
             onda: ["comum", "tanque", "comum", "rapido", "tanque", "comum", "rapido", "comum"]
         },
+
+        // pode usar o nacif + todos os professores da fase anterior
         4: {
-            cafeInicial: 100,
-            permitidos: ["daniel", "thais", "lucas", "marcus", "philipe", "glaucia", "fabricio"],
+            cafeInicial: 9999,
+            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif"],
             onda: ["rapido", "comum", "tanque", "rapido", "comum", "tanque", "rapido", "tanque", "comum"]
         },
+
+        // pode usar o lucas + todos os professores da fase anterior
         5: {
-            cafeInicial: 125,
-            permitidos: ["daniel", "thais", "lucas", "marcus", "philipe", "glaucia", "fabricio"],
+            cafeInicial: 9999,
+            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif", "lucas"],
             onda: ["comum", "rapido", "tanque", "rapido", "tanque", "comum", "rapido", "tanque", "rapido", "tanque"]
         },
+
+        // pode usar o marcus + todos os professores da fase anterior
         6: {
-            cafeInicial: 125,
-            permitidos: ["daniel", "thais", "lucas", "marcus", "philipe", "glaucia", "fabricio"],
+            cafeInicial: 9999,
+            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif", "lucas", "marcus"],
             onda: ["rapido", "tanque", "rapido", "tanque", "comum", "tanque", "rapido", "tanque", "rapido", "tanque", "comum"]
         },
+
+        // pode usar a glaucia + todos os professores da fase anterior
         7: {
-            cafeInicial: 150,
-            permitidos: ["daniel", "thais", "lucas", "marcus", "philipe", "glaucia", "fabricio"],
+            cafeInicial: 9999,
+            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif", "lucas", "marcus", "glaucia"],
             onda: ["tanque", "rapido", "tanque", "rapido", "tanque", "rapido", "tanque", "comum", "tanque", "rapido", "tanque", "rapido"]
         },
+
+        // pode usar o fabricio + todos os professores da fase anterior
         8: {
-            cafeInicial: 150,
-            permitidos: ["daniel", "thais", "lucas", "marcus", "philipe", "glaucia", "fabricio"],
+            cafeInicial: 9999,
+            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif", "lucas", "marcus", "glaucia", "fabricio"],
             onda: ["tanque", "rapido", "tanque", "rapido", "tanque", "tanque", "rapido", "tanque", "rapido", "tanque", "rapido", "tanque", "tanque"]
         }
     };
@@ -156,11 +102,12 @@
     const DESBLOQUEIO_POR_PROGRESSO = [
         { fasesMinimas: 0, professor: "daniel" },
         { fasesMinimas: 1, professor: "thais" },
-        { fasesMinimas: 2, professor: "lucas" },
-        { fasesMinimas: 3, professor: "marcus" },
-        { fasesMinimas: 4, professor: "philipe" },
-        { fasesMinimas: 5, professor: "glaucia" },
-        { fasesMinimas: 6, professor: "fabricio" }
+        { fasesMinimas: 2, professor: "philipe" },
+        { fasesMinimas: 3, professor: "nacif" },
+        { fasesMinimas: 4, professor: "lucas" },
+        { fasesMinimas: 5, professor: "marcus" },
+        { fasesMinimas: 6, professor: "glaucia" },
+        { fasesMinimas: 7, professor: "fabricio" }
     ];
 
     function obterConfigFase(numeroFase) {
@@ -186,6 +133,10 @@
         const permitidosSet = new Set(permitidosDaFase);
         const resultado = liberadosPorProgresso.filter((prof) => permitidosSet.has(prof));
 
+        if (permitidosSet.has("cafeteira")) {
+            resultado.push("cafeteira");
+        }
+
         if (resultado.length === 0 && permitidosSet.has("daniel")) {
             resultado.push("daniel");
         }
@@ -194,7 +145,6 @@
     }
 
     function obterNumeroFase() {
-
         const params = new URLSearchParams(window.location.search);
         const n = Number.parseInt(params.get("fase") || "", 10);
 
@@ -228,13 +178,17 @@
             JSON.stringify({
                 ...atual,
                 fasesConcluidas: novasConcluidas,
+                faseFinalLiberada: atual.faseFinalLiberada || numeroFase >= 8,
                 liberadas: novasLiberadas
             })
         );
     }
 
+    // construtor
     class FaseController {
         constructor() {
+            this.somDerrotaTocado = false;
+
             this.velocidadesPermitidas = [0.25, 0.75, 1, 2, 4];
             this.velocidadeJogo = 1;
             this.numeroFase = obterNumeroFase();
@@ -277,7 +231,7 @@
             this._construirLinhas();
             this._vincularEventos();
             this.setVelocidadeJogo(this.velocidadeJogo);
-            this._atualizarEscala();
+            this._observarTamanhoTela();
             this._iniciarCicloDiaNoite();
             this._iniciarQuedaCafe();
             this._iniciarOndaZumbis();
@@ -310,14 +264,16 @@
                     marcus: "Marcus",
                     philipe: "Philipe",
                     glaucia: "Gláucia",
-                    fabricio: "Fabrício"
+                    fabricio: "Fabrício",
+                    nacif: "Nacif",
+                    cafeteira: "Cafeteira"
                 };
 
                 btn.title = nomesProfessores[chave] || chave;
 
                 const img = document.createElement("img");
                 img.src = cfg.profile || `../images/game/personagens/profiles/${chave}-profile.png`;
-                img.alt = cfg.nome;
+                img.alt = cfg.nome || nomesProfessores[chave] || chave;
 
                 const custoEl = document.createElement("span");
                 custoEl.className = "custo-professor";
@@ -329,26 +285,6 @@
             }
 
             this._vincularSelecaoProfessores();
-        }
-
-        _atualizarEscala() {
-            if (!this.root || !this.palco) return;
-            const larguraDisponivel = Math.min(
-                this.root.clientWidth || window.innerWidth,
-                window.innerWidth
-            );
-            const alturaDisponivel = Math.min(
-                this.root.clientHeight || window.innerHeight,
-                window.innerHeight
-            );
-            const escala = Math.min(
-                larguraDisponivel / LARGURA_PALCO,
-                alturaDisponivel / ALTURA_PALCO
-            );
-            if (Number.isFinite(escala) && escala > 0) {
-                this.palco.style.transformOrigin = "center center";
-                this.palco.style.transform = `scale(${escala})`;
-            }
         }
 
         _construirLinhas() {
@@ -423,7 +359,7 @@
                     }
 
                     cards.forEach((c) => c.classList.remove("selecionado"));
-                    this.professorSelecionado = chave;
+                                        this.professorSelecionado = chave;
                     card.classList.add("selecionado");
                 });
             });
@@ -533,8 +469,8 @@
 
             const el = document.createElement("img");
             el.className = "professor-sprite";
-            el.src = cfg.sprites[0] || "";
-            el.alt = cfg.nome;
+            el.src = cfg.sprites?.[0] || cfg.profile || "";
+            el.alt = cfg.nome || chaveProfessor;
             el.style.left = `${centroX}px`;
             el.style.top = `${centroY}px`;
             el.onerror = () => {
@@ -550,8 +486,9 @@
 
             const hpInicial = cfg.hp || 300;
 
-            this.professoresAtivos.push({
+            const professorCriado = {
                 cfg,
+                tipo: chaveProfessor,
                 linha: linhaIdx,
                 coluna: colunaIdx,
                 x: centroX,
@@ -559,16 +496,42 @@
                 hp: hpInicial,
                 hpMax: hpInicial,
                 el,
-                tempoAtaque: cfg.cadencia * 0.6,
+                tempoAtaque: cfg.cadencia ? cfg.cadencia * 0.6 : 0,
+                tempoProducao: 0,
+                tirosDados: 0,
+                tempoGolpe: 0,
+                alvoGolpe: null,
+                recargaGolpeRestante: 0,
+                tempoAteExplodir: 0,
+                danoLaserAcumulado: new Map(),
+                lasersVisuais: new Map(),
                 tempoFrame: 0,
                 frameIdx: 0,
+                montagemConcluida: chaveProfessor !== "marcus",
+                somMontagem: null,
                 ativo: true
-            });
+            };
 
-            tocarSomJogo(
-                `../audio/voicelines/${chaveProfessor}.mp3`,
-                "vozes"
-            );
+            this.professoresAtivos.push(professorCriado);
+
+            // Marcus toca o som enquanto monta a parede.
+            if (chaveProfessor === "marcus") {
+                professorCriado.somMontagem = new Audio("../audio/tiros/lego.mp3");
+                professorCriado.somMontagem.loop = true;
+
+                professorCriado.somMontagem.volume = window.pvzAudioConfig
+                    ? window.pvzAudioConfig.calcularVolume("efeitos", 1)
+                    : 1;
+
+                professorCriado.somMontagem.play().catch(() => {});
+            }
+
+            if (chaveProfessor !== "cafeteira") {
+                tocarSomJogo(
+                    `../audio/voicelines/${chaveProfessor}.mp3`,
+                    "vozes"
+                );
+            }
 
             this.professorSelecionado = null;
             document
@@ -594,13 +557,142 @@
         }
 
         _aplicarDanoNoProfessor(prof, dano) {
-            if (!prof || !prof.ativo || dano <= 0) return;
+            if (!prof || !prof.ativo || dano <= 0 || prof.cfg?.imuneDano) return;
             prof.hp = Math.max(0, prof.hp - dano);
 
             if (prof.hp <= 0) {
                 prof.ativo = false;
                 prof.el?.remove();
             }
+        }
+
+        _colunaDoZumbi(zumbi) {
+            const larguraColuna = LARGURA_PALCO / TOTAL_COLUNAS;
+            return Math.floor(zumbi.x / larguraColuna);
+        }
+
+        _removerLaserVisual(prof) {
+            if (!prof?.lasersVisuais) return;
+            for (const el of prof.lasersVisuais.values()) el?.remove();
+            prof.lasersVisuais.clear();
+        }
+
+        _atualizarLaser(prof, dt) {
+            const alcance = prof.cfg.alcanceLaserLinhas ?? 1;
+            const alvos = [];
+
+            for (let deslocamento = -alcance; deslocamento <= alcance; deslocamento++) {
+                const linhaAlvo = prof.linha + deslocamento;
+                let primeiro = null;
+                for (const z of this.zumbisAtivos) {
+                    if (!z?.vivo || !z.ocupaLinha?.(linhaAlvo)) continue;
+                    const colunaExata = z.x / (LARGURA_PALCO / TOTAL_COLUNAS);
+                    if (colunaExata < prof.coluna || colunaExata >= TOTAL_COLUNAS) continue;
+                    if (!primeiro || z.x < primeiro.x) primeiro = z;
+                }
+                if (primeiro && !alvos.includes(primeiro)) alvos.push(primeiro);
+            }
+
+            const atuais = new Set(alvos);
+            for (const z of prof.danoLaserAcumulado.keys()) {
+                if (!atuais.has(z)) prof.danoLaserAcumulado.delete(z);
+            }
+            for (const [z, el] of prof.lasersVisuais.entries()) {
+                if (!atuais.has(z)) { el.remove(); prof.lasersVisuais.delete(z); }
+            }
+
+            for (const alvo of alvos) {
+                let acumulado = (prof.danoLaserAcumulado.get(alvo) || 0) + prof.cfg.danoLaserPorSegundo * dt;
+                const danoInteiro = Math.floor(acumulado + 1e-9);
+                if (danoInteiro > 0) {
+                    const morreu = alvo.receberDano(danoInteiro);
+                    acumulado -= danoInteiro;
+                    window.ModuloZumbis?.atualizarVisualZumbi?.(alvo);
+                    if (morreu) this._removerZumbi(alvo, true);
+                }
+                prof.danoLaserAcumulado.set(alvo, acumulado);
+
+                if (this.camadaTiros) {
+                    let feixe = prof.lasersVisuais.get(alvo);
+                    if (!feixe) {
+                        feixe = document.createElement("div");
+                        feixe.className = "laser-professor";
+                        Object.assign(feixe.style, {
+                            position: "absolute", height: "7px", background: "#b8f7ff",
+                            boxShadow: "0 0 8px 3px #36d9ff", borderRadius: "8px",
+                            pointerEvents: "none", zIndex: "8", transformOrigin: "left center"
+                        });
+                        this.camadaTiros.appendChild(feixe);
+                        prof.lasersVisuais.set(alvo, feixe);
+                    }
+                    const linhaAlvoEl = this.linhas[alvo.linha]?.el;
+                    const rectBase = this.camadaTiros.getBoundingClientRect();
+                    const rectLinha = linhaAlvoEl?.getBoundingClientRect();
+                    const escala = this._obterEscalaAtual() || 1;
+                    const topoFeixe = rectLinha
+                        ? ((rectLinha.top - rectBase.top) / escala) + (rectLinha.height / escala / 2)
+                        : prof.y;
+                    feixe.style.left = `${prof.x + 35}px`;
+                    feixe.style.top = `${topoFeixe}px`;
+                    feixe.style.width = `${Math.max(0, alvo.x - prof.x - 35)}px`;
+                }
+            }
+        }
+
+        _atualizarLucas(prof, dt) {
+            prof.recargaGolpeRestante = Math.max(0, (prof.recargaGolpeRestante || 0) - dt);
+
+            if (prof.alvoGolpe) {
+                prof.tempoGolpe += dt;
+                if (prof.tempoGolpe >= prof.cfg.atrasoImpacto) {
+                    const alvo = prof.alvoGolpe;
+                    if (alvo.vivo) {
+                        const morreu = alvo.receberDano(alvo.hp);
+                        window.ModuloZumbis?.atualizarVisualZumbi?.(alvo);
+                        tocarSomJogo("../audio/tiros/pancada.mp3", "efeitos", 0.55);
+                        if (morreu) this._removerZumbi(alvo, true);
+                    }
+                    prof.alvoGolpe = null;
+                    prof.tempoGolpe = 0;
+                }
+                return;
+            }
+
+            if (prof.recargaGolpeRestante > 0) return;
+
+            const larguraColuna = LARGURA_PALCO / TOTAL_COLUNAS;
+            const inicio = prof.x - larguraColuna;
+            const fim = prof.x + larguraColuna * 0.5;
+            const alvo = this.zumbisAtivos
+                .filter(z => z?.vivo && z.ocupaLinha?.(prof.linha) && z.x >= inicio && z.x < fim)
+                .sort((a, b) => a.x - b.x)[0];
+
+            if (alvo) {
+                prof.alvoGolpe = alvo;
+                prof.tempoGolpe = 0;
+                prof.recargaGolpeRestante = prof.cfg.recargaGolpe;
+            }
+        }
+
+        _explodirNacif(prof) {
+            const raio = prof.cfg.raioExplosao ?? 1;
+            const colunaNacif = prof.coluna;
+            for (const z of [...this.zumbisAtivos]) {
+                if (!z?.vivo || z.x >= LARGURA_PALCO) continue;
+                const colunaZumbi = this._colunaDoZumbi(z);
+                const distanciaLinha = typeof z.distanciaEmLinhas === "function"
+                    ? z.distanciaEmLinhas(prof.linha)
+                    : Math.abs(z.linha - prof.linha);
+                if (distanciaLinha <= raio && Math.abs(colunaZumbi - colunaNacif) <= raio) {
+                    const morreu = z.receberDano(z.hp);
+                    window.ModuloZumbis?.atualizarVisualZumbi?.(z);
+                    if (morreu) this._removerZumbi(z, true);
+                }
+            }
+            tocarSomJogo("../audio/kaboom.mp3", "efeitos");
+            prof.hp = 0;
+            prof.ativo = false;
+            prof.el?.remove();
         }
 
         _obterEscalaAtual() {
@@ -610,50 +702,45 @@
         }
 
         _criarTiro(professor) {
-            const { cfg, linha, x, y } = professor;
+            const { cfg, linha, x, y, tipo } = professor;
+            if (["lucas", "marcus", "nacif", "fabricio"].includes(tipo)) return;
+
             const el = document.createElement("img");
             el.className = "tiro-sprite";
             el.src = cfg.spriteTiro || SPRITES.cafeGota;
-            el.alt = `Tiro de ${cfg.nome}`;
+            el.alt = `Tiro de ${cfg.nome || tipo || "professor"}`;
             el.style.left = `${x + 45}px`;
             el.style.top = `${y}px`;
 
-            if (this.camadaTiros) {
-                this.camadaTiros.appendChild(el);
-            } else if (this.linhas[linha]?.el) {
-                this.linhas[linha].el.appendChild(el);
-            }
+            if (this.camadaTiros) this.camadaTiros.appendChild(el);
+            else if (this.linhas[linha]?.el) this.linhas[linha].el.appendChild(el);
 
-            this.tirosAtivos.push({
+            professor.tirosDados = (professor.tirosDados || 0) + 1;
+            const tiro = {
                 linha,
                 x: x + 45,
                 y,
                 velocidade: cfg.velocidadeTiro || 560,
                 dano: cfg.dano || 20,
+                efeito: null,
                 el,
                 ativo: true
-            });
-
-            const sonsAtaque = {
-                daniel: "tiro3.mp3",
-                philipe: "tiro2.mp3",
-                thais: "tiro1.mp3",
-                lucas: "pancasa.mp3",
-                marcus: "lego.mp3",
-                fabricio: "lase.mp3",
-                glaucia: "fogo.mp3"
             };
 
-            const nomeProfessor = Object.keys(CATALOGO_PROFESSORES).find(chave => CATALOGO_PROFESSORES[chave] === professor.cfg);
-            const somAtaque = sonsAtaque[nomeProfessor];
+            if (tipo === "thais" && professor.tirosDados % (cfg.tirosAteParalisar || 4) === 0) {
+                tiro.efeito = z => z.aplicarParalisia?.(cfg.duracaoParalisia || 2);
+            } else if (tipo === "philipe") {
+                tiro.efeito = z => z.aplicarLentidao?.(cfg.reducaoLentidao || 0.5, cfg.duracaoLentidao || 3);
+            } else if (tipo === "glaucia") {
+                tiro.efeito = z => z.aplicarQueimadura?.(cfg.danoQueimadura || 15, cfg.duracaoQueimadura || 2);
+            }            this.tirosAtivos.push(tiro);
 
-            if (somAtaque) {
-                tocarSomJogo(
-                    `../audio/tiros/${somAtaque}`,
-                    "efeitos",
-                    0.55
-                );
-            }
+            const sonsAtaque = {
+                daniel: "tiro3.mp3", philipe: "tiro2.mp3", thais: "tiro1.mp3",
+                glaucia: "fogo.mp3"
+            };
+            const somAtaque = sonsAtaque[tipo];
+            if (somAtaque) tocarSomJogo(`../audio/tiros/${somAtaque}`, "efeitos", 0.55);
         }
 
         _vincularEventos() {
@@ -694,6 +781,14 @@
                 const proxima = this.numeroFase + 1;
                 window.location.assign(`./Jogo.html?fase=${proxima}`);
             });
+
+            document.getElementById("btnJogarNovamenteDerrota")?.addEventListener("click", () => {
+                window.location.assign(`./Jogo.html?fase=${this.numeroFase}`);
+            });
+
+            document.getElementById("btnVoltarFasesDerrota")?.addEventListener("click", () => {
+                window.location.assign("./Fases.html");
+            });
         }
 
         _observarTamanhoTela() {
@@ -714,16 +809,16 @@
         _atualizarEscala() {
             if (!this.palco) return;
 
-            const container = this.root || this.palco.parentElement || document.documentElement;
-            const larguraDisponivel = container.clientWidth || window.innerWidth || LARGURA_PALCO;
-            const alturaDisponivel = container.clientHeight || window.innerHeight || ALTURA_PALCO;
+            const larguraDisponivel = window.innerWidth || document.documentElement.clientWidth || LARGURA_PALCO;
+            const alturaDisponivel = window.innerHeight || document.documentElement.clientHeight || ALTURA_PALCO;
 
             const escala = Math.min(
                 larguraDisponivel / LARGURA_PALCO,
                 alturaDisponivel / ALTURA_PALCO
-            )
+            );
 
             if (Number.isFinite(escala) && escala > 0) {
+                this.palco.style.flex = "0 0 auto";
                 this.palco.style.transformOrigin = "center center";
                 this.palco.style.transform = `scale(${escala})`;
             }
@@ -743,7 +838,6 @@
                 btn.setAttribute("aria-pressed", String(selecionado));
             });
         }
-
 
         _setNoite(noite) {
             this.noiteAtiva = Boolean(noite);
@@ -902,75 +996,252 @@
             this.zumbisAtivos.push(zumbi);
         }
 
-        _removerZumbi(zumbi, contouDerrota) {
+        _removerZumbi(zumbi, contouDerrota = false) {
             if (!zumbi) return;
-            const jaEstavaMorto = !zumbi.vivo || zumbi.hp <= 0;
             zumbi.vivo = false;
-            zumbi.hp = 0;
+            zumbi.el?.remove();
+            this.zumbisAtivos = this.zumbisAtivos.filter((z) => z !== zumbi);
 
-            if (zumbi.el) {
-                zumbi.el.remove();
-            }
-            if (zumbi.imgEl) {
-                zumbi.imgEl.remove();
-            }
-            zumbi.el = null;
-            zumbi.imgEl = null;
-
-            this.zumbisAtivos = this.zumbisAtivos.filter((item) => item !== zumbi && item.vivo);
-
-            if (contouDerrota && jaEstavaMorto) {
+            if (contouDerrota) {
                 this.zumbisDerrotados += 1;
                 this._atualizarHud();
-                this._checarVitoria();
+                this._verificarVitoria();
+            }
+        }
+
+        _loop(agora) {
+
+            if (this.encerrada) return;
+
+            const dtBruto = Math.min(0.1, Math.max(0, (agora - this.ultimoFrame) / 1000));
+            this.ultimoFrame = agora;
+
+            if (!this.encerrada && !window.jogoPausado) {
+                const dt = dtBruto * (this.velocidadeJogo || 1);
+                this._atualizarQuedasCafe(dt);
+                this._atualizarProfessores(dt);
+                this._atualizarTiros(dt);
+                this._atualizarZumbis(dt);
+                this._atualizarCarrinhos(dt);
+            }
+
+            if (!this.encerrada) {
+                requestAnimationFrame((t) => this._loop(t));
+            }
+        }
+
+        _atualizarQuedasCafe(dt) {
+            this._quedasAtivas = (this._quedasAtivas || []).filter((q) => {
+                if (!q.el || !q.el.isConnected || q.coletadoRef?.()) return false;
+                if (q.velocidade > 0 && q.y < q.yLimite) {
+                    q.y = Math.min(q.yLimite, q.y + q.velocidade * dt);
+                    q.el.style.top = `${q.y}px`;
+                }
+                return true;
+            });
+        }
+
+        _atualizarProfessores(dt) {
+            this.professoresAtivos = this.professoresAtivos.filter((prof) => {
+                if (!prof.ativo || prof.hp <= 0) {
+                    this._removerLaserVisual(prof);
+                    prof.el?.remove();
+                    return false;
+                }
+
+                if (prof.tipo === "cafeteira" && window.Cafeteira?.atualizar) {
+                    window.Cafeteira.atualizar(prof, dt, this);
+                    return true;
+                }
+
+                const frames = prof.cfg?.sprites || [];
+                if (prof.tipo === "nacif") {
+                    prof.tempoAteExplodir += dt;
+                    const progresso = Math.min(1, prof.tempoAteExplodir / (prof.cfg.tempoAteExplodir || 2));
+                    if (frames.length && prof.el) {
+                        const indice = Math.min(frames.length - 1, Math.floor(progresso * frames.length));
+                        prof.el.src = frames[indice];
+                    }
+                    if (progresso >= 1) this._explodirNacif(prof);
+                    return prof.ativo;
+                }
+
+                if (frames.length > 1) {
+                    prof.tempoFrame = (prof.tempoFrame || 0) + dt;
+                    if (prof.tempoFrame >= 0.12) {
+                        prof.tempoFrame = 0;
+                        prof.frameIdx = (prof.frameIdx + 1) % frames.length;
+                        if (prof.el) prof.el.src = frames[prof.frameIdx];
+                    }
+                }
+
+                if (prof.tipo === "fabricio") {
+                    this._atualizarLaser(prof, dt);
+                    return true;
+                }
+
+                if (prof.tipo === "lucas") {
+                    this._atualizarLucas(prof, dt);
+                    return true;
+                }
+
+                if (prof.cfg?.naoAtaca) return true;
+
+                const cadencia = prof.cfg?.cadencia || 1.425;
+                prof.tempoAtaque = (prof.tempoAtaque || 0) + dt;
+                const haZumbiNaLinha = this.zumbisAtivos.some((z) => {
+                    if (!z || !z.vivo) return false;
+                    const mesmaLinha = typeof z.ocupaLinha === "function" ? z.ocupaLinha(prof.linha) : z.linha === prof.linha;
+                    return mesmaLinha && z.x >= prof.x - 20;
+                                    });
+
+                if (haZumbiNaLinha && prof.tempoAtaque >= cadencia) {
+                    prof.tempoAtaque -= cadencia;
+                    this._criarTiro(prof);
+                }
+                return true;
+            });
+        }
+
+        _atualizarTiros(dt) {
+            this.tirosAtivos = this.tirosAtivos.filter((tiro) => {
+                if (!tiro.ativo) { tiro.el?.remove(); return false; }
+                tiro.x += tiro.velocidade * dt;
+                if (tiro.el) tiro.el.style.left = `${tiro.x}px`;
+                if (tiro.x > LARGURA_PALCO + 80) { tiro.el?.remove(); return false; }
+
+                const alvo = this.zumbisAtivos.find((z) => {
+                    if (!z || !z.vivo) return false;
+                    const mesmaLinha = typeof z.ocupaLinha === "function" ? z.ocupaLinha(tiro.linha) : z.linha === tiro.linha;
+                    return mesmaLinha && Math.abs(z.x - tiro.x) <= 45;
+                });
+
+                if (alvo && window.ModuloZumbis) {
+                    const morreu = alvo.receberDano(tiro.dano);
+                    if (!morreu && typeof tiro.efeito === "function") tiro.efeito(alvo);
+                    window.ModuloZumbis.atualizarVisualZumbi(alvo);
+                    tiro.el?.remove();
+                    if (morreu) this._removerZumbi(alvo, true);
+                    return false;
+                }
+                return true;
+            });
+        }
+
+        _atualizarZumbis(dt) {
+            const modulo = window.ModuloZumbis;
+
+            for (const zumbi of [...this.zumbisAtivos]) {
+
+                if (!zumbi || !zumbi.vivo || this.encerrada) continue;
+
+                const alvoProf = this._encontrarProfessorAlvoParaZumbi(zumbi);
+
+                // Define se o zumbi está andando ou atacando.
+                zumbi.atacando = Boolean(alvoProf);
+
+                // Atualiza movimento, efeitos e animação.
+                zumbi.atualizar(dt);
+
+                // Se estiver atacando, aplica dano ao professor.
+                if (alvoProf) {
+                    zumbi.tempoAtaque = (zumbi.tempoAtaque || 0) + dt;
+
+                    const intervaloAtaque = zumbi.intervaloAtaque || 1;
+
+                    if (zumbi.tempoAtaque >= intervaloAtaque) {
+                        zumbi.tempoAtaque -= intervaloAtaque;
+                        this._aplicarDanoNoProfessor(alvoProf, zumbi.dano || 20);
+                    }
+                } else {
+                    zumbi.tempoAtaque = 0;
+                }
+
+                modulo?.atualizarVisualZumbi?.(zumbi);
+
+                const linha = this.linhas[zumbi.linha];
+
+                // Ativa o carrinho quando o zumbi se aproxima da porta.
+                if (linha && zumbi.x <= 300 && linha.carrinhoDisponivel) {
+                    this._ativarCarrinhoLinha(zumbi.linha);
+                }
+
+                if (
+                    linha &&
+                    !linha.portaAberta &&
+                    zumbi.x <= DISTANCIA_ABERTURA_PORTA
+                ) {
+                    linha.portaAberta = true;
+
+                    if (linha.portaEl) {
+                        linha.portaEl.src = SPRITES.portaAberta;
+                    }
+                }
+
+                if (zumbi.x <= 0 && (!linha || !linha.carrinhoEmMovimento)) {
+                    this._encerrarPartida(false);
+                    break;
+                }
             }
         }
 
         _ativarCarrinhoLinha(linhaIdx) {
             const linha = this.linhas[linhaIdx];
 
-            if (!linha || !linha.carrinhoDisponivel) return;
+            if (!linha || !linha.carrinhoDisponivel || linha.carrinhoEmMovimento) return;
 
             linha.carrinhoDisponivel = false;
             linha.carrinhoEmMovimento = true;
+
+            // Som de ativação do carrinho.
+            tocarSomJogo("../audio/carrinho.mp3", "efeitos", 1);
+
             linha.carrinhoX = 128;
 
             if (linha.carrinhoEl) {
                 linha.carrinhoEl.style.left = `${linha.carrinhoX}px`;
-                linha.carrinhoEl.style.opacity = "1";
-                linha.carrinhoEl.style.transform = "translateY(-50%)";
             }
         }
 
         _atualizarCarrinhos(dt) {
+            const VELOCIDADE_CARRINHO = 1000;
+            const LARGURA_CARRINHO = 132;
+            const LARGURA_ZUMBI = 120;
+
             for (const linha of this.linhas) {
                 if (!linha.carrinhoEmMovimento) continue;
 
-                // Velocidade do carrinho.
-                linha.carrinhoX += 1000 * dt;
+                // Avança o carrinho pela linha.
+                linha.carrinhoX += VELOCIDADE_CARRINHO * dt;
 
                 if (linha.carrinhoEl) {
                     linha.carrinhoEl.style.left = `${linha.carrinhoX}px`;
                 }
 
-                // Verifica colisão individual com cada zumbi.
+                // Destrói os zumbis atingidos.
                 for (const z of [...this.zumbisAtivos]) {
-                    if (!z || !z.vivo || z.linha !== linha.indice) continue;
+                    if (!z || !z.vivo || z.hp <= 0) continue;
 
-                    const larguraCarrinho = 132;
-                    const larguraZumbi = 120;
+                    const mesmaLinha = typeof z.ocupaLinha === "function"
+                        ? z.ocupaLinha(linha.indice)
+                        : z.linha === linha.indice;
+
+                    if (!mesmaLinha) continue;
 
                     const colisao =
-                        linha.carrinhoX < z.x + larguraZumbi &&
-                        linha.carrinhoX + larguraCarrinho > z.x;
+                        linha.carrinhoX < z.x + LARGURA_ZUMBI &&
+                        linha.carrinhoX + LARGURA_CARRINHO > z.x;
 
                     if (colisao) {
                         this._removerZumbi(z, true);
                     }
                 }
 
-                // Remove o carrinho quando chegar ao final da linha.
-                if (linha.carrinhoX > LARGURA_PALCO) {
+                // Aguarda o carrinho sair completamente da tela.
+                const larguraLinha = linha.el.clientWidth || LARGURA_PALCO;
+                const fimDaTela = larguraLinha + LARGURA_CARRINHO;
+
+                if (linha.carrinhoX >= fimDaTela) {
                     linha.carrinhoEmMovimento = false;
 
                     if (linha.carrinhoEl) {
@@ -981,166 +1252,6 @@
             }
         }
 
-        _loop(agora) {
-            const dtBruto = (agora - this.ultimoFrame) / 1000;
-            const dtBase = Math.min(0.05, Math.max(0, dtBruto));
-
-            this.ultimoFrame = agora;
-
-            if (window.jogoPausado) {
-                requestAnimationFrame((t) => this._loop(t));
-                return;
-            }
-
-            const dt = dtBase * this.velocidadeJogo;
-
-            if (!this.encerrada) {
-                for (const q of this._quedasAtivas) {
-                    if (!q.el.isConnected || q.coletadoRef()) continue;
-                    if (q.y < q.yLimite) {
-                        q.y = Math.min(q.yLimite, q.y + q.velocidade * dt);
-                        q.el.style.top = `${q.y}px`;
-                    }
-                }
-
-                for (const prof of [...this.professoresAtivos]) {
-                    if (!prof.ativo || prof.hp <= 0) continue;
-
-                    const cfg = prof.cfg || {};
-                    const frames = cfg.sprites || [];
-                    if (frames.length > 0 && prof.el) {
-                        prof.tempoFrame += dt;
-                        const duracaoFrame = 0.12;
-                        if (prof.tempoFrame >= duracaoFrame) {
-                            prof.tempoFrame %= duracaoFrame;
-                            prof.frameIdx = (prof.frameIdx + 1) % frames.length;
-                            prof.el.src = frames[prof.frameIdx];
-                        }
-                    }
-
-                    const haZumbiNaLinha = this.zumbisAtivos.some((z) => {
-                        if (!z || !z.vivo || z.hp <= 0) return false;
-                        const mesmaLinha = typeof z.ocupaLinha === "function"
-                            ? z.ocupaLinha(prof.linha)
-                            : z.linha === prof.linha;
-                        return mesmaLinha && z.x >= prof.x - 20;
-                    });
-
-                    const cadencia = cfg.cadencia || 1.5;
-                    prof.tempoAtaque += dt;
-                    if (haZumbiNaLinha && prof.tempoAtaque >= cadencia) {
-                        prof.tempoAtaque = 0;
-                        this._criarTiro(prof);
-                    }
-                }
-
-                for (const tiro of [...this.tirosAtivos]) {
-                    if (!tiro.ativo) continue;
-                    tiro.x += tiro.velocidade * dt;
-                    if (tiro.el) {
-                        tiro.el.style.left = `${tiro.x}px`;
-                    }
-
-                    if (tiro.x > LARGURA_PALCO + 120) {
-                        tiro.ativo = false;
-                        tiro.el?.remove();
-                        continue;
-                    }
-
-                    const zumbiAtingido = this.zumbisAtivos.find((z) => {
-                        if (!z || !z.vivo || z.hp <= 0) return false;
-                        const mesmaLinha = typeof z.ocupaLinha === "function"
-                            ? z.ocupaLinha(tiro.linha)
-                            : z.linha === tiro.linha;
-                        if (!mesmaLinha) return false;
-
-                        const dx = Math.abs((z.x + 55) - tiro.x);
-                        return dx <= 70;
-                    });
-
-                    if (zumbiAtingido) {
-                        tiro.ativo = false;
-                        tiro.el?.remove();
-
-                        const modulo = window.ModuloZumbis;
-                        const morreu = typeof zumbiAtingido.receberDano === "function"
-                            ? zumbiAtingido.receberDano(tiro.dano)
-                            : ((zumbiAtingido.hp -= tiro.dano) <= 0);
-
-                        if (modulo && typeof modulo.atualizarVisualZumbi === "function") {
-                            modulo.atualizarVisualZumbi(zumbiAtingido);
-                        }
-
-                        if (morreu) {
-                            this._removerZumbi(zumbiAtingido, true);
-                        }
-                    }
-                }
-                
-                this.tirosAtivos = this.tirosAtivos.filter((t) => t.ativo);
-
-                this._atualizarCarrinhos(dt);
-
-                const moduloZumbis = window.ModuloZumbis;
-
-                for (const z of [...this.zumbisAtivos]) {
-
-                    if (!z || !z.vivo || z.hp <= 0) continue;
-
-                    if (z.chave === "trote" && !z.pulando && !z.jaPulouProfessor && typeof z.podeIniciarPuloEmProfessor === "function") {
-                        const profNaFrente = this.professoresAtivos.find(
-                            (p) =>
-                                p &&
-                                p.ativo &&
-                                (typeof z.ocupaLinha === "function" ? z.ocupaLinha(p.linha) : p.linha === z.linha) &&
-                                z.podeIniciarPuloEmProfessor(p)
-                        );
-                        if (profNaFrente) {
-                            z.iniciarPulo(profNaFrente);
-                        }
-                    }
-
-                    const profAlvo = z.pulando ? null : this._encontrarProfessorAlvoParaZumbi(z);
-                    z.atacando = Boolean(!z.pulando && profAlvo && !z.estaParalisado() && !z.estaSendoEmpurrado());
-
-                    if (typeof z.atualizar === "function") {
-                        z.atualizar(dt);
-                    } else if (typeof z.x === "number") {
-                        const vel = typeof z.getVelocidadeEfetiva === "function"
-                            ? z.getVelocidadeEfetiva()
-                            : (z.velocidade || 35);
-                        z.x -= vel * dt;
-                    }
-
-                    if (moduloZumbis && typeof moduloZumbis.atualizarVisualZumbi === "function") {
-                        moduloZumbis.atualizarVisualZumbi(z);
-                    }
-
-                    const linha = this.linhas[z.linha];
-                    if (linha && !linha.portaAberta && typeof z.x === "number") {
-                        const distanciaPorta = Math.abs(z.x - (linha.portaX ?? 12));
-                        if (distanciaPorta <= DISTANCIA_ABERTURA_PORTA) {
-                            linha.portaAberta = true;
-                            if (linha.portaEl && SPRITES.portaAberta) {
-                                linha.portaEl.src = SPRITES.portaAberta;
-                            }
-                        }
-                    }
-
-                    if (typeof z.x === "number" && z.x <= LIMITE_ESQUERDA) {
-                        if (linha && linha.carrinhoDisponivel) {
-                            this._ativarCarrinhoLinha(z.linha);
-                        } else {
-                            this._finalizarPartida(false, "Um zumbi invadiu o campus!");
-                            break;
-                        }
-                    }
-                }
-            }
-
-            requestAnimationFrame((t) => this._loop(t));
-        }
-
         _atualizarHud() {
             if (this.indicadorCafe) {
                 this.indicadorCafe.textContent = String(this.cafeRecurso);
@@ -1148,38 +1259,173 @@
             if (this.indicadorProgresso) {
                 this.indicadorProgresso.textContent = `${this.zumbisDerrotados}/${this.totalZumbis}`;
             }
+
+            const custoAtual = this.professorSelecionado
+                ? (CATALOGO_PROFESSORES[this.professorSelecionado]?.custo ?? Infinity)
+                : null;
+
+            document.querySelectorAll(".card-professor[data-professor]").forEach((card) => {
+                const custo = Number(card.dataset.custo || 0);
+                const semRecurso = this.cafeRecurso < custo;
+                card.classList.toggle("indisponivel", semRecurso);
+                if (custoAtual !== null && this.cafeRecurso < custoAtual && card.dataset.professor === this.professorSelecionado) {
+                    this.professorSelecionado = null;
+                    card.classList.remove("selecionado");
+                }
+            });
         }
 
-        _checarVitoria() {
+        _verificarVitoria() {
             if (this.encerrada) return;
-            const todosSpawnaram = this.zumbisSpawnados >= this.totalZumbis;
-            const nenhumZumbiVivo = this.zumbisAtivos.every((z) => !z || !z.vivo || z.hp <= 0);
-
-            if (todosSpawnaram && nenhumZumbiVivo && this.zumbisDerrotados >= this.totalZumbis) {
-                salvarVitoria(this.numeroFase);
-                this._finalizarPartida(true, "BUILD SUCCESS :)");
+            if (
+                this.zumbisSpawnados >= this.totalZumbis &&
+                this.zumbisDerrotados >= this.totalZumbis &&
+                this.zumbisAtivos.length === 0
+            ) {
+                this._encerrarPartida(true);
             }
         }
 
-        _finalizarPartida(vitoria, mensagem) {
+        _renderizarTelaVitoriaTerminal() {
+            const overlay = this.overlayFim;
+            if (!overlay) return;
+
+            overlay.hidden = false;
+            overlay.style.display = "flex";
+            overlay.style.alignItems = "center";
+            overlay.style.justifyContent = "center";
+            overlay.style.backgroundColor = "#000000";
+            overlay.style.color = "#00ff41";
+            overlay.style.fontFamily = '"Courier New", Courier, monospace';
+            overlay.style.zIndex = "999";
+
+            let caixa = overlay.querySelector(".terminal-vitoria-box");
+            if (!caixa) {
+                caixa = document.createElement("div");
+                caixa.className = "terminal-vitoria-box";
+                caixa.style.display = "flex";
+                caixa.style.flexDirection = "column";
+                caixa.style.alignItems = "flex-start";
+                caixa.style.gap = "16px";
+                caixa.style.padding = "32px 40px";
+                caixa.style.border = "2px solid #00ff41";
+                caixa.style.backgroundColor = "#000000";
+                caixa.style.color = "#00ff41";
+                caixa.style.fontFamily = '"Courier New", Courier, monospace';
+                caixa.style.maxWidth = "640px";
+                caixa.style.width = "90%";
+                overlay.appendChild(caixa);
+            }
+
+            const titulo = document.createElement("h2");
+            titulo.style.margin = "0";
+            titulo.style.color = "#00ff41";
+            titulo.style.fontSize = "28px";
+            titulo.textContent = `> FASE ${this.numeroFase} CONCLUIDA [OK]`;
+
+            const resumo = document.createElement("p");
+            resumo.style.margin = "0";
+            resumo.style.color = "#00ff41";
+            resumo.style.fontSize = "16px";
+            resumo.textContent = `> ZUMBIS DERROTADOS: ${this.zumbisDerrotados}/${this.totalZumbis} | CAFE FINAL: ${this.cafeRecurso}`;
+
+            const acoes = document.createElement("div");
+            acoes.style.display = "flex";
+            acoes.style.flexDirection = "column";
+            acoes.style.gap = "10px";
+            acoes.style.width = "100%";
+            acoes.style.marginTop = "8px";
+
+            const criarBotaoTerminal = (rotulo, aoClicar) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = `> ${rotulo}`;
+                btn.style.backgroundColor = "#000000";
+                btn.style.color = "#00ff41";
+                btn.style.border = "1px solid #00ff41";
+                btn.style.padding = "10px 16px";
+                btn.style.fontFamily = '"Courier New", Courier, monospace';
+                btn.style.fontSize = "16px";
+                btn.style.textAlign = "left";
+                btn.style.cursor = "pointer";
+                btn.addEventListener("mouseenter", () => {
+                    btn.style.backgroundColor = "#00ff41";
+                    btn.style.color = "#000000";
+                });
+                btn.addEventListener("mouseleave", () => {
+                    btn.style.backgroundColor = "#000000";
+                    btn.style.color = "#00ff41";
+                });
+                btn.addEventListener("click", aoClicar);
+                return btn;
+            };
+
+            acoes.appendChild(
+                criarBotaoTerminal("Jogar novamente", () => {
+                    this._limparTimers();
+                    window.location.assign(`./Jogo.html?fase=${this.numeroFase}`);
+                })
+            );
+
+            if (this.numeroFase < 8) {
+                acoes.appendChild(
+                    criarBotaoTerminal("Próxima fase", () => {
+                        this._limparTimers();
+                        window.location.assign(`./Jogo.html?fase=${this.numeroFase + 1}`);
+                    })
+                );
+            }
+
+            acoes.appendChild(
+                criarBotaoTerminal("Voltar", () => {
+                    this._limparTimers();
+                    window.location.assign("./Fases.html");
+                })
+            );
+
+            caixa.innerHTML = "";
+            caixa.appendChild(titulo);
+            caixa.appendChild(resumo);
+            caixa.appendChild(acoes);
+        }
+
+        _encerrarPartida(vitoria) {
+
             if (this.encerrada) return;
+
             this.encerrada = true;
             this._limparTimers();
 
-            const ultimaFasePadrao = Object.keys(CONFIG_FASES).length;
-            const btnProxima = document.getElementById("btnProximaFase");
-            if (btnProxima) {
-                btnProxima.hidden = !vitoria || this.numeroFase >= ultimaFasePadrao;
+            // Esconde os botões de ajuste de velocidade.
+            document.querySelectorAll(".btn-velocidade[data-velocidade]").forEach((btn) => {
+                btn.style.display = "none";
+            });
+
+            if (!vitoria && !this.somDerrotaTocado) {
+                this.somDerrotaTocado = true;
+                tocarSomJogo("../audio/faah.mp3", "efeitos", 1);
             }
 
-            if (this.tituloFim) {
-                this.tituloFim.textContent = vitoria ? "BUILD SUCCESS :)" : "BUILD FAILED :(";
+            const painelVitoria = document.getElementById("painelVitoria");
+            const painelDerrota = document.getElementById("painelDerrota");
+
+            const btnProxima = document.getElementById("btnProximaFase");
+
+            if (vitoria) {
+                salvarVitoria(this.numeroFase);
             }
-            if (this.textoFim) {
-                this.textoFim.textContent = mensagem;
+
+            if (painelVitoria) painelVitoria.hidden = !vitoria;
+            if (painelDerrota) painelDerrota.hidden = vitoria;
+
+            if (btnProxima) {
+                btnProxima.hidden = !vitoria || this.numeroFase >= 8;
             }
+
             if (this.overlayFim) {
+                this.overlayFim.classList.toggle("tela-derrota-ativa", !vitoria);
                 this.overlayFim.hidden = false;
+                this.overlayFim.style.display = "flex";
             }
         }
 
@@ -1194,17 +1440,11 @@
 
     window.FaseController = FaseController;
 
-    // Inicia o controlador quando a tela do nível estiver carregada.
-    function iniciarFase() {
-        if (window.faseController) return;
+    document.addEventListener("DOMContentLoaded", () => {
+        const palco = document.getElementById("palcoJogo");
+        if (!palco) return;
         const controller = new FaseController();
         window.faseController = controller;
         controller.iniciar();
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", iniciarFase, { once: true });
-    } else {
-        iniciarFase();
-    }
+    });
 })();

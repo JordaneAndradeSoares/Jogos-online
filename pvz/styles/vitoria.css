@@ -56,8 +56,7 @@
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-.btn-terminal:hover,
-.btn-terminal.ativo {
+.btn-terminal:hover {
   background: #1aff1a;
   color: #002b00;
 }

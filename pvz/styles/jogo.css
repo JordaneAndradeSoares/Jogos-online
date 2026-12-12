@@ -370,3 +370,9 @@ html, body {
   color: #141414;
   border-color: #ffd54f;
 }
+
+/* Impede que os painéis ocultos apareçam */
+#painelVitoria[hidden],
+#painelDerrota[hidden] {
+    display: none !important;
+}

@@ -1,0 +1,115 @@
+#overlayFim.tela-derrota-ativa {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #0000ee;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8vw;
+  z-index: 9999;
+}
+
+#overlayFim.tela-derrota-ativa[hidden] {
+  display: none;
+}
+
+.painel-derrota {
+  width: 100%;
+  max-width: 1000px;
+}
+
+.painel-derrota[hidden] {
+  display: none;
+}
+
+.derrota-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.derrota-carinha {
+  font-size: 82px;
+  line-height: 1;
+  margin-bottom: 28px;
+}
+
+.derrota-conteudo h1 {
+  font-size: 38px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.derrota-mensagem {
+  font-size: 19px;
+  margin: 0 0 22px;
+}
+
+.derrota-acoes {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.derrota-qr {
+  width: 185px;
+  height: 185px;
+  background: white;
+  color: #0000bb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid white;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.derrota-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 220px;
+}
+
+.derrota-botoes button {
+  min-height: 52px;
+  padding: 10px 16px;
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.derrota-botoes button:hover {
+  background: white;
+  color: #0000bb;
+}
+
+@media (max-width: 600px) {
+  #overlayFim.tela-derrota-ativa {
+    padding: 24px;
+  }
+
+  .derrota-acoes {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .derrota-qr {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+.derrota-qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

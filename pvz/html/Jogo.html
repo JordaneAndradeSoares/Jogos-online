@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../styles/zumbis.css">
   <link rel="stylesheet" href="../styles/jogo.css" />
   <link rel="stylesheet" href="../styles/vitoria.css" />
+  <link rel="stylesheet" href="../styles/derrota.css" />
   <link rel="stylesheet" href="../styles/botoesHud.css" />
   <link rel="stylesheet" href="../styles/configuracoes.css" />
 </head>
@@ -68,30 +69,70 @@
         <div id="camadaTiros" class="camada-tiros"></div>
       </main>
 
-      <div id="overlayFim" class="overlay-vitoria-terminal" hidden>
-        <div class="terminal-vitoria-box">
-          <div id="logVitoriaTerminal" class="terminal-linhas">
-            <p>Inicializando próxima fase...</p>
-            <p>Carregando personagens...</p>
-            <p>Verificando habilidades...</p>
-            <p>Preparando tabuleiro...</p>
-            <p class="destaque-sucesso">Todas as verificações concluídas!</p>
-            <p class="destaque-sucesso">Fase seguinte liberada!</p>
-            <p id="textoFim" class="destaque-sucesso">BUILD SUCCESS :)</p>
-          </div>
+      
+    <div id="overlayFim" class="overlay-vitoria-terminal" hidden>
 
-          <div class="terminal-botoes">
-            <button id="btnJogarNovamente" type="button" class="btn-terminal ativo">
-              Jogar novamente
-            </button>
-            <button id="btnProximaFase" type="button" class="btn-terminal">
-              Próxima fase
-            </button>
-            <button id="btnVoltarFases" type="button" class="btn-terminal">
-              Voltar
-            </button>
+      <!-- Tela de vitória -->
+      <div id="painelVitoria" class="terminal-vitoria-box" hidden>
+
+        <div id="logVitoriaTerminal" class="terminal-linhas">
+          <p>Inicializando próxima fase...</p>
+          <p>Carregando personagens...</p>
+          <p>Verificando habilidades...</p>
+          <p>Preparando tabuleiro...</p>
+          <p class="destaque-sucesso">Todas as verificações concluídas!</p>
+          <p class="destaque-sucesso">Fase seguinte liberada!</p>
+          <p id="textoFim" class="destaque-sucesso">BUILD SUCCESS :)</p>
+        </div>
+
+        <div class="terminal-botoes">
+          <button id="btnJogarNovamente" type="button" class="btn-terminal ativo">
+            Jogar novamente
+          </button>
+          <button id="btnProximaFase" type="button" class="btn-terminal">
+            Próxima fase
+          </button>
+          <button id="btnVoltarFases" type="button" class="btn-terminal">
+            Voltar
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Tela de derrota -->
+      <div id="painelDerrota" class="painel-derrota" hidden>
+        <div class="derrota-conteudo">
+
+          <div class="derrota-carinha">:(</div>
+
+          <h1>DERROTA!</h1>
+
+            <p class="derrota-mensagem">
+              MAS VOCÊ AINDA PODE TENTAR NOVAMENTE!
+            </p>
+
+            <div class="derrota-acoes">
+              <div class="derrota-qr">
+                <img
+                  src="../images/game/itens/QRCode.png"
+                  alt="QR Code"
+                />
+              </div>
+
+              <div class="derrota-botoes">
+                <button id="btnJogarNovamenteDerrota" type="button">
+                  Jogar novamente
+                </button>
+
+                <button id="btnVoltarFasesDerrota" type="button">
+                  Voltar
+                </button>
+              </div>
+            </div>
+
           </div>
         </div>
+
       </div>
 
       <!-- Controles do HUD da gameplay -->
@@ -253,10 +294,12 @@
   <!-- JS -->
   <script src="../js/audioConfig.js"></script>
   <script src="../js/configuracoes.js"></script>
-  <script src="../js/jogo.js"></script>
+  <script src="../js/professores/professores.js"></script>
+  <script src="../js/professores/cafeteira.js"></script>
   <script src="../js/zumbis.js"></script>
   <script src="../js/botoesHud.js"></script>
-  
+  <script src="../js/jogo.js"></script>
+    
 </body>
 
 </html>

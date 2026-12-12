@@ -106,4 +106,90 @@
     aplicarVolumeEfeitos: () => aplicarEmTodosAudios(),
     aplicarVolumeVozes: () => aplicarEmTodosAudios()
   };
+
+  // Sons de hover e clique para todos os botões do jogo.
+  (function configurarSonsGlobaisDosBotoes() {
+    const somHover = new Audio(
+      new URL("../audio/botao-hover.mp3", document.baseURI).href
+    );
+
+    somHover.preload = "auto";
+    window.pvzAudioConfig?.registrarAudio(somHover, "efeitos", 1.0);
+
+    function tocarHover() {
+      const cfg = window.pvzAudioConfig?.lerConfig();
+      if (cfg?.mudo) return;
+
+      window.pvzAudioConfig?.registrarAudio(somHover, "efeitos", 1.0);
+      somHover.currentTime = 0;
+      somHover.play().catch(() => {});
+    }
+
+    function tocarClique() {
+      const cfg = window.pvzAudioConfig?.lerConfig();
+      if (cfg?.mudo) return;
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+
+      if (!window.__menuAudioCtx) {
+        window.__menuAudioCtx = new AudioCtx();
+      }
+
+      const ctx = window.__menuAudioCtx;
+
+      if (ctx.state === "suspended") {
+        ctx.resume();
+      }
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const agora = ctx.currentTime;
+
+      const volume = window.pvzAudioConfig
+        ? window.pvzAudioConfig.calcularVolume("efeitos", 0.14)
+        : 0.14;
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, agora);
+      osc.frequency.exponentialRampToValueAtTime(240, agora + 0.09);
+
+      gain.gain.setValueAtTime(Math.max(0.0001, volume), agora);
+      gain.gain.exponentialRampToValueAtTime(0.001, agora + 0.1);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(agora);
+      osc.stop(agora + 0.1);
+    }
+
+    function obterBotao(event) {
+        const botao = event.target.closest(
+            'button, input[type="button"], input[type="submit"], [role="button"], .menu-btn'
+        );
+
+        if (!botao) return null;
+
+        return botao;
+    }
+
+    document.addEventListener("pointerover", (event) => {
+      const botao = obterBotao(event);
+      if (!botao) return;
+
+      if (event.relatedTarget && botao.contains(event.relatedTarget)) {
+        return;
+      }
+
+      tocarHover();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (obterBotao(event)) {
+        tocarClique();
+      }
+    });
+  })();
+
 })();
