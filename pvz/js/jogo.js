@@ -40,6 +40,18 @@
 
     CATALOGO_PROFESSORES.cafeteira = window.CAFETEIRA_CONFIG;
 
+    const TEMPOS_RECARGA = {
+        cafeteira: 8,
+        daniel: 8,
+        thais: 8,
+        lucas: 8,
+        philipe: 8,
+        glaucia: 15,
+        fabricio: 25,
+        marcus: 25,
+        nacif: 30
+    };
+
     const CONFIG_FASES = {
 
         // pode usar o daniel e a cafeteira
@@ -201,6 +213,7 @@
             this.camadaTiros = document.getElementById("camadaTiros");
             this.indicadorTurno = document.getElementById("indicadorTurno");
             this.indicadorCafe = document.getElementById("indicadorCafe");
+            this.btnDemissao = document.getElementById("btnDemissao");
             this.indicadorProgresso = document.getElementById("indicadorProgresso");
             this.overlayFim = document.getElementById("overlayFim");
             this.tituloFim = document.getElementById("tituloFim");
@@ -213,9 +226,11 @@
             this.zumbisSpawnados = 0;
             this.encerrada = false;
             this.professorSelecionado = null;
+            this.modoDemissao = false;
 
             this.linhas = [];
             this.professoresAtivos = [];
+            this.recargasProfessores = new Map();
             this.tirosAtivos = [];
             this.zumbisAtivos = [];
             this._quedasAtivas = [];
@@ -279,8 +294,18 @@
                 custoEl.className = "custo-professor";
                 custoEl.textContent = String(cfg.custo);
 
+                const coberturaRecarga = document.createElement("div");
+                coberturaRecarga.className = "cobertura-recarga";
+
+                const textoRecarga = document.createElement("span");
+                textoRecarga.className = "texto-recarga";
+
+                coberturaRecarga.appendChild(textoRecarga);
+
                 btn.appendChild(img);
                 btn.appendChild(custoEl);
+                btn.appendChild(coberturaRecarga);
+
                 barra.appendChild(btn);
             }
 
@@ -349,8 +374,10 @@
                 card.addEventListener("click", () => {
                     const chave = card.dataset.professor;
                     const cfg = CATALOGO_PROFESSORES[chave];
+                    
                     if (!cfg) return;
                     if (this.cafeRecurso < cfg.custo) return;
+                    if (this.recargasProfessores.has(chave)) return;
 
                     if (this.professorSelecionado === chave) {
                         this.professorSelecionado = null;
@@ -462,6 +489,15 @@
             if (this.cafeRecurso < cfg.custo) return;
 
             this.cafeRecurso -= cfg.custo;
+
+            const tempoRecarga = TEMPOS_RECARGA[chaveProfessor] || 8;
+
+            this.recargasProfessores.set(chaveProfessor, {
+                restante: tempoRecarga,
+                total: tempoRecarga
+            });
+
+            this._atualizarVisualRecargas();
             this._atualizarHud();
 
             const centroX = esquerdaLinhaLocal + larguraColuna * (colunaIdx + 0.5);
@@ -514,6 +550,16 @@
 
             this.professoresAtivos.push(professorCriado);
 
+            // O clique no personagem só demite quando o modo de demissão está ativo.
+            el.style.pointerEvents = "auto";
+            el.title = "Professor";
+            el.addEventListener("click", (evento) => {
+                if (!this.modoDemissao) return;
+                evento.preventDefault();
+                evento.stopPropagation();
+                this._demitirProfessor(professorCriado);
+            });
+
             // Marcus toca o som enquanto monta a parede.
             if (chaveProfessor === "marcus") {
                 professorCriado.somMontagem = new Audio("../audio/tiros/lego.mp3");
@@ -537,6 +583,31 @@
             document
                 .querySelectorAll(".card-professor")
                 .forEach((c) => c.classList.remove("selecionado"));
+        }
+
+        _demitirProfessor(prof) {
+            if (!this.modoDemissao || !prof || !prof.ativo) return;
+
+            prof.ativo = false;
+
+            if (prof.somMontagem) {
+                prof.somMontagem.pause();
+                prof.somMontagem.currentTime = 0;
+                prof.somMontagem = null;
+            }
+
+            this._removerLaserVisual(prof);
+            prof.el?.remove();
+
+            this.professoresAtivos = this.professoresAtivos.filter((item) => item !== prof);
+
+            this.modoDemissao = false;
+            if (this.btnDemissao) {
+                this.btnDemissao.classList.remove("ativo");
+                this.palco?.classList.remove("modo-demissao");
+                this.btnDemissao.setAttribute("aria-pressed", "false");
+                this.btnDemissao.title = "Demissão";
+            }
         }
 
         _encontrarProfessorAlvoParaZumbi(zumbi) {
@@ -744,6 +815,24 @@
         }
 
         _vincularEventos() {
+            this.btnDemissao?.addEventListener("click", () => {
+                if (this.encerrada) return;
+
+                this.modoDemissao = !this.modoDemissao;
+                this.professorSelecionado = null;
+
+                document.querySelectorAll(".card-professor.selecionado").forEach((card) => {
+                    card.classList.remove("selecionado");
+                });
+
+                this.btnDemissao.classList.toggle("ativo", this.modoDemissao);
+                this.palco?.classList.toggle("modo-demissao", this.modoDemissao);
+                this.btnDemissao.setAttribute("aria-pressed", String(this.modoDemissao));
+                this.btnDemissao.title = this.modoDemissao
+                    ? "Demissão ativada: clique em um professor ou cafeteira"
+                    : "Demissão";
+            });
+
             document.querySelectorAll(".btn-velocidade[data-velocidade]").forEach((btn) => {
                 btn.addEventListener("click", () => {
                     this.setVelocidadeJogo(btn.dataset.velocidade);
@@ -1019,6 +1108,7 @@
             if (!this.encerrada && !window.jogoPausado) {
                 const dt = dtBruto * (this.velocidadeJogo || 1);
                 this._atualizarQuedasCafe(dt);
+                this._atualizarRecargasProfessores(dt);
                 this._atualizarProfessores(dt);
                 this._atualizarTiros(dt);
                 this._atualizarZumbis(dt);
@@ -1044,6 +1134,11 @@
         _atualizarProfessores(dt) {
             this.professoresAtivos = this.professoresAtivos.filter((prof) => {
                 if (!prof.ativo || prof.hp <= 0) {
+                    if (prof.somMontagem) {
+                        prof.somMontagem.pause();
+                        prof.somMontagem.currentTime = 0;
+                        prof.somMontagem = null;
+                    }
                     this._removerLaserVisual(prof);
                     prof.el?.remove();
                     return false;
@@ -1252,6 +1347,46 @@
             }
         }
 
+        _atualizarRecargasProfessores(dt) {
+            for (const [chave, recarga] of this.recargasProfessores) {
+                recarga.restante -= dt;
+
+                if (recarga.restante <= 0) {
+                    this.recargasProfessores.delete(chave);
+                }
+            }
+
+            this._atualizarVisualRecargas();
+        }
+
+        _atualizarVisualRecargas() {
+            document.querySelectorAll(".card-professor[data-professor]").forEach((card) => {
+                const chave = card.dataset.professor;
+                const recarga = this.recargasProfessores.get(chave);
+
+                const cobertura = card.querySelector(".cobertura-recarga");
+                const texto = card.querySelector(".texto-recarga");
+
+                if (!cobertura || !texto) return;
+
+                if (!recarga) {
+                    cobertura.style.height = "0%";
+                    card.classList.remove("em-recarga");
+                    texto.textContent = "";
+                    return;
+                }
+
+                const porcentagem = Math.max(
+                    0,
+                    Math.min(100, (recarga.restante / recarga.total) * 100)
+                );
+
+                cobertura.style.height = `${porcentagem}%`;
+                texto.textContent = `${recarga.restante.toFixed(1)}s`;
+                card.classList.add("em-recarga");
+            });
+        }
+
         _atualizarHud() {
             if (this.indicadorCafe) {
                 this.indicadorCafe.textContent = String(this.cafeRecurso);
@@ -1389,6 +1524,74 @@
             caixa.appendChild(acoes);
         }
 
+        _renderizarVitoriaFinal() {
+            const overlay = this.overlayFim;
+            if (!overlay) return;
+
+            overlay.innerHTML = "";
+            overlay.hidden = false;
+            overlay.className = "overlay-vitoria-final";
+
+            const confetes = document.createElement("div");
+            confetes.className = "confetes-vitoria-final";
+            confetes.setAttribute("aria-hidden", "true");
+
+            // Mantém a chuva de confetes ativa enquanto a tela final existir.
+            confetes.style.position = "absolute";
+            confetes.style.inset = "0";
+            confetes.style.overflow = "hidden";
+
+            const cores = ["#fff000", "#ff304f", "#00d9ff", "#20e060", "#ff8ad8", "#ffffff"];
+            
+            for (let i = 0; i < 100; i++) {
+                const confete = document.createElement("span");
+
+                confete.className = "confete-losango";
+                confete.style.left = `${Math.random() * 100}%`;
+                confete.style.backgroundColor = cores[i % cores.length];
+
+                confete.style.animationDuration = `${8 + Math.random() * 4}s`;
+                confete.style.animationDelay = `${Math.random() * 5}s`;
+
+                confete.style.setProperty("--deslocamento", `${-80 + Math.random() * 160}px`);
+                confetes.appendChild(confete);
+            }
+
+            const conteudo = document.createElement("div");
+            conteudo.className = "vitoria-final-conteudo";
+
+            const titulo = document.createElement("h1");
+            titulo.textContent = "JOGO TERMINADO!";
+
+            const jogarNovamente = document.createElement("button");
+            jogarNovamente.type = "button";
+            jogarNovamente.className = "vitoria-final-jogar";
+            jogarNovamente.textContent = "JOGAR NOVAMENTE";
+            jogarNovamente.addEventListener("click", () => {
+                this._limparTimers();
+                window.location.assign(`./Jogo.html?fase=${this.numeroFase}`);
+            });
+
+            const voltarMenu = document.createElement("button");
+            voltarMenu.type = "button";
+            voltarMenu.className = "vitoria-final-menu";
+            voltarMenu.textContent = "VOLTAR AO MENU";
+            voltarMenu.addEventListener("click", () => {
+                this._limparTimers();
+                window.location.assign("../menu.html");
+            });
+
+            conteudo.append(titulo, jogarNovamente, voltarMenu);
+            overlay.append(confetes, conteudo);
+
+            const som = new Audio("../audio/vitoria-final.mp3");
+            if (window.pvzAudioConfig) {
+                som.volume = window.pvzAudioConfig.calcularVolume("efeitos", 1);
+            }
+            som.play().catch(() => {});
+            this.somVitoriaFinal = som;
+        }
+
         _encerrarPartida(vitoria) {
 
             if (this.encerrada) return;
@@ -1413,6 +1616,11 @@
 
             if (vitoria) {
                 salvarVitoria(this.numeroFase);
+            }
+
+            if (vitoria && this.numeroFase === 9) {
+                this._renderizarVitoriaFinal();
+                return;
             }
 
             if (painelVitoria) painelVitoria.hidden = !vitoria;
