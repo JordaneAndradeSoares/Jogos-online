@@ -15,14 +15,30 @@
         portaAberta: "../images/game/itens/saida-aberta.png"
     };
 
+    // Mantém uma referência de todos os áudios usados durante a batalha,
+    // inclusive sons curtos, para interrompê-los ao exibir vitória ou derrota.
+    const audiosDaBatalha = new Set();
+
+    function registrarAudioDaBatalha(audio) {
+        if (!audio) return audio;
+        audiosDaBatalha.add(audio);
+        audio.addEventListener("ended", () => audiosDaBatalha.delete(audio), { once: true });
+        return audio;
+    }
+
+    function pararTodosSonsDaBatalha() {
+        audiosDaBatalha.forEach((audio) => {
+            audio.pause();
+            try { audio.currentTime = 0; } catch (_) {}
+        });
+        audiosDaBatalha.clear();
+    }
+
     function tocarSomJogo(caminho, categoria = "efeitos", volumeBase = 1) {
-        const audio = new Audio(caminho);
+        const audio = registrarAudioDaBatalha(new Audio(caminho));
 
         if (window.pvzAudioConfig) {
-            audio.volume = window.pvzAudioConfig.calcularVolume(
-                categoria,
-                volumeBase
-            );
+            window.pvzAudioConfig.registrarAudio(audio, categoria, volumeBase);
         }
 
         audio.play().catch(() => {});
@@ -562,7 +578,7 @@
 
             // Marcus toca o som enquanto monta a parede.
             if (chaveProfessor === "marcus") {
-                professorCriado.somMontagem = new Audio("../audio/tiros/lego.mp3");
+                professorCriado.somMontagem = registrarAudioDaBatalha(new Audio("../audio/tiros/lego.mp3"));
                 professorCriado.somMontagem.loop = true;
 
                 professorCriado.somMontagem.volume = window.pvzAudioConfig
@@ -646,6 +662,12 @@
             if (!prof?.lasersVisuais) return;
             for (const el of prof.lasersVisuais.values()) el?.remove();
             prof.lasersVisuais.clear();
+
+            if (prof.somLaser) {
+                prof.somLaser.pause();
+                prof.somLaser.currentTime = 0;
+                prof.somLaser = null;
+            }
         }
 
         _atualizarLaser(prof, dt) {
@@ -662,6 +684,21 @@
                     if (!primeiro || z.x < primeiro.x) primeiro = z;
                 }
                 if (primeiro && !alvos.includes(primeiro)) alvos.push(primeiro);
+            }
+
+            // O som permanece em loop enquanto pelo menos um laser estiver ativo.
+            if (alvos.length > 0) {
+                if (!prof.somLaser) {
+                    prof.somLaser = registrarAudioDaBatalha(new Audio("../audio/tiros/laser.mp3"));
+                    prof.somLaser.loop = true;
+                    prof.somLaser.volume = window.pvzAudioConfig
+                        ? window.pvzAudioConfig.calcularVolume("efeitos", 0.55)
+                        : 0.55;
+                }
+                if (prof.somLaser.paused) prof.somLaser.play().catch(() => {});
+            } else if (prof.somLaser) {
+                prof.somLaser.pause();
+                prof.somLaser.currentTime = 0;
             }
 
             const atuais = new Set(alvos);
@@ -689,8 +726,8 @@
                         feixe = document.createElement("div");
                         feixe.className = "laser-professor";
                         Object.assign(feixe.style, {
-                            position: "absolute", height: "7px", background: "#b8f7ff",
-                            boxShadow: "0 0 8px 3px #36d9ff", borderRadius: "8px",
+                            position: "absolute", height: "7px", background: "#ff2424",
+                            boxShadow: "0 0 8px 3px #ff0000", borderRadius: "8px",
                             pointerEvents: "none", zIndex: "8", transformOrigin: "left center"
                         });
                         this.camadaTiros.appendChild(feixe);
@@ -700,12 +737,23 @@
                     const rectBase = this.camadaTiros.getBoundingClientRect();
                     const rectLinha = linhaAlvoEl?.getBoundingClientRect();
                     const escala = this._obterEscalaAtual() || 1;
-                    const topoFeixe = rectLinha
+
+                    // Todos os feixes partem do mesmo ponto no centro do Fabrício.
+                    const origemX = prof.x + 35;
+                    const origemY = prof.y + 45;
+                    const destinoX = alvo.x;
+                    const destinoY = rectLinha
                         ? ((rectLinha.top - rectBase.top) / escala) + (rectLinha.height / escala / 2)
-                        : prof.y;
-                    feixe.style.left = `${prof.x + 35}px`;
-                    feixe.style.top = `${topoFeixe}px`;
-                    feixe.style.width = `${Math.max(0, alvo.x - prof.x - 35)}px`;
+                        : alvo.y;
+                    const deltaX = destinoX - origemX;
+                    const deltaY = destinoY - origemY;
+                    const comprimento = Math.hypot(deltaX, deltaY);
+                    const angulo = Math.atan2(deltaY, deltaX) * 180 / Math.PI;
+
+                    feixe.style.left = `${origemX}px`;
+                    feixe.style.top = `${origemY}px`;
+                    feixe.style.width = `${Math.max(0, comprimento)}px`;
+                    feixe.style.transform = `rotate(${angulo}deg)`;
                 }
             }
         }
@@ -1598,6 +1646,14 @@
 
             this.encerrada = true;
             this._limparTimers();
+
+            // Interrompe imediatamente tiros, lasers, vozes e sons em loop.
+            // O áudio próprio da tela de vitória/derrota pode tocar em seguida.
+            pararTodosSonsDaBatalha();
+            this.professoresAtivos.forEach((prof) => {
+                if (prof.somMontagem) prof.somMontagem = null;
+                if (prof.somLaser) prof.somLaser = null;
+            });
 
             // Esconde os botões de ajuste de velocidade.
             document.querySelectorAll(".btn-velocidade[data-velocidade]").forEach((btn) => {
