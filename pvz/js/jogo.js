@@ -1,4 +1,35 @@
-(function () {
+(async function () {
+
+    // Carrega as lógicas individuais antes de iniciar o controlador da fase.
+    const scriptAtual = document.currentScript;
+    const baseJogo = new URL(".", scriptAtual?.src || window.location.href);
+    
+    // Carrega as telas de encerramento antes de iniciar o jogo.
+    window.TelasJogo = window.TelasJogo || {};
+    const arquivosTelas = ["vitoria.js", "vitoriaFinal.js", "derrota.js"];
+    await Promise.all(arquivosTelas.map((arquivo) => new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL(`telas/${arquivo}`, baseJogo).href;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Não foi possível carregar telas/${arquivo}`));
+        document.head.appendChild(script);
+    })));
+
+    window.LogicaProfessores = window.LogicaProfessores || {};
+
+    const arquivosLogica = [
+        "daniel.js", "thais.js", "philipe.js", "glaucia.js",
+        "marcus.js", "fabricio.js", "lucas.js", "nacif.js"
+    ];
+
+    await Promise.all(arquivosLogica.map((arquivo) => new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL(`professores/${arquivo}`, baseJogo).href;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Não foi possível carregar professores/${arquivo}`));
+        document.head.appendChild(script);
+    })));
+
     const LARGURA_PALCO = 1920;
     const ALTURA_PALCO = 1080;
     const TOTAL_LINHAS = 5;
@@ -576,17 +607,7 @@
                 this._demitirProfessor(professorCriado);
             });
 
-            // Marcus toca o som enquanto monta a parede.
-            if (chaveProfessor === "marcus") {
-                professorCriado.somMontagem = registrarAudioDaBatalha(new Audio("../audio/tiros/lego.mp3"));
-                professorCriado.somMontagem.loop = true;
-
-                professorCriado.somMontagem.volume = window.pvzAudioConfig
-                    ? window.pvzAudioConfig.calcularVolume("efeitos", 1)
-                    : 1;
-
-                professorCriado.somMontagem.play().catch(() => {});
-            }
+            window.LogicaProfessores[chaveProfessor]?.inicializar?.(professorCriado, this);
 
             if (chaveProfessor !== "cafeteira") {
                 tocarSomJogo(
@@ -606,6 +627,8 @@
 
             prof.ativo = false;
 
+            window.LogicaProfessores[prof.tipo]?.finalizar?.(prof, this);
+
             if (prof.somMontagem) {
                 prof.somMontagem.pause();
                 prof.somMontagem.currentTime = 0;
@@ -624,6 +647,14 @@
                 this.btnDemissao.setAttribute("aria-pressed", "false");
                 this.btnDemissao.title = "Demissão";
             }
+        }
+
+        _registrarAudioDaBatalha(audio) {
+            return registrarAudioDaBatalha(audio);
+        }
+
+        _tocarSomJogo(caminho, categoria = "efeitos", volumeBase = 1) {
+            tocarSomJogo(caminho, categoria, volumeBase);
         }
 
         _encontrarProfessorAlvoParaZumbi(zumbi) {
@@ -670,150 +701,6 @@
             }
         }
 
-        _atualizarLaser(prof, dt) {
-            const alcance = prof.cfg.alcanceLaserLinhas ?? 1;
-            const alvos = [];
-
-            for (let deslocamento = -alcance; deslocamento <= alcance; deslocamento++) {
-                const linhaAlvo = prof.linha + deslocamento;
-                let primeiro = null;
-                for (const z of this.zumbisAtivos) {
-                    if (!z?.vivo || !z.ocupaLinha?.(linhaAlvo)) continue;
-                    const colunaExata = z.x / (LARGURA_PALCO / TOTAL_COLUNAS);
-                    if (colunaExata < prof.coluna || colunaExata >= TOTAL_COLUNAS) continue;
-                    if (!primeiro || z.x < primeiro.x) primeiro = z;
-                }
-                if (primeiro && !alvos.includes(primeiro)) alvos.push(primeiro);
-            }
-
-            // O som permanece em loop enquanto pelo menos um laser estiver ativo.
-            if (alvos.length > 0) {
-                if (!prof.somLaser) {
-                    prof.somLaser = registrarAudioDaBatalha(new Audio("../audio/tiros/laser.mp3"));
-                    prof.somLaser.loop = true;
-                    prof.somLaser.volume = window.pvzAudioConfig
-                        ? window.pvzAudioConfig.calcularVolume("efeitos", 0.55)
-                        : 0.55;
-                }
-                if (prof.somLaser.paused) prof.somLaser.play().catch(() => {});
-            } else if (prof.somLaser) {
-                prof.somLaser.pause();
-                prof.somLaser.currentTime = 0;
-            }
-
-            const atuais = new Set(alvos);
-            for (const z of prof.danoLaserAcumulado.keys()) {
-                if (!atuais.has(z)) prof.danoLaserAcumulado.delete(z);
-            }
-            for (const [z, el] of prof.lasersVisuais.entries()) {
-                if (!atuais.has(z)) { el.remove(); prof.lasersVisuais.delete(z); }
-            }
-
-            for (const alvo of alvos) {
-                let acumulado = (prof.danoLaserAcumulado.get(alvo) || 0) + prof.cfg.danoLaserPorSegundo * dt;
-                const danoInteiro = Math.floor(acumulado + 1e-9);
-                if (danoInteiro > 0) {
-                    const morreu = alvo.receberDano(danoInteiro);
-                    acumulado -= danoInteiro;
-                    window.ModuloZumbis?.atualizarVisualZumbi?.(alvo);
-                    if (morreu) this._removerZumbi(alvo, true);
-                }
-                prof.danoLaserAcumulado.set(alvo, acumulado);
-
-                if (this.camadaTiros) {
-                    let feixe = prof.lasersVisuais.get(alvo);
-                    if (!feixe) {
-                        feixe = document.createElement("div");
-                        feixe.className = "laser-professor";
-                        Object.assign(feixe.style, {
-                            position: "absolute", height: "7px", background: "#ff2424",
-                            boxShadow: "0 0 8px 3px #ff0000", borderRadius: "8px",
-                            pointerEvents: "none", zIndex: "8", transformOrigin: "left center"
-                        });
-                        this.camadaTiros.appendChild(feixe);
-                        prof.lasersVisuais.set(alvo, feixe);
-                    }
-                    const linhaAlvoEl = this.linhas[alvo.linha]?.el;
-                    const rectBase = this.camadaTiros.getBoundingClientRect();
-                    const rectLinha = linhaAlvoEl?.getBoundingClientRect();
-                    const escala = this._obterEscalaAtual() || 1;
-
-                    // Todos os feixes partem do mesmo ponto no centro do Fabrício.
-                    const origemX = prof.x + 35;
-                    const origemY = prof.y + 45;
-                    const destinoX = alvo.x;
-                    const destinoY = rectLinha
-                        ? ((rectLinha.top - rectBase.top) / escala) + (rectLinha.height / escala / 2)
-                        : alvo.y;
-                    const deltaX = destinoX - origemX;
-                    const deltaY = destinoY - origemY;
-                    const comprimento = Math.hypot(deltaX, deltaY);
-                    const angulo = Math.atan2(deltaY, deltaX) * 180 / Math.PI;
-
-                    feixe.style.left = `${origemX}px`;
-                    feixe.style.top = `${origemY}px`;
-                    feixe.style.width = `${Math.max(0, comprimento)}px`;
-                    feixe.style.transform = `rotate(${angulo}deg)`;
-                }
-            }
-        }
-
-        _atualizarLucas(prof, dt) {
-            prof.recargaGolpeRestante = Math.max(0, (prof.recargaGolpeRestante || 0) - dt);
-
-            if (prof.alvoGolpe) {
-                prof.tempoGolpe += dt;
-                if (prof.tempoGolpe >= prof.cfg.atrasoImpacto) {
-                    const alvo = prof.alvoGolpe;
-                    if (alvo.vivo) {
-                        const morreu = alvo.receberDano(alvo.hp);
-                        window.ModuloZumbis?.atualizarVisualZumbi?.(alvo);
-                        tocarSomJogo("../audio/tiros/pancada.mp3", "efeitos", 0.55);
-                        if (morreu) this._removerZumbi(alvo, true);
-                    }
-                    prof.alvoGolpe = null;
-                    prof.tempoGolpe = 0;
-                }
-                return;
-            }
-
-            if (prof.recargaGolpeRestante > 0) return;
-
-            const larguraColuna = LARGURA_PALCO / TOTAL_COLUNAS;
-            const inicio = prof.x - larguraColuna;
-            const fim = prof.x + larguraColuna * 0.5;
-            const alvo = this.zumbisAtivos
-                .filter(z => z?.vivo && z.ocupaLinha?.(prof.linha) && z.x >= inicio && z.x < fim)
-                .sort((a, b) => a.x - b.x)[0];
-
-            if (alvo) {
-                prof.alvoGolpe = alvo;
-                prof.tempoGolpe = 0;
-                prof.recargaGolpeRestante = prof.cfg.recargaGolpe;
-            }
-        }
-
-        _explodirNacif(prof) {
-            const raio = prof.cfg.raioExplosao ?? 1;
-            const colunaNacif = prof.coluna;
-            for (const z of [...this.zumbisAtivos]) {
-                if (!z?.vivo || z.x >= LARGURA_PALCO) continue;
-                const colunaZumbi = this._colunaDoZumbi(z);
-                const distanciaLinha = typeof z.distanciaEmLinhas === "function"
-                    ? z.distanciaEmLinhas(prof.linha)
-                    : Math.abs(z.linha - prof.linha);
-                if (distanciaLinha <= raio && Math.abs(colunaZumbi - colunaNacif) <= raio) {
-                    const morreu = z.receberDano(z.hp);
-                    window.ModuloZumbis?.atualizarVisualZumbi?.(z);
-                    if (morreu) this._removerZumbi(z, true);
-                }
-            }
-            tocarSomJogo("../audio/kaboom.mp3", "efeitos");
-            prof.hp = 0;
-            prof.ativo = false;
-            prof.el?.remove();
-        }
-
         _obterEscalaAtual() {
             if (!this.palco) return 1;
             const rect = this.palco.getBoundingClientRect();
@@ -830,36 +717,19 @@
             el.alt = `Tiro de ${cfg.nome || tipo || "professor"}`;
             el.style.left = `${x + 45}px`;
             el.style.top = `${y}px`;
-
             if (this.camadaTiros) this.camadaTiros.appendChild(el);
             else if (this.linhas[linha]?.el) this.linhas[linha].el.appendChild(el);
 
             professor.tirosDados = (professor.tirosDados || 0) + 1;
             const tiro = {
-                linha,
-                x: x + 45,
-                y,
+                linha, x: x + 45, y,
                 velocidade: cfg.velocidadeTiro || 560,
                 dano: cfg.dano || 20,
-                efeito: null,
-                el,
-                ativo: true
+                efeito: null, el, ativo: true
             };
 
-            if (tipo === "thais" && professor.tirosDados % (cfg.tirosAteParalisar || 4) === 0) {
-                tiro.efeito = z => z.aplicarParalisia?.(cfg.duracaoParalisia || 2);
-            } else if (tipo === "philipe") {
-                tiro.efeito = z => z.aplicarLentidao?.(cfg.reducaoLentidao || 0.5, cfg.duracaoLentidao || 3);
-            } else if (tipo === "glaucia") {
-                tiro.efeito = z => z.aplicarQueimadura?.(cfg.danoQueimadura || 15, cfg.duracaoQueimadura || 2);
-            }            this.tirosAtivos.push(tiro);
-
-            const sonsAtaque = {
-                daniel: "tiro3.mp3", philipe: "tiro2.mp3", thais: "tiro1.mp3",
-                glaucia: "fogo.mp3"
-            };
-            const somAtaque = sonsAtaque[tipo];
-            if (somAtaque) tocarSomJogo(`../audio/tiros/${somAtaque}`, "efeitos", 0.55);
+            window.LogicaProfessores[tipo]?.configurarTiro?.(tiro, professor, this);
+            this.tirosAtivos.push(tiro);
         }
 
         _vincularEventos() {
@@ -898,34 +768,10 @@
                 this._setNoite(!this.noiteAtiva);
             });
 
-            document.getElementById("btnVoltarFases")?.addEventListener("click", () => {
-                this._limparTimers();
-                window.location.assign("./Fases.html");
-            });
-
-            document.getElementById("btnContinuarFases")?.addEventListener("click", () => {
-                this._limparTimers();
-                window.location.assign("./Fases.html");
-            });
-
-            document.getElementById("btnJogarNovamente")?.addEventListener("click", () => {
-                this._limparTimers();
-                window.location.assign(`./Jogo.html?fase=${this.numeroFase}`);
-            });
-
-            document.getElementById("btnProximaFase")?.addEventListener("click", () => {
-                this._limparTimers();
-                const proxima = this.numeroFase + 1;
-                window.location.assign(`./Jogo.html?fase=${proxima}`);
-            });
-
-            document.getElementById("btnJogarNovamenteDerrota")?.addEventListener("click", () => {
-                window.location.assign(`./Jogo.html?fase=${this.numeroFase}`);
-            });
-
-            document.getElementById("btnVoltarFasesDerrota")?.addEventListener("click", () => {
-                window.location.assign("./Fases.html");
-            });
+            // Cada tela administra os eventos dos seus próprios botões.
+            window.TelasJogo.vitoria?.vincularEventos?.(this);
+            window.TelasJogo.derrota?.vincularEventos?.(this);
+            window.TelasJogo.vitoriaFinal?.vincularEventos?.(this);
         }
 
         _observarTamanhoTela() {
@@ -1179,9 +1025,30 @@
             });
         }
 
+        _atualizarAnimacaoProfessor(prof, dt, atacando) {
+            const frames = prof.cfg?.sprites || [];
+            if (!frames.length || !prof.el) return;
+
+            if (!atacando) {
+                prof.frameIdx = 0;
+                prof.tempoFrame = 0;
+                prof.el.src = frames[0];
+                return;
+            }
+
+            const totalFrames = Math.min(12, frames.length);
+            prof.tempoFrame = (prof.tempoFrame || 0) + dt;
+            while (prof.tempoFrame >= 0.12) {
+                prof.tempoFrame -= 0.12;
+                prof.frameIdx = (prof.frameIdx + 1) % totalFrames;
+            }
+            prof.el.src = frames[prof.frameIdx];
+        }
+
         _atualizarProfessores(dt) {
             this.professoresAtivos = this.professoresAtivos.filter((prof) => {
                 if (!prof.ativo || prof.hp <= 0) {
+                    window.LogicaProfessores[prof.tipo]?.finalizar?.(prof, this);
                     if (prof.somMontagem) {
                         prof.somMontagem.pause();
                         prof.somMontagem.currentTime = 0;
@@ -1197,47 +1064,28 @@
                     return true;
                 }
 
-                const frames = prof.cfg?.sprites || [];
-                if (prof.tipo === "nacif") {
-                    prof.tempoAteExplodir += dt;
-                    const progresso = Math.min(1, prof.tempoAteExplodir / (prof.cfg.tempoAteExplodir || 2));
-                    if (frames.length && prof.el) {
-                        const indice = Math.min(frames.length - 1, Math.floor(progresso * frames.length));
-                        prof.el.src = frames[indice];
-                    }
-                    if (progresso >= 1) this._explodirNacif(prof);
+                const logica = window.LogicaProfessores[prof.tipo];
+                if (logica?.atualizar) {
+                    logica.atualizar(prof, dt, this);
                     return prof.ativo;
                 }
 
-                if (frames.length > 1) {
-                    prof.tempoFrame = (prof.tempoFrame || 0) + dt;
-                    if (prof.tempoFrame >= 0.12) {
-                        prof.tempoFrame = 0;
-                        prof.frameIdx = (prof.frameIdx + 1) % frames.length;
-                        if (prof.el) prof.el.src = frames[prof.frameIdx];
-                    }
-                }
-
-                if (prof.tipo === "fabricio") {
-                    this._atualizarLaser(prof, dt);
+                if (prof.cfg?.naoAtaca) {
+                    this._atualizarAnimacaoProfessor(prof, dt, false);
                     return true;
                 }
-
-                if (prof.tipo === "lucas") {
-                    this._atualizarLucas(prof, dt);
-                    return true;
-                }
-
-                if (prof.cfg?.naoAtaca) return true;
 
                 const cadencia = prof.cfg?.cadencia || 1.425;
                 prof.tempoAtaque = (prof.tempoAtaque || 0) + dt;
                 const haZumbiNaLinha = this.zumbisAtivos.some((z) => {
                     if (!z || !z.vivo) return false;
-                    const mesmaLinha = typeof z.ocupaLinha === "function" ? z.ocupaLinha(prof.linha) : z.linha === prof.linha;
+                    const mesmaLinha = typeof z.ocupaLinha === "function"
+                        ? z.ocupaLinha(prof.linha)
+                        : z.linha === prof.linha;
                     return mesmaLinha && z.x >= prof.x - 20;
-                                    });
+                });
 
+                this._atualizarAnimacaoProfessor(prof, dt, haZumbiNaLinha);
                 if (haZumbiNaLinha && prof.tempoAtaque >= cadencia) {
                     prof.tempoAtaque -= cadencia;
                     this._criarTiro(prof);
@@ -1315,6 +1163,9 @@
                     zumbi.x <= DISTANCIA_ABERTURA_PORTA
                 ) {
                     linha.portaAberta = true;
+
+                    // Som da porta abrindo.
+                    tocarSomJogo("../audio/porta-aberta.mp3", "efeitos");
 
                     if (linha.portaEl) {
                         linha.portaEl.src = SPRITES.portaAberta;
@@ -1469,177 +1320,6 @@
             }
         }
 
-        _renderizarTelaVitoriaTerminal() {
-            const overlay = this.overlayFim;
-            if (!overlay) return;
-
-            overlay.hidden = false;
-            overlay.style.display = "flex";
-            overlay.style.alignItems = "center";
-            overlay.style.justifyContent = "center";
-            overlay.style.backgroundColor = "#000000";
-            overlay.style.color = "#00ff41";
-            overlay.style.fontFamily = '"Courier New", Courier, monospace';
-            overlay.style.zIndex = "999";
-
-            let caixa = overlay.querySelector(".terminal-vitoria-box");
-            if (!caixa) {
-                caixa = document.createElement("div");
-                caixa.className = "terminal-vitoria-box";
-                caixa.style.display = "flex";
-                caixa.style.flexDirection = "column";
-                caixa.style.alignItems = "flex-start";
-                caixa.style.gap = "16px";
-                caixa.style.padding = "32px 40px";
-                caixa.style.border = "2px solid #00ff41";
-                caixa.style.backgroundColor = "#000000";
-                caixa.style.color = "#00ff41";
-                caixa.style.fontFamily = '"Courier New", Courier, monospace';
-                caixa.style.maxWidth = "640px";
-                caixa.style.width = "90%";
-                overlay.appendChild(caixa);
-            }
-
-            const titulo = document.createElement("h2");
-            titulo.style.margin = "0";
-            titulo.style.color = "#00ff41";
-            titulo.style.fontSize = "28px";
-            titulo.textContent = `> FASE ${this.numeroFase} CONCLUIDA [OK]`;
-
-            const resumo = document.createElement("p");
-            resumo.style.margin = "0";
-            resumo.style.color = "#00ff41";
-            resumo.style.fontSize = "16px";
-            resumo.textContent = `> ZUMBIS DERROTADOS: ${this.zumbisDerrotados}/${this.totalZumbis} | CAFE FINAL: ${this.cafeRecurso}`;
-
-            const acoes = document.createElement("div");
-            acoes.style.display = "flex";
-            acoes.style.flexDirection = "column";
-            acoes.style.gap = "10px";
-            acoes.style.width = "100%";
-            acoes.style.marginTop = "8px";
-
-            const criarBotaoTerminal = (rotulo, aoClicar) => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.textContent = `> ${rotulo}`;
-                btn.style.backgroundColor = "#000000";
-                btn.style.color = "#00ff41";
-                btn.style.border = "1px solid #00ff41";
-                btn.style.padding = "10px 16px";
-                btn.style.fontFamily = '"Courier New", Courier, monospace';
-                btn.style.fontSize = "16px";
-                btn.style.textAlign = "left";
-                btn.style.cursor = "pointer";
-                btn.addEventListener("mouseenter", () => {
-                    btn.style.backgroundColor = "#00ff41";
-                    btn.style.color = "#000000";
-                });
-                btn.addEventListener("mouseleave", () => {
-                    btn.style.backgroundColor = "#000000";
-                    btn.style.color = "#00ff41";
-                });
-                btn.addEventListener("click", aoClicar);
-                return btn;
-            };
-
-            acoes.appendChild(
-                criarBotaoTerminal("Jogar novamente", () => {
-                    this._limparTimers();
-                    window.location.assign(`./Jogo.html?fase=${this.numeroFase}`);
-                })
-            );
-
-            if (this.numeroFase < 8) {
-                acoes.appendChild(
-                    criarBotaoTerminal("Próxima fase", () => {
-                        this._limparTimers();
-                        window.location.assign(`./Jogo.html?fase=${this.numeroFase + 1}`);
-                    })
-                );
-            }
-
-            acoes.appendChild(
-                criarBotaoTerminal("Voltar", () => {
-                    this._limparTimers();
-                    window.location.assign("./Fases.html");
-                })
-            );
-
-            caixa.innerHTML = "";
-            caixa.appendChild(titulo);
-            caixa.appendChild(resumo);
-            caixa.appendChild(acoes);
-        }
-
-        _renderizarVitoriaFinal() {
-            const overlay = this.overlayFim;
-            if (!overlay) return;
-
-            overlay.innerHTML = "";
-            overlay.hidden = false;
-            overlay.className = "overlay-vitoria-final";
-
-            const confetes = document.createElement("div");
-            confetes.className = "confetes-vitoria-final";
-            confetes.setAttribute("aria-hidden", "true");
-
-            // Mantém a chuva de confetes ativa enquanto a tela final existir.
-            confetes.style.position = "absolute";
-            confetes.style.inset = "0";
-            confetes.style.overflow = "hidden";
-
-            const cores = ["#fff000", "#ff304f", "#00d9ff", "#20e060", "#ff8ad8", "#ffffff"];
-            
-            for (let i = 0; i < 100; i++) {
-                const confete = document.createElement("span");
-
-                confete.className = "confete-losango";
-                confete.style.left = `${Math.random() * 100}%`;
-                confete.style.backgroundColor = cores[i % cores.length];
-
-                confete.style.animationDuration = `${8 + Math.random() * 4}s`;
-                confete.style.animationDelay = `${Math.random() * 5}s`;
-
-                confete.style.setProperty("--deslocamento", `${-80 + Math.random() * 160}px`);
-                confetes.appendChild(confete);
-            }
-
-            const conteudo = document.createElement("div");
-            conteudo.className = "vitoria-final-conteudo";
-
-            const titulo = document.createElement("h1");
-            titulo.textContent = "JOGO TERMINADO!";
-
-            const jogarNovamente = document.createElement("button");
-            jogarNovamente.type = "button";
-            jogarNovamente.className = "vitoria-final-jogar";
-            jogarNovamente.textContent = "JOGAR NOVAMENTE";
-            jogarNovamente.addEventListener("click", () => {
-                this._limparTimers();
-                window.location.assign(`./Jogo.html?fase=${this.numeroFase}`);
-            });
-
-            const voltarMenu = document.createElement("button");
-            voltarMenu.type = "button";
-            voltarMenu.className = "vitoria-final-menu";
-            voltarMenu.textContent = "VOLTAR AO MENU";
-            voltarMenu.addEventListener("click", () => {
-                this._limparTimers();
-                window.location.assign("../menu.html");
-            });
-
-            conteudo.append(titulo, jogarNovamente, voltarMenu);
-            overlay.append(confetes, conteudo);
-
-            const som = new Audio("../audio/vitoria-final.mp3");
-            if (window.pvzAudioConfig) {
-                som.volume = window.pvzAudioConfig.calcularVolume("efeitos", 1);
-            }
-            som.play().catch(() => {});
-            this.somVitoriaFinal = som;
-        }
-
         _encerrarPartida(vitoria) {
 
             if (this.encerrada) return;
@@ -1665,32 +1345,19 @@
                 tocarSomJogo("../audio/faah.mp3", "efeitos", 1);
             }
 
-            const painelVitoria = document.getElementById("painelVitoria");
-            const painelDerrota = document.getElementById("painelDerrota");
-
-            const btnProxima = document.getElementById("btnProximaFase");
-
             if (vitoria) {
                 salvarVitoria(this.numeroFase);
-            }
 
-            if (vitoria && this.numeroFase === 9) {
-                this._renderizarVitoriaFinal();
+                if (this.numeroFase === 9) {
+                    window.TelasJogo.vitoriaFinal.mostrar(this);
+                    return;
+                }
+
+                window.TelasJogo.vitoria.mostrar(this);
                 return;
             }
 
-            if (painelVitoria) painelVitoria.hidden = !vitoria;
-            if (painelDerrota) painelDerrota.hidden = vitoria;
-
-            if (btnProxima) {
-                btnProxima.hidden = !vitoria || this.numeroFase >= 8;
-            }
-
-            if (this.overlayFim) {
-                this.overlayFim.classList.toggle("tela-derrota-ativa", !vitoria);
-                this.overlayFim.hidden = false;
-                this.overlayFim.style.display = "flex";
-            }
+            window.TelasJogo.derrota.mostrar(this);
         }
 
         _limparTimers() {
@@ -1704,11 +1371,17 @@
 
     window.FaseController = FaseController;
 
-    document.addEventListener("DOMContentLoaded", () => {
+    const iniciarJogo = () => {
         const palco = document.getElementById("palcoJogo");
         if (!palco) return;
         const controller = new FaseController();
         window.faseController = controller;
         controller.iniciar();
-    });
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciarJogo, { once: true });
+    } else {
+        iniciarJogo();
+    }
 })();

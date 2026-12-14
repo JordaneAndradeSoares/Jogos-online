@@ -4,12 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Professores vs Zumbiversitários - Fase</title>
+  <title>Professores vs Zumbiversitários</title>
 
   <!-- CSS -->
   <link rel="stylesheet" href="../styles/zumbis.css">
   <link rel="stylesheet" href="../styles/jogo.css" />
   <link rel="stylesheet" href="../styles/vitoria.css" />
+  <link rel="stylesheet" href="../styles/vitoriaFinal.css" />
   <link rel="stylesheet" href="../styles/derrota.css" />
   <link rel="stylesheet" href="../styles/botoesHud.css" />
   <link rel="stylesheet" href="../styles/configuracoes.css" />
@@ -73,7 +74,6 @@
         <div id="camadaTiros" class="camada-tiros"></div>
       </main>
 
-      
     <div id="overlayFim" class="overlay-vitoria-terminal" hidden>
 
       <!-- Tela de vitória -->
@@ -141,20 +141,26 @@
 
       <!-- Controles do HUD da gameplay -->
       <div class="controles-hud-empilhados" id="controlesHudEmpilhados" aria-label="Controles do jogo">
+        
         <button type="button" class="btn-hud-pilha" id="btnMenuCentral" title="Voltar ao menu central" aria-label="Voltar ao menu central">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2L3 10.5v1.8h2v8.5h5.5v-6h3v6H19v-8.5h2v-1.8L12 3.2zm5 15.6h-2v-6H9v6H7v-8.1l5-4.1 5 4.1v8.1z" /></svg>
         </button>
+
         <button type="button" class="btn-hud-pilha" id="btnConfiguracoes" title="Configurações" aria-label="Configurações">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.55-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.39 1.03.71 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z" /></svg>
         </button>
+
         <button type="button" class="btn-hud-pilha" id="btnPausarJogo" title="Pausar jogo" aria-label="Pausar jogo" aria-pressed="false">
           <svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="3.3" height="13" rx="1" /><rect x="14.2" y="5.5" width="3.3" height="13" rx="1" /></svg>
           <svg class="icone-play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5.5v13l10.5-6.5L8 5.5z" /></svg>
         </button>
+
       </div>
 
       <div class="modal-hud-jogo bios-modal-overlay" id="modalConfiguracoes" hidden>
+        
     <div class="bios-screen bios-screen-modal" role="dialog" aria-modal="true" aria-labelledby="tituloBiosModalJogo">
+      
       <!-- Barra superior -->
       <header class="bios-topbar">
         <span class="bios-topbar-spacer"></span>
@@ -300,7 +306,15 @@
   <script src="../js/configuracoes.js"></script>
   <script src="../js/professores/professores.js"></script>
   <script src="../js/professores/cafeteira.js"></script>
-  <script src="../js/zumbis.js"></script>
+  <script src="../js/professores/daniel.js"></script>
+  <script src="../js/professores/fabricio.js"></script>
+  <script src="../js/professores/glaucia.js"></script>
+  <script src="../js/professores/lucas.js"></script>
+  <script src="../js/professores/marcus.js"></script>
+  <script src="../js/professores/nacif.js"></script>
+  <script src="../js/professores/philipe.js"></script>
+  <script src="../js/professores/thais.js"></script>
+  <script src="../js/zumbis/zumbis.js"></script>
   <script src="../js/botoesHud.js"></script>
   <script src="../js/jogo.js"></script>
     
