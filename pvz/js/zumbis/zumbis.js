@@ -112,7 +112,7 @@
                 paralisia: false,
                 empurrao: false
             },
-            sprites: criarConfigSpritesZumbi("calouro-protegido", 12, 12),
+            sprites: criarConfigSpritesZumbi("calouroProtegido", 12, 12),
             visual: {
                 corBase: "#5a7852",
                 borda: "#263622",
@@ -136,7 +136,7 @@
                 paralisia: false,
                 empurrao: false
             },
-            sprites: criarConfigSpritesZumbi("calouro-blindado", 12, 12),
+            sprites: criarConfigSpritesZumbi("calouroBlindado", 12, 12),
             visual: {
                 corBase: "#61737c",
                 borda: "#222b30",
@@ -196,7 +196,7 @@
                 paralisia: false,
                 empurrao: false
             },
-            sprites: criarConfigSpritesZumbi("vibe-coder", 12, 12),
+            sprites: criarConfigSpritesZumbi("vibeCoder", 12, 12),
             visual: {
                 corBase: "#5c4b7d",
                 borda: "#261d38",
@@ -224,7 +224,11 @@
                 paralisia: false,
                 empurrao: false
             },
-            sprites: criarConfigSpritesZumbi("viciado", 12, 12),
+            sprites: {
+                andar: criarSpritesEstadoZumbi("viciado", "andar_celular", "andar_celular", 12),
+                bater: criarSpritesEstadoZumbi("viciado", "bater_fase2", "bater_fase2", 12),
+                correr: criarSpritesEstadoZumbi("viciado", "correr", "correr", 12)
+            },
             visual: {
                 corBase: "#466878",
                 borda: "#1b2c33",
@@ -380,6 +384,7 @@
             this.tempoFrame = 0;
             this.el = null;
             this.imgEl = null;
+            this.logicaEspecifica = window.DefinicoesZumbis?.[this.chave] || null;
         }
 
         getLinhaInicial() {
@@ -466,6 +471,9 @@
                 return sprites.bater;
             }
             if (this.chave === "trote" && Array.isArray(sprites.correr) && sprites.correr.length > 0) {
+                return sprites.correr;
+            }
+            if (this.chave === "viciado" && this.perdeuCelular && Array.isArray(sprites.correr) && sprites.correr.length > 0) {
                 return sprites.correr;
             }
             if (Array.isArray(sprites.andar) && sprites.andar.length > 0) {
@@ -716,6 +724,12 @@
             } else if (framesAtuais.length <= 1) {
                 this.frameIdx = 0;
             }
+
+            try {
+                this.logicaEspecifica?.atualizar?.(this, dt);
+            } catch (erro) {
+                console.error(`[Zumbis] Falha na lógica específica de ${this.nome}:`, erro);
+            }
         }
 
         podeAtacar(dt) {
@@ -748,8 +762,10 @@
         img.draggable = false;
         img.src = zumbi.getSpriteAtual();
         img.onerror = () => {
-            img.style.display = "none";
             el.classList.add("zumbi-sem-imagem");
+            console.error(`[Zumbis] Sprite não encontrado para ${zumbi.nome}: ${img.src}`);
+            img.removeAttribute("src");
+            img.alt = `${zumbi.nome} (sprite não carregado)`;
         };
         img.onload = () => {
             img.style.display = "block";

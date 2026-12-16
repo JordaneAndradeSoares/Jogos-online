@@ -1,3 +1,4 @@
+
 (function () {
   const CONFIG_SPRITES = {
     // Cada professor alterna entre os sprites listados em `sprites`
@@ -235,14 +236,12 @@
   function criarPersonagens(camada) {
     const itens = [];
 
-    // Professores na faixa esquerda (até x = 673) alternando sprites
     CONFIG_SPRITES.professores.forEach((prof) => {
       const xSeguro = Math.min(prof.x, 673 - prof.width);
       const item = criarPersonagemAnimado(prof, camada, "professor", xSeguro);
       if (item) itens.push(item);
     });
 
-    // Zumbis na faixa direita (a partir de x = 1216) alternando sprites em loop
     CONFIG_SPRITES.zumbis.forEach((zumbi) => {
       const xSeguro = Math.max(zumbi.x, 1216);
       const item = criarPersonagemAnimado(zumbi, camada, "zumbi", xSeguro);
@@ -293,49 +292,24 @@
       if (cfg?.mudo) return;
 
       if (tipo === "hover") {
-        window.pvzAudioConfig?.registrarAudio(somBotaoHover, "efeitos", 1.0);
-        somBotaoHover.currentTime = 0;
-        somBotaoHover.play().catch(() => {});
+        window.pvzAudioConfig?.tocarSomHoverBotao?.();
         return;
       }
 
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-
-      if (!window.__menuAudioCtx) {
-        window.__menuAudioCtx = new AudioCtx();
-      }
-      const ctx = window.__menuAudioCtx;
-      if (ctx.state === "suspended") {
-        ctx.resume();
-      }
-
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const agora = ctx.currentTime;
-
       if (tipo === "click") {
-        const ganhoClick = window.pvzAudioConfig
-          ? window.pvzAudioConfig.calcularVolume("efeitos", 0.14)
-          : 0.14;
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(520, agora);
-        osc.frequency.exponentialRampToValueAtTime(240, agora + 0.09);
-        gain.gain.setValueAtTime(Math.max(0.0001, ganhoClick), agora);
-        gain.gain.exponentialRampToValueAtTime(0.001, agora + 0.1);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(agora);
-        osc.stop(agora + 0.1);
+        window.pvzAudioConfig?.tocarSomClickBotao?.();
+        return;
       }
-    } catch (_) {
-      // Evita erro caso o navegador bloqueie áudio antes de interação
+
+      somBotaoHover.currentTime = 0;
+      somBotaoHover.play().catch(() => {});
+    } catch (e) {
+      console.warn("Não foi possível tocar o som do botão:", e);
     }
   }
 
   function configurarSonsBotoes() {
-    const botoes = document.querySelectorAll(".menu-btn");
-    botoes.forEach((btn) => {
+    document.querySelectorAll(".menu-btn").forEach((btn) => {
       if (btn.dataset.somConfigurado === "1") return;
       btn.dataset.somConfigurado = "1";
 
@@ -345,46 +319,46 @@
   }
 
   // =========================================================================
-  // 2. NOITE (#fundoNoite) + RELÂMPAGO E TROVÃO
+  // 2. CLIMA DIA / NOITE E TROVÕES
   // =========================================================================
-  const IMAGEM_FUNDO_NOITE = "./images/menu/menu-background-night.png";
   const SONS_TROVAO = [
-    new Audio("./audio/trovao1.mp3"),
-    new Audio("./audio/trovao2.mp3")
+    "./audio/trovao1.mp3",
+    "./audio/trovao2.mp3",
+    "./audio/trovao3.mp3",
+    "./audio/trovao4.mp3"
   ];
-  SONS_TROVAO.forEach((audio) => {
+
+  const audiosTrovao = SONS_TROVAO.map((src) => {
+    const audio = new Audio(src);
     audio.preload = "auto";
-    window.pvzAudioConfig?.registrarAudio(audio, "efeitos", 1.0);
+    window.pvzAudioConfig?.registrarAudio(audio, "efeitos", 0.8);
+    return audio;
   });
 
-  let indiceTrovaoAtual = 0;
+  let indiceTrovao = 0;
 
   function tocarTrovao() {
-    try {
-      const cfg = window.pvzAudioConfig?.lerConfig();
-      if (cfg?.mudo || !SONS_TROVAO.length) return;
+    const cfg = window.pvzAudioConfig?.lerConfig();
+    if (cfg?.mudo) return;
 
-      const audio = SONS_TROVAO[indiceTrovaoAtual % SONS_TROVAO.length];
-      indiceTrovaoAtual++;
-      window.pvzAudioConfig?.registrarAudio(audio, "efeitos", 1.0);
+    const audio = audiosTrovao[indiceTrovao];
+    indiceTrovao = (indiceTrovao + 1) % audiosTrovao.length;
+
+    try {
       audio.currentTime = 0;
       audio.play().catch(() => {});
     } catch (_) {}
   }
 
   function ativarFundoTrovao(palco, fundoNoite) {
-    if (!palco) return;
+    if (!palco || !fundoNoite) return;
 
-    // Garante que o fundo noturno também fique ativo durante o trovão
-    if (fundoNoite) {
-      fundoNoite.style.display = "block";
-      fundoNoite.style.opacity = "1";
-    }
-
-    if (!palco.dataset.fundoOriginal) {
+    if (!("fundoOriginal" in palco.dataset)) {
       palco.dataset.fundoOriginal = palco.style.backgroundImage || "";
     }
-    palco.style.backgroundImage = `url("${IMAGEM_FUNDO_NOITE}")`;
+
+    const imagemNoite = window.getComputedStyle(fundoNoite).backgroundImage;
+    palco.style.backgroundImage = imagemNoite;
     palco.style.backgroundSize = "cover";
     palco.style.backgroundPosition = "center";
   }
@@ -416,7 +390,6 @@
       palco.appendChild(flash);
     }
 
-    // Duplo clarão rápido típico de relâmpago
     flash.style.opacity = "0.75";
     setTimeout(() => {
       flash.style.opacity = "0.15";
@@ -428,13 +401,11 @@
       flash.style.opacity = "0";
     }, 260);
 
-    // Troca para o fundo de trovão e dispara o som alternado
     ativarFundoTrovao(palco, fundoNoite);
     setTimeout(() => {
       tocarTrovao();
     }, 280);
 
-    // Volta o backgroundImage do #palco após o estrondo
     setTimeout(() => {
       restaurarFundoPosTrovao(palco);
     }, 2200);
@@ -452,7 +423,7 @@
       clearTimeout(timerTrovao);
       if (!estaDeNoite) return;
 
-      const intervaloMs = 4500 + Math.random() * 6500; // entre 4.5s e 11s
+      const intervaloMs = 4500 + Math.random() * 6500;
       timerTrovao = setTimeout(() => {
         if (estaDeNoite) {
           dispararRelampago(palco, fundoNoite);
@@ -475,12 +446,10 @@
       }
     }
 
-    // Alterna dia/noite automaticamente a cada 18s (começa de dia e entra à noite)
     setInterval(() => {
       setNoite(!estaDeNoite);
     }, 18000);
 
-    // Exposição opcional caso queira alternar manualmente pelo console ou código
     window.menuClima = {
       setNoite,
       relampago: () => dispararRelampago(palco, fundoNoite)
@@ -488,7 +457,7 @@
   }
 
   // =========================================================================
-  // 3. MÚSICA DO MENU (APENAS NO MENU)
+  // 3. MÚSICA DO MENU
   // =========================================================================
   const MUSICA_MENU = new Audio("./audio/menu-loop.mp3");
   MUSICA_MENU.loop = true;
@@ -503,11 +472,9 @@
     if (!palco || !palco.isConnected) return false;
 
     const estilo = window.getComputedStyle(palco);
-    if (estilo.display === "none" || estilo.visibility === "hidden" || Number(estilo.opacity) === 0) {
-      return false;
-    }
-
-    return true;
+    return estilo.display !== "none" &&
+      estilo.visibility !== "hidden" &&
+      Number(estilo.opacity) !== 0;
   }
 
   function tocarMusicaMenu() {
@@ -520,9 +487,7 @@
     if (!musicaMenuAtiva || !menuEstaVisivel() || document.hidden) return;
 
     window.pvzAudioConfig?.registrarAudio(MUSICA_MENU, "musica", 0.45);
-    MUSICA_MENU.play().catch(() => {
-      // Aguarda a primeira interação do usuário caso o navegador bloqueie autoplay
-    });
+    MUSICA_MENU.play().catch(() => {});
   }
 
   function pararMusicaMenu() {
@@ -564,7 +529,6 @@
       tocarMusicaMenu();
     });
 
-    // Observa caso o menu seja escondido ou removido do DOM ao trocar de tela
     const palco = document.getElementById("palco");
     if (palco && palco.parentNode) {
       const observer = new MutationObserver(() => {
@@ -623,9 +587,7 @@
   }
 
   function abrirWordAntigo() {
-    if (typeof window.menuMusica?.parar === "function") {
-      window.menuMusica.parar();
-    }
+    window.menuMusica?.parar?.();
     window.location.assign("./html/WordAntigo.html");
   }
 
@@ -634,26 +596,17 @@
       document.getElementById("btnCreditos") ||
       document.querySelector('[data-action="#abrirCreditos"]');
 
-    if (!btnCreditos) {
-      console.warn("Botão #btnCreditos não encontrado.");
-      return;
-    }
-
-    if (btnCreditos.dataset.creditosConfigurado === "1") return;
+    if (!btnCreditos || btnCreditos.dataset.creditosConfigurado === "1") return;
     btnCreditos.dataset.creditosConfigurado = "1";
 
-    btnCreditos.addEventListener(
-      "click",
-      (evento) => {
-        evento.preventDefault();
-        abrirWordAntigo();
-      },
-      true
-    );
+    btnCreditos.addEventListener("click", (evento) => {
+      evento.preventDefault();
+      abrirWordAntigo();
+    }, true);
   }
 
   // =========================================================================
-  // 4. Configurações do jogo
+  // 4. CONFIGURAÇÕES DO JOGO
   // =========================================================================
   function configurarBotaoConfiguracoes() {
     const btnConfig =
@@ -663,30 +616,55 @@
     if (!btnConfig || btnConfig.dataset.configConfigurado === "1") return;
     btnConfig.dataset.configConfigurado = "1";
 
-    btnConfig.addEventListener(
-      "click",
-      (evento) => {
-        evento.preventDefault();
-        if (typeof window.menuMusica?.parar === "function") {
-          window.menuMusica.parar();
-        }
-        window.location.assign("./html/Configuracoes.html");
-      },
-      true
-    );
+    btnConfig.addEventListener("click", (evento) => {
+      evento.preventDefault();
+      window.menuMusica?.parar?.();
+      window.location.assign("./html/Configuracoes.html");
+    }, true);
   }
 
   // =========================================================================
-  // 5. Jogar
+  // 5. JOGAR
   // =========================================================================
-  
-  const btnJogar = document.getElementById("btnJogar") || document.querySelector(".menu-btn");
-  
+  const btnJogar =
+    document.getElementById("btnJogar") ||
+    document.querySelector(".menu-btn");
+
   if (btnJogar) {
-    btnJogar.addEventListener("click", (e) => {
-      e.preventDefault();
+    btnJogar.addEventListener("click", (evento) => {
+      evento.preventDefault();
       window.menuMusica?.parar?.();
       window.location.assign("./html/Fases.html");
+    });
+  }
+
+  // =========================================================================
+  // 6. RESETAR PROGRESSO SALVO
+  // =========================================================================
+  const btnResetarSave = document.getElementById("btnResetarSave");
+
+  if (btnResetarSave) {
+    btnResetarSave.addEventListener("click", (evento) => {
+      evento.preventDefault();
+
+      const confirmou = window.confirm(
+        "Tem certeza de que deseja resetar o save?\n\n" +
+        "Todo o progresso das fases será apagado e você voltará à fase 1.\n" +
+        "As configurações de áudio serão mantidas.\n\n" +
+        "Essa ação não pode ser desfeita."
+      );
+
+      if (!confirmou) return;
+
+      try {
+        localStorage.removeItem("pvz_progressao_niveis_v1");
+        window.alert("Save resetado com sucesso! Seu progresso foi reiniciado.");
+      } catch (erro) {
+        console.error("Não foi possível resetar o save:", erro);
+        window.alert(
+          "Não foi possível resetar o save. Verifique as permissões de armazenamento do navegador."
+        );
+      }
     });
   }
 })();

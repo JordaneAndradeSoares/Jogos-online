@@ -16,6 +16,8 @@
         
         const linhas = Array.from(painel.querySelectorAll(".terminal-linhas p"));
         const botoes = painel.querySelector(".terminal-botoes");
+        const avisoSecreto = painel.querySelector("#avisoSecreto");
+        if (avisoSecreto) avisoSecreto.hidden = true;
 
         if (!botoes) return;
 
@@ -79,6 +81,11 @@
                     // O texto terminou: para o som e mostra os botões.
                     pararSom();
                     botoes.classList.remove("aguardando-texto");
+
+                    if (avisoSecreto && controller.numeroFase === 7) {
+                        avisoSecreto.hidden = false;
+                    }
+                    
                     botoes.hidden = false;
                     return;
                 }
@@ -99,11 +106,12 @@
             const painelVitoria = document.getElementById("painelVitoria");
             const painelDerrota = document.getElementById("painelDerrota");
             const btnProxima = document.getElementById("btnProximaFase");
+
             if (!overlay) return;
 
             if (painelVitoria) painelVitoria.hidden = false;
             if (painelDerrota) painelDerrota.hidden = true;
-            if (btnProxima) btnProxima.hidden = controller.numeroFase >= 8;
+            if (btnProxima) btnProxima.hidden = controller.numeroFase === 7;
 
             overlay.classList.remove("tela-derrota-ativa");
             overlay.classList.add("overlay-vitoria-terminal");
@@ -114,14 +122,10 @@
         },
 
         vincularEventos(controller) {
-            document.getElementById("btnVoltarFases")?.addEventListener("click", () =>
-                navegar(controller, "./Fases.html"));
-            document.getElementById("btnContinuarFases")?.addEventListener("click", () =>
-                navegar(controller, "./Fases.html"));
-            document.getElementById("btnJogarNovamente")?.addEventListener("click", () =>
-                navegar(controller, `./Jogo.html?fase=${controller.numeroFase}`));
-            document.getElementById("btnProximaFase")?.addEventListener("click", () =>
-                navegar(controller, `./Jogo.html?fase=${controller.numeroFase + 1}`));
+            document.getElementById("btnVoltarFases")?.addEventListener("click", () => navegar(controller, "./Fases.html"));
+            document.getElementById("btnContinuarFases")?.addEventListener("click", () => navegar(controller, "./Fases.html"));
+            document.getElementById("btnJogarNovamente")?.addEventListener("click", () => navegar(controller, `./Jogo.html?fase=${controller.numeroFase}`));
+            document.getElementById("btnProximaFase")?.addEventListener("click", () => navegar(controller, `./Jogo.html?fase=${controller.numeroFase + 1}`));
         }
     };
 })();

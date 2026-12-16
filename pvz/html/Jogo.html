@@ -70,6 +70,7 @@
       <main id="campoBatalha" class="campo-batalha">
         <div id="camadaCafes" class="camada-cafes" aria-live="polite"></div>
         <div id="camadaLinhas" class="camada-linhas"></div>
+        <div id="indicadorCelula" class="indicador-celula" aria-live="polite" hidden></div>
         <div id="camadaProfessores" class="camada-professores"></div>
         <div id="camadaTiros" class="camada-tiros"></div>
       </main>
@@ -87,6 +88,7 @@
           <p class="destaque-sucesso">Todas as verificações concluídas!</p>
           <p class="destaque-sucesso">Fase seguinte liberada!</p>
           <p id="textoFim" class="destaque-sucesso">BUILD SUCCESS :)</p>
+          <p id="avisoSecreto" class="aviso-secreto" hidden>VERIFIQUE UM PONTINHO PRETO NO MENU DE SELEÇÃO DE FASES.</p>
         </div>
 
         <div class="terminal-botoes">
@@ -293,6 +295,7 @@
     </div>
   </div>
 
+  <!-- Controles de velocidade -->
   <div id="controlesVelocidadeJogo" class="controles-velocidade" role="group" aria-label="Velocidade do jogo">
     <button type="button" class="btn-velocidade" data-velocidade="0.25">0.25x</button>
     <button type="button" class="btn-velocidade" data-velocidade="0.75">0.75x</button>
@@ -316,6 +319,7 @@
   <script src="../js/professores/thais.js"></script>
   <script src="../js/zumbis/zumbis.js"></script>
   <script src="../js/botoesHud.js"></script>
+  <script src="../js/configuracaoJogo.js"></script>
   <script src="../js/jogo.js"></script>
     
 </body>

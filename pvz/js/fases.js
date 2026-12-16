@@ -205,7 +205,7 @@
     }
 
     _configurarPontoFinal() {
-      const liberada = DESBLOQUEAR_TODOS || Boolean(this.progressao.faseFinalLiberada);
+      const liberada = DESBLOQUEAR_TODOS || Boolean(this.progressao.faseFinalLiberada) || this.progressao.fasesConcluidas >= PROFESSORES_DESBLOQUEAVEIS.length;
       this._mostrar(this.pontoFinal, liberada);
     }
  
@@ -214,7 +214,7 @@
 
       const liberada =
         DESBLOQUEAR_TODOS ||
-        Boolean(this.progressao.faseFinalLiberada);
+        (Boolean(this.progressao.faseFinalLiberada) || this.progressao.fasesConcluidas >= PROFESSORES_DESBLOQUEAVEIS.length);
 
       if (!liberada) return;
 
@@ -224,11 +224,11 @@
         window.menuMusica.parar();
       }
 
-      this.faseSelecionada = 9;
-      window.SelecaoNivelController.faseSelecionada = 9;
+      this.faseSelecionada = 8;
+      window.SelecaoNivelController.faseSelecionada = 8;
 
       // Abre a fase final (mesmo sistema das outras fases).
-      window.location.assign(`./Jogo.html?fase=9`);
+      window.location.assign(`./Jogo.html?fase=8`);
     }
 
     _carregarArma(professor, imgEl) {

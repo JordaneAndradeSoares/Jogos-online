@@ -30,21 +30,17 @@
         document.head.appendChild(script);
     })));
 
-    const LARGURA_PALCO = 1920;
-    const ALTURA_PALCO = 1080;
-    const TOTAL_LINHAS = 5;
-    const TOTAL_COLUNAS = 9;
-    const COLUNA_INICIAL_PROFESSOR = 1;
-    const DISTANCIA_ABERTURA_PORTA = 260;
-    const CHAVE_PROGRESSO = "pvz_progressao_niveis_v1";
+    const configuracao = window.CONFIGURACAO_JOGO;
+    if (!configuracao) {
+        throw new Error("O arquivo configuracaoJogo.js não foi carregado.");
+    }
 
-    const SPRITES = {
-        cafe: "../images/game/itens/cafe.png",
-        cafeGota: "../images/game/itens/cafe-gota.png",
-        carrinho: "../images/game/itens/carrinho.png",
-        porta: "../images/game/itens/saida.png",
-        portaAberta: "../images/game/itens/saida-aberta.png"
-    };
+    const {
+        LARGURA_PALCO, ALTURA_PALCO, LIMITES_COLUNAS, LIMITES_LINHAS,
+        TOTAL_LINHAS, TOTAL_COLUNAS, COLUNA_INICIAL_PROFESSOR,
+        DISTANCIA_ABERTURA_PORTA, CHAVE_PROGRESSO, SPRITES, TEMPOS_RECARGA,
+        CONFIG_FASES, DESBLOQUEIO_POR_PROGRESSO
+    } = configuracao;
 
     // Mantém uma referência de todos os áudios usados durante a batalha,
     // inclusive sons curtos, para interrompê-los ao exibir vitória ou derrota.
@@ -86,88 +82,6 @@
     }
 
     CATALOGO_PROFESSORES.cafeteira = window.CAFETEIRA_CONFIG;
-
-    const TEMPOS_RECARGA = {
-        cafeteira: 8,
-        daniel: 8,
-        thais: 8,
-        lucas: 8,
-        philipe: 8,
-        glaucia: 15,
-        fabricio: 25,
-        marcus: 25,
-        nacif: 30
-    };
-
-    const CONFIG_FASES = {
-
-        // pode usar o daniel e a cafeteira
-        1: {
-            cafeInicial: 9999,
-            permitidos: ["cafeteira", "daniel"],
-            onda: ["comum", "comum", "comum", "comum", "comum", "comum"]
-        },
-
-        // pode usar a thais + todos os professores da fase anterior
-        2: {
-            cafeInicial: 9999,
-            permitidos: ["cafeteira", "daniel", "thais"],
-            onda: ["comum", "rapido", "comum", "rapido", "comum", "comum", "rapido"]
-        },
-
-        // pode usar o philipe + todos os professores da fase anterior
-        3: {
-            cafeInicial: 9999,
-            permitidos: ["cafeteira", "daniel", "thais", "philipe"],
-            onda: ["comum", "tanque", "comum", "rapido", "tanque", "comum", "rapido", "comum"]
-        },
-
-        // pode usar o nacif + todos os professores da fase anterior
-        4: {
-            cafeInicial: 9999,
-            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif"],
-            onda: ["rapido", "comum", "tanque", "rapido", "comum", "tanque", "rapido", "tanque", "comum"]
-        },
-
-        // pode usar o lucas + todos os professores da fase anterior
-        5: {
-            cafeInicial: 9999,
-            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif", "lucas"],
-            onda: ["comum", "rapido", "tanque", "rapido", "tanque", "comum", "rapido", "tanque", "rapido", "tanque"]
-        },
-
-        // pode usar o marcus + todos os professores da fase anterior
-        6: {
-            cafeInicial: 9999,
-            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif", "lucas", "marcus"],
-            onda: ["rapido", "tanque", "rapido", "tanque", "comum", "tanque", "rapido", "tanque", "rapido", "tanque", "comum"]
-        },
-
-        // pode usar a glaucia + todos os professores da fase anterior
-        7: {
-            cafeInicial: 9999,
-            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif", "lucas", "marcus", "glaucia"],
-            onda: ["tanque", "rapido", "tanque", "rapido", "tanque", "rapido", "tanque", "comum", "tanque", "rapido", "tanque", "rapido"]
-        },
-
-        // pode usar o fabricio + todos os professores da fase anterior
-        8: {
-            cafeInicial: 9999,
-            permitidos: ["cafeteira", "daniel", "thais", "philipe", "nacif", "lucas", "marcus", "glaucia", "fabricio"],
-            onda: ["tanque", "rapido", "tanque", "rapido", "tanque", "tanque", "rapido", "tanque", "rapido", "tanque", "rapido", "tanque", "tanque"]
-        }
-    };
-
-    const DESBLOQUEIO_POR_PROGRESSO = [
-        { fasesMinimas: 0, professor: "daniel" },
-        { fasesMinimas: 1, professor: "thais" },
-        { fasesMinimas: 2, professor: "philipe" },
-        { fasesMinimas: 3, professor: "nacif" },
-        { fasesMinimas: 4, professor: "lucas" },
-        { fasesMinimas: 5, professor: "marcus" },
-        { fasesMinimas: 6, professor: "glaucia" },
-        { fasesMinimas: 7, professor: "fabricio" }
-    ];
 
     function obterConfigFase(numeroFase) {
         return CONFIG_FASES[numeroFase] || CONFIG_FASES[8];
@@ -237,7 +151,7 @@
             JSON.stringify({
                 ...atual,
                 fasesConcluidas: novasConcluidas,
-                faseFinalLiberada: atual.faseFinalLiberada || numeroFase >= 8,
+                faseFinalLiberada: atual.faseFinalLiberada || numeroFase >= 7,
                 liberadas: novasLiberadas
             })
         );
@@ -255,9 +169,11 @@
             this.root = document.getElementById("jogoRoot");
             this.palco = document.getElementById("palcoJogo");
             this.camadaLinhas = document.getElementById("camadaLinhas");
+            this.campoBatalha = document.getElementById("campoBatalha");
             this.camadaCafes = document.getElementById("camadaCafes");
             this.camadaProfessores = document.getElementById("camadaProfessores");
             this.camadaTiros = document.getElementById("camadaTiros");
+            this.indicadorCelula = document.getElementById("indicadorCelula");
             this.indicadorTurno = document.getElementById("indicadorTurno");
             this.indicadorCafe = document.getElementById("indicadorCafe");
             this.btnDemissao = document.getElementById("btnDemissao");
@@ -268,7 +184,12 @@
 
             this.noiteAtiva = false;
             this.cafeRecurso = this.configFase.cafeInicial ?? 50;
-            this.totalZumbis = (this.configFase.onda || []).length;
+            this.eventosSpawn = [];
+            this.tempoCronograma = 0;
+            this.totalZumbis = Array.isArray(this.configFase.onda)
+                ? this.configFase.onda.length
+                : (this.configFase.ondas || []).reduce((total, onda) =>
+                    total + Object.values(onda.zumbis || {}).reduce((soma, qtd) => soma + qtd, 0), 0);
             this.zumbisDerrotados = 0;
             this.zumbisSpawnados = 0;
             this.encerrada = false;
@@ -361,6 +282,16 @@
 
         _construirLinhas() {
             if (!this.camadaLinhas) return;
+
+            // Faz as linhas interativas ocuparem exatamente as cinco faixas
+            // desenhadas no fundo, em vez de dividir toda a área em seis.
+            this.camadaLinhas.style.top = `${LIMITES_LINHAS[0]}px`;
+            this.camadaLinhas.style.height = `${LIMITES_LINHAS[LIMITES_LINHAS.length - 1] - LIMITES_LINHAS[0]}px`;
+            this.camadaLinhas.style.gridTemplateRows = LIMITES_LINHAS
+                .slice(1)
+                .map((limite, indice) => `${limite - LIMITES_LINHAS[indice]}px`)
+                .join(" ");
+
             this.camadaLinhas.innerHTML = "";
             this.linhas = [];
 
@@ -381,7 +312,7 @@
                     portaEl,
                     portaX: 12,
                     portaAberta: false,
-                    carrinhoDisponivel: true,
+                    carrinhoDisponivel: !this.configFase.semCarrinhos,
                     carrinhoEmMovimento: false,
                     carrinhoX: 128
                 };
@@ -405,9 +336,19 @@
                 linhaEl.addEventListener("click", (event) => {
                     this._tentarPosicionarProfessor(i, event);
                 });
+                linhaEl.addEventListener("pointermove", (event) => {
+                    this._atualizarIndicadorCelula(i, event);
+                });
+                linhaEl.addEventListener("pointerleave", () => {
+                    if (this.indicadorCelula) this.indicadorCelula.hidden = true;
+                });
 
                 linhaEl.appendChild(portaEl);
                 linhaEl.appendChild(carrinhoEl);
+                if (this.configFase.semCarrinhos) {
+                    carrinhoEl.hidden = true;
+                    carrinhoEl.style.display = "none";
+                }
                 this.camadaLinhas.appendChild(linhaEl);
 
                 linhaObj.carrinhoEl = carrinhoEl;
@@ -439,16 +380,47 @@
             });
         }
 
-        _obterColunaPorXNoPalco(xNoPalco, esquerdaLinhaLocal, larguraColuna) {
-            const idx = Math.floor((xNoPalco - esquerdaLinhaLocal) / larguraColuna);
-            return Math.max(0, Math.min(TOTAL_COLUNAS - 1, idx));
+        _obterColunaPorXNoPalco(xNoPalco) {
+            const x = Math.max(
+                LIMITES_COLUNAS[0],
+                Math.min(LIMITES_COLUNAS[LIMITES_COLUNAS.length - 1] - 0.001, xNoPalco)
+            );
+
+            for (let coluna = 0; coluna < TOTAL_COLUNAS; coluna++) {
+                if (x >= LIMITES_COLUNAS[coluna] && x < LIMITES_COLUNAS[coluna + 1]) return coluna;
+            }
+
+            return TOTAL_COLUNAS - 1;
+        }
+
+        _atualizarIndicadorCelula(linhaIdx, event) {
+            if (!this.indicadorCelula || !this.campoBatalha) return;
+            const rect = this.campoBatalha.getBoundingClientRect();
+            const escala = this._obterEscalaAtual();
+            if (!rect.width || !escala) return;
+
+            const x = (event.clientX - rect.left) / escala;
+            const colunaIdx = this._obterColunaPorXNoPalco(x);
+            const left = LIMITES_COLUNAS[colunaIdx];
+            const top = LIMITES_LINHAS[linhaIdx];
+            const width = LIMITES_COLUNAS[colunaIdx + 1] - left;
+            const height = LIMITES_LINHAS[linhaIdx + 1] - top;
+
+            this.indicadorCelula.style.left = `${left}px`;
+            this.indicadorCelula.style.top = `${top}px`;
+            this.indicadorCelula.style.width = `${width}px`;
+            this.indicadorCelula.style.height = `${height}px`;
+            this.indicadorCelula.dataset.linha = String(linhaIdx + 1);
+            this.indicadorCelula.dataset.coluna = String(colunaIdx + 1);
+            this.indicadorCelula.textContent = `Linha${linhaIdx + 1} • Coluna${colunaIdx + 1}`;
+            this.indicadorCelula.hidden = false;
         }
 
         _celulaTemCafeAtivo(linhaIdx, colunaIdx, esquerdaLinhaLocal, larguraColuna, topoLinhaLocal, alturaLinhaLocal) {
-            const colMinX = esquerdaLinhaLocal + colunaIdx * larguraColuna;
-            const colMaxX = colMinX + larguraColuna;
-            const linMinY = topoLinhaLocal + linhaIdx * alturaLinhaLocal;
-            const linMaxY = linMinY + alturaLinhaLocal;
+            const colMinX = LIMITES_COLUNAS[colunaIdx];
+            const colMaxX = LIMITES_COLUNAS[colunaIdx + 1];
+            const linMinY = LIMITES_LINHAS[linhaIdx];
+            const linMaxY = LIMITES_LINHAS[linhaIdx + 1];
 
             return (this._quedasAtivas || []).some((q) => {
                 if (!q.el || !q.el.isConnected || q.coletadoRef?.()) return false;
@@ -459,11 +431,18 @@
         }
 
         _celulaEstaLivreOuSoComZumbis(linhaIdx, colunaIdx, linha, esquerdaLinhaLocal, larguraColuna, topoLinhaLocal, alturaLinhaLocal) {
-            if (colunaIdx === 0) return false;
-
+          
             if (linha && linha.carrinhoDisponivel && linha.carrinhoEl) {
                 const xCarrinho = esquerdaLinhaLocal + 135;
-                if (this._obterColunaPorXNoPalco(xCarrinho, esquerdaLinhaLocal, larguraColuna) === colunaIdx) {
+
+                const dentroDaGrade =
+                    xCarrinho >= LIMITES_COLUNAS[0] &&
+                    xCarrinho < LIMITES_COLUNAS[LIMITES_COLUNAS.length - 1];
+
+                if (
+                    dentroDaGrade &&
+                    this._obterColunaPorXNoPalco(xCarrinho) === colunaIdx
+                ) {
                     return false;
                 }
             }
@@ -513,10 +492,10 @@
             const alturaLinhaLocal = rectLinha.height / escala;
 
             let colunaIdx = COLUNA_INICIAL_PROFESSOR;
+            
             if (event && typeof event.clientX === "number" && rectLinha.width > 0 && larguraColuna > 0) {
-                const xRelativoLinha = (event.clientX - rectLinha.left) / escala;
-                colunaIdx = Math.floor(xRelativoLinha / larguraColuna);
-                colunaIdx = Math.max(0, Math.min(TOTAL_COLUNAS - 1, colunaIdx));
+                const xNoPalco = (event.clientX - rectBase.left) / escala;
+                colunaIdx = this._obterColunaPorXNoPalco(xNoPalco);
             }
 
             if (
@@ -547,7 +526,7 @@
             this._atualizarVisualRecargas();
             this._atualizarHud();
 
-            const centroX = esquerdaLinhaLocal + larguraColuna * (colunaIdx + 0.5);
+            const centroX = (LIMITES_COLUNAS[colunaIdx] + LIMITES_COLUNAS[colunaIdx + 1]) / 2;
             const centroY = topoLinhaLocal + (alturaLinhaLocal > 0 ? alturaLinhaLocal / 2 : 90);
 
             const el = document.createElement("img");
@@ -685,8 +664,7 @@
         }
 
         _colunaDoZumbi(zumbi) {
-            const larguraColuna = LARGURA_PALCO / TOTAL_COLUNAS;
-            return Math.floor(zumbi.x / larguraColuna);
+            return this._obterColunaPorXNoPalco(zumbi.x);
         }
 
         _removerLaserVisual(prof) {
@@ -920,36 +898,75 @@
         }
 
         _iniciarOndaZumbis() {
-            const onda = this.configFase.onda || ["comum"];
-            this.totalZumbis = onda.length;
+            // Fases antigas continuam aceitando a lista simples "onda".
+            if (Array.isArray(this.configFase.onda)) {
+                const onda = this.configFase.onda;
+                this.totalZumbis = onda.length;
+                this.eventosSpawn = onda.map((tipo, i) => ({
+                    tempo: 1.5 + i * 2.6,
+                    tipo
+                }));
+                return;
+            }
 
-            const spawnarUm = () => {
-                if (this.encerrada) return;
-                const fatorVelocidade = Math.max(0.25, this.velocidadeJogo || 1);
+            // Cronograma compatível com o modelo Java: cada onda começa
+            // quando a anterior termina, salvo quando há início explícito.
+            const ondas = this.configFase.ondas || [];
+            const eventos = [];
+            let fimDaAnterior = -1;
 
-                if (window.jogoPausado) {
-                    const esperaId = window.setTimeout(spawnarUm, Math.max(100, Math.round(400 / fatorVelocidade)));
-                    this.timers.push(esperaId);
-                    return;
+            ondas.forEach((onda, indice) => {
+                const sequencia = [];
+                Object.entries(onda.zumbis || {}).forEach(([tipo, quantidade]) => {
+                    for (let i = 0; i < quantidade; i++) sequencia.push(String(tipo).toLowerCase());
+                });
+
+                if (onda.aleatoria) {
+                    for (let i = sequencia.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [sequencia[i], sequencia[j]] = [sequencia[j], sequencia[i]];
+                    }
                 }
 
-                if (this.zumbisSpawnados >= this.totalZumbis) return;
+                const passo = Number(onda.intervalo) > 0
+                    ? Number(onda.intervalo)
+                    : Number(onda.duracao || 1) / Math.max(1, sequencia.length);
+                const inicio = Number.isFinite(Number(onda.inicio))
+                    ? Number(onda.inicio)
+                    : (fimDaAnterior < 0 ? 10 : fimDaAnterior);
 
-                const tipoChave = onda[this.zumbisSpawnados] || "comum";
-                const linhaIdx = Math.floor(Math.random() * TOTAL_LINHAS);
-                this._spawnarZumbi(linhaIdx, tipoChave);
+                sequencia.forEach((tipo, i) => {
+                    eventos.push({ tempo: inicio + i * passo, tipo, onda: indice + 1 });
+                });
+                fimDaAnterior = inicio + sequencia.length * passo;
+            });
+
+            eventos.sort((a, b) => a.tempo - b.tempo);
+            this.eventosSpawn = eventos;
+            this.totalZumbis = eventos.length;
+        }
+
+        _atualizarCronograma(dt) {
+            if (this.encerrada || window.jogoPausado || !this.eventosSpawn?.length) return;
+
+            this.tempoCronograma += dt;
+            while (
+                this.zumbisSpawnados < this.eventosSpawn.length &&
+                this.eventosSpawn[this.zumbisSpawnados].tempo <= this.tempoCronograma
+            ) {
+                const evento = this.eventosSpawn[this.zumbisSpawnados];
+                let linhaIdx = Math.floor(Math.random() * TOTAL_LINHAS);
+
+                // O Doutorando ocupa três linhas: seu centro só pode ser 1, 2 ou 3.
+                if (evento.tipo.toLowerCase() === "doutorando") {
+                    linhaIdx = 1 + Math.floor(Math.random() * 3);
+                }
+
+                this._spawnarZumbi(linhaIdx, evento.tipo);
                 this.zumbisSpawnados += 1;
-
-                if (this.zumbisSpawnados < this.totalZumbis) {
-                    const intervaloMs = Math.max(200, Math.round(2600 / fatorVelocidade));
-                    const id = window.setTimeout(spawnarUm, intervaloMs);
-                    this.timers.push(id);
-                }
-            };
-
-            const fatorInicial = Math.max(0.25, this.velocidadeJogo || 1);
-            const inicialId = window.setTimeout(spawnarUm, Math.max(150, Math.round(1500 / fatorInicial)));
-            this.timers.push(inicialId);
+            }
+            this._atualizarHud();
+            this._verificarVitoria();
         }
 
         _spawnarZumbi(linhaIdx, tipoChave = "comum") {
@@ -980,7 +997,11 @@
         }
 
         _removerZumbi(zumbi, contouDerrota = false) {
-            if (!zumbi) return;
+            if (!zumbi || zumbi._removido) return;
+
+            // Impede remoção/contagem duplicada quando diferentes efeitos
+            // tentam finalizar o mesmo zumbi no mesmo ciclo.
+            zumbi._removido = true;
             zumbi.vivo = false;
             zumbi.el?.remove();
             this.zumbisAtivos = this.zumbisAtivos.filter((z) => z !== zumbi);
@@ -1001,6 +1022,7 @@
 
             if (!this.encerrada && !window.jogoPausado) {
                 const dt = dtBruto * (this.velocidadeJogo || 1);
+                this._atualizarCronograma(dt);
                 this._atualizarQuedasCafe(dt);
                 this._atualizarRecargasProfessores(dt);
                 this._atualizarProfessores(dt);
@@ -1075,8 +1097,7 @@
                     return true;
                 }
 
-                const cadencia = prof.cfg?.cadencia || 1.425;
-                prof.tempoAtaque = (prof.tempoAtaque || 0) + dt;
+                const cadencia = Math.max(0.15, Number(prof.cfg?.cadencia) || 1.425);
                 const haZumbiNaLinha = this.zumbisAtivos.some((z) => {
                     if (!z || !z.vivo) return false;
                     const mesmaLinha = typeof z.ocupaLinha === "function"
@@ -1086,8 +1107,19 @@
                 });
 
                 this._atualizarAnimacaoProfessor(prof, dt, haZumbiNaLinha);
-                if (haZumbiNaLinha && prof.tempoAtaque >= cadencia) {
-                    prof.tempoAtaque -= cadencia;
+
+                if (!haZumbiNaLinha) {
+                    // Não acumula tempo de ataque enquanto não há alvo.
+                    // Isso evita disparos imediatos em sequência quando um zumbi aparece.
+                    prof.tempoAtaque = 0;
+                    return true;
+                }
+
+                prof.tempoAtaque = Math.min(cadencia, (prof.tempoAtaque || 0) + dt);
+                if (prof.tempoAtaque >= cadencia) {
+                    // Um único disparo por ciclo; não tenta compensar atrasos
+                    // com vários tiros no mesmo frame.
+                    prof.tempoAtaque = 0;
                     this._criarTiro(prof);
                 }
                 return true;
@@ -1124,7 +1156,16 @@
 
             for (const zumbi of [...this.zumbisAtivos]) {
 
-                if (!zumbi || !zumbi.vivo || this.encerrada) continue;
+                if (!zumbi || this.encerrada) continue;
+
+                // Alguns danos (ex.: queimadura) são aplicados dentro de
+                // zumbi.atualizar(). Eles podem zerar o HP sem passar pelo
+                // callback de tiros/cliques. Recolhe esses zumbis aqui para
+                // remover o sprite, atualizar a contagem e liberar a vitória.
+                if (!zumbi.vivo || zumbi.hp <= 0) {
+                    this._removerZumbi(zumbi, true);
+                    continue;
+                }
 
                 const alvoProf = this._encontrarProfessorAlvoParaZumbi(zumbi);
 
@@ -1152,12 +1193,20 @@
 
                 const linha = this.linhas[zumbi.linha];
 
-                // Ativa o carrinho quando o zumbi se aproxima da porta.
-                if (linha && zumbi.x <= 300 && linha.carrinhoDisponivel) {
+                // Na fase secreta não existem carrinhos: qualquer zumbi que
+                // alcance a porta encerra imediatamente a partida.
+                if (this.configFase.semCarrinhos && zumbi.x <= 0) {
+                    this._encerrarPartida(false);
+                    return;
+                }
+
+                // Nas fases normais, ativa o carrinho quando o zumbi se aproxima.
+                if (!this.configFase.semCarrinhos && linha && zumbi.x <= 300 && linha.carrinhoDisponivel) {
                     this._ativarCarrinhoLinha(zumbi.linha);
                 }
 
                 if (
+                    !this.configFase.semCarrinhos &&
                     linha &&
                     !linha.portaAberta &&
                     zumbi.x <= DISTANCIA_ABERTURA_PORTA
@@ -1348,7 +1397,7 @@
             if (vitoria) {
                 salvarVitoria(this.numeroFase);
 
-                if (this.numeroFase === 9) {
+                if (this.numeroFase === 8) {
                     window.TelasJogo.vitoriaFinal.mostrar(this);
                     return;
                 }

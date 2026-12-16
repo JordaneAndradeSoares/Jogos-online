@@ -71,3 +71,9 @@
 .terminal-botoes[hidden] {
     display: none !important;
 }
+
+/* Aviso secreto exibido exclusivamente na fase 7. */
+.overlay-vitoria-terminal #avisoSecreto {
+    color: #ff0000 !important;
+    font-weight: bold;
+}
