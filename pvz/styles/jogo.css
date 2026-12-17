@@ -487,3 +487,96 @@ html, body {
 .card-professor.em-recarga:hover {
     transform: none;
 }
+
+/* Contagem regressiva antes do início da fase */
+.contagem-regressiva-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.65);
+    pointer-events: all;
+}
+
+.contagem-regressiva-texto {
+    color: #39ff58;
+    font-size: clamp(80px, 15vw, 190px);
+    font-weight: 900;
+    font-family: Arial, sans-serif;
+
+    text-shadow:
+        0 0 10px #00ff37,
+        0 0 25px #00ff37,
+        0 0 55px #00cc2c;
+
+    animation: aparecerContagem 0.35s ease-out;
+}
+
+.contagem-regressiva-texto.mensagem-final {
+    font-size: clamp(55px, 10vw, 125px);
+    text-transform: lowercase;
+}
+
+@keyframes aparecerContagem {
+    from {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Terminal de confirmação antes de entrar na última fase secreta */
+.confirmacao-fase-final {
+    position: fixed; inset: 0; z-index: 20000; display: flex;
+    align-items: center; justify-content: center; padding: 24px;
+    background: rgba(0, 0, 0, .96); font-family: Consolas, "Courier New", monospace;
+}
+.confirmacao-fase-final[hidden] { display: none; }
+.confirmacao-terminal {
+    width: min(900px, 95vw); min-height: 340px; padding: 28px;
+    border: 2px solid #20d84a; border-radius: 8px; background: #020702;
+    box-shadow: 0 0 28px rgba(32, 216, 74, .25); color: #39ff58;
+}
+.confirmacao-terminal-topo { padding-bottom: 14px; margin-bottom: 24px;
+    border-bottom: 1px solid #176b2a; letter-spacing: 3px; font-weight: 700; }
+.confirmacao-terminal-texto { min-height: 120px; white-space: pre-wrap;
+    line-height: 1.65; font-size: clamp(17px, 2vw, 23px); text-shadow: 0 0 8px #00cc2c; }
+.confirmacao-terminal-form { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.confirmacao-prompt { font-size: 24px; font-weight: 700; }
+.confirmacao-terminal-form input { flex: 1; min-width: 0; padding: 10px 12px;
+    border: 1px solid #20d84a; border-radius: 3px; outline: none;
+    background: #000; color: #39ff58; font: 20px Consolas, monospace; }
+.confirmacao-terminal-form button { padding: 10px 16px; border: 1px solid #20d84a;
+    border-radius: 3px; background: #07310f; color: #39ff58; font: 700 15px Consolas, monospace; cursor: pointer; }
+.confirmacao-terminal-form button:disabled { opacity: .45; cursor: default; }
+.confirmacao-ajuda { margin-top: 18px; color: #70b77b; font-size: 13px; }
+
+
+/* Linha do tempo das ondas, equivalente ao cronograma do projeto Java. */
+.linha-tempo-fase {
+  position: fixed; right: 18px; bottom: 58px; z-index: 89;
+  width: min(400px, calc(100vw - 36px)); height: 76px; box-sizing: border-box;
+  padding: 9px 16px 7px; border-radius: 8px;
+  color: #fff3d6; background: rgba(28, 17, 10, .78);
+  border: 1px solid rgba(255, 243, 214, .25);
+  font-family: Arial, sans-serif; pointer-events: auto;
+}
+.linha-tempo-fase[hidden] { display: none !important; }
+.linha-tempo-titulo, .linha-tempo-legenda { display:flex; justify-content:space-between; gap:8px; font-size:11px; font-weight:700; }
+.linha-tempo-titulo { margin-bottom: 10px; font-size:12px; }
+.linha-tempo-trilho { position:relative; height:14px; border-radius:10px; background:#1c110a; border:1px solid rgba(255,255,255,.25); }
+.linha-tempo-preenchimento { position:absolute; inset:0 auto 0 0; width:0; border-radius:10px; background:#000; }
+.linha-tempo-marcador { position:absolute; top:50%; left:0; width:13px; height:13px; transform:translate(-50%,-50%); border-radius:50%; background:#fff3d6; border:2px solid #111; box-sizing:border-box; z-index:3; }
+.linha-tempo-bandeira { position:absolute; top:-7px; width:3px; height:25px; transform:translateX(-50%); background:#fff3d6; z-index:2; }
+.linha-tempo-bandeira::before { content:""; position:absolute; width:11px; height:11px; top:-5px; left:-4px; border-radius:50%; background:#fff3d6; border:2px solid #111; box-sizing:border-box; }
+.linha-tempo-bandeira.grande, .linha-tempo-bandeira.grande::before { background:#de3423; }
+.linha-tempo-legenda { margin-top:8px; color:rgba(255,243,214,.8); font-size:9px; }
+@media (max-width: 600px) { .linha-tempo-fase { right:10px; bottom:58px; width: min(340px, calc(100vw - 20px)); } }

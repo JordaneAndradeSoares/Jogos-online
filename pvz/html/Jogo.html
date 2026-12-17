@@ -141,7 +141,21 @@
 
       </div>
 
-      <!-- Controles do HUD da gameplay -->
+      <!-- Terminal de confirmação da fase final secreta -->
+  <div id="confirmacaoFaseFinal" class="confirmacao-fase-final" hidden>
+    <div class="confirmacao-terminal" role="dialog" aria-modal="true" aria-labelledby="tituloConfirmacaoFinal">
+      <div class="confirmacao-terminal-topo" id="tituloConfirmacaoFinal">TERMINAL // ACESSO RESTRITO</div>
+      <div id="textoConfirmacaoFinal" class="confirmacao-terminal-texto" aria-live="polite"></div>
+      <form id="formConfirmacaoFinal" class="confirmacao-terminal-form">
+        <span class="confirmacao-prompt">&gt;</span>
+        <input id="respostaConfirmacaoFinal" type="text" autocomplete="off" spellcheck="false" aria-label="Digite sua resposta" disabled />
+        <button type="submit" disabled>ENTER</button>
+      </form>
+      <p class="confirmacao-ajuda">Digite SIM para continuar ou NAO para voltar. (ESC também cancela)</p>
+    </div>
+  </div>
+
+  <!-- Controles do HUD da gameplay -->
       <div class="controles-hud-empilhados" id="controlesHudEmpilhados" aria-label="Controles do jogo">
         
         <button type="button" class="btn-hud-pilha" id="btnMenuCentral" title="Voltar ao menu central" aria-label="Voltar ao menu central">
@@ -295,6 +309,13 @@
     </div>
   </div>
 
+  <!-- Linha do tempo das ondas (marcadores claros e ondas grandes em vermelho) -->
+  <section id="linhaTempoFase" class="linha-tempo-fase" aria-label="Linha do tempo da fase" hidden>
+    <div class="linha-tempo-titulo"><span id="linhaTempoNome">Cronograma da fase</span><span id="linhaTempoRelogio">0:00</span></div>
+    <div class="linha-tempo-trilho" id="linhaTempoTrilho"><div class="linha-tempo-preenchimento" id="linhaTempoPreenchimento"></div><div class="linha-tempo-marcador" id="linhaTempoMarcador"></div></div>
+    <div class="linha-tempo-legenda"><span>Início</span><span id="linhaTempoOndaAtual">Aguardando ondas</span><span>Fim dos nascimentos</span></div>
+  </section>
+
   <!-- Controles de velocidade -->
   <div id="controlesVelocidadeJogo" class="controles-velocidade" role="group" aria-label="Velocidade do jogo">
     <button type="button" class="btn-velocidade" data-velocidade="0.25">0.25x</button>
@@ -306,6 +327,7 @@
 
   <!-- JS -->
   <script src="../js/audioConfig.js"></script>
+  <script src="../js/contagemRegressiva.js"></script>
   <script src="../js/configuracoes.js"></script>
   <script src="../js/professores/professores.js"></script>
   <script src="../js/professores/cafeteira.js"></script>

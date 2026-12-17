@@ -186,6 +186,8 @@
             this.cafeRecurso = this.configFase.cafeInicial ?? 50;
             this.eventosSpawn = [];
             this.tempoCronograma = 0;
+            this.grupoMusicalAtual = -1;
+            this.audioMusicaFase = null;
             this.totalZumbis = Array.isArray(this.configFase.onda)
                 ? this.configFase.onda.length
                 : (this.configFase.ondas || []).reduce((total, onda) =>
@@ -215,9 +217,17 @@
             this._vincularEventos();
             this.setVelocidadeJogo(this.velocidadeJogo);
             this._observarTamanhoTela();
-            this._iniciarCicloDiaNoite();
-            this._iniciarQuedaCafe();
-            this._iniciarOndaZumbis();
+            
+            // Primeiro executa a contagem regressiva e depois libera o funcionamento normal da fase.
+            window.ContagemRegressiva.iniciar(this).then(() => {
+                if (this.encerrada) return;
+
+                this._iniciarCicloDiaNoite();
+                this._iniciarQuedaCafe();
+                this._iniciarOndaZumbis();
+
+                this.ultimoFrame = performance.now();
+            });
 
             window.addEventListener("resize", () => this._atualizarEscala());
             requestAnimationFrame((t) => this._loop(t));
@@ -588,12 +598,7 @@
 
             window.LogicaProfessores[chaveProfessor]?.inicializar?.(professorCriado, this);
 
-            if (chaveProfessor !== "cafeteira") {
-                tocarSomJogo(
-                    `../audio/voicelines/${chaveProfessor}.mp3`,
-                    "vozes"
-                );
-            }
+            tocarSomJogo(`../audio/voicelines/${chaveProfessor}.mp3`, "vozes");
 
             this.professorSelecionado = null;
             document
@@ -898,63 +903,146 @@
         }
 
         _iniciarOndaZumbis() {
-            // Fases antigas continuam aceitando a lista simples "onda".
-            if (Array.isArray(this.configFase.onda)) {
-                const onda = this.configFase.onda;
-                this.totalZumbis = onda.length;
-                this.eventosSpawn = onda.map((tipo, i) => ({
-                    tempo: 1.5 + i * 2.6,
-                    tipo
-                }));
-                return;
-            }
-
-            // Cronograma compatível com o modelo Java: cada onda começa
-            // quando a anterior termina, salvo quando há início explícito.
-            const ondas = this.configFase.ondas || [];
+            // Cada onda preserva sua configuracao: inicio, intervalo/duracao,
+            // sequencia de tipos, destaque e grupo musical.
+            const ondas = Array.isArray(this.configFase.ondas) ? this.configFase.ondas : [];
             const eventos = [];
             let fimDaAnterior = -1;
 
             ondas.forEach((onda, indice) => {
                 const sequencia = [];
                 Object.entries(onda.zumbis || {}).forEach(([tipo, quantidade]) => {
-                    for (let i = 0; i < quantidade; i++) sequencia.push(String(tipo).toLowerCase());
+                    const chave = String(tipo).toLowerCase();
+                    const total = Math.max(0, Math.floor(Number(quantidade) || 0));
+                    for (let i = 0; i < total; i++) sequencia.push(chave);
                 });
+                if (!sequencia.length) return;
 
-                if (onda.aleatoria) {
+                if (onda.aleatoria || String(onda.ordem || '').toLowerCase() === 'aleatoria' || String(onda.ordem || '').toLowerCase() === 'aleatória') {
                     for (let i = sequencia.length - 1; i > 0; i--) {
                         const j = Math.floor(Math.random() * (i + 1));
                         [sequencia[i], sequencia[j]] = [sequencia[j], sequencia[i]];
                     }
                 }
 
+                // No modelo Java, duracao e o tempo total distribuido pela
+                // quantidade de zumbis; intervalo e o tempo entre nascimentos.
                 const passo = Number(onda.intervalo) > 0
                     ? Number(onda.intervalo)
-                    : Number(onda.duracao || 1) / Math.max(1, sequencia.length);
-                const inicio = Number.isFinite(Number(onda.inicio))
-                    ? Number(onda.inicio)
+                    : Number(onda.duracao) / sequencia.length;
+                const inicioInformado = onda.inicio !== undefined && onda.inicio !== null
+                    ? Number(onda.inicio) : null;
+                const inicio = Number.isFinite(inicioInformado)
+                    ? inicioInformado
                     : (fimDaAnterior < 0 ? 10 : fimDaAnterior);
+                const progressoOnda = indice / Math.max(1, ondas.length - 1);
+                let grupoMusical = 0;
+                if (progressoOnda >= 0.34 || onda.grande) grupoMusical = 1;
+                if (progressoOnda >= 0.75) grupoMusical = 2;
 
                 sequencia.forEach((tipo, i) => {
-                    eventos.push({ tempo: inicio + i * passo, tipo, onda: indice + 1 });
+                    eventos.push({
+                        tempo: inicio + i * passo,
+                        tipo,
+                        onda: indice + 1,
+                        nomeOnda: onda.nome || `Onda ${indice + 1}`,
+                        grande: Boolean(onda.grande),
+                        grupoMusical
+                    });
                 });
+                // A onda seguinte começa quando a anterior termina, igual ao Java.
                 fimDaAnterior = inicio + sequencia.length * passo;
             });
 
             eventos.sort((a, b) => a.tempo - b.tempo);
             this.eventosSpawn = eventos;
             this.totalZumbis = eventos.length;
+            this.zumbisSpawnados = 0;
+            this.ondasCronograma = ondas.map((onda, indice) => {
+                const inicio = eventos.find(e => e.onda === indice + 1)?.tempo ?? 0;
+                const resumo = Object.entries(onda.zumbis || {})
+                    .map(([tipo, qtd]) => `${qtd}x ${tipo.replaceAll('_', ' ')}`).join(', ');
+                return { nome: onda.nome || `Onda ${indice + 1}`, inicio, grande: Boolean(onda.grande), resumo };
+            });
+            this._montarLinhaTempo();
+        }
+
+        _montarLinhaTempo() {
+            const painel = document.getElementById("linhaTempoFase");
+            const trilho = document.getElementById("linhaTempoTrilho");
+            if (!painel || !trilho || !this.eventosSpawn.length) return;
+            trilho.querySelectorAll(".linha-tempo-bandeira").forEach(el => el.remove());
+            const duracao = Math.max(0.001, this.eventosSpawn[this.eventosSpawn.length - 1].tempo);
+            this.ondasCronograma.forEach((onda, indice) => {
+                const bandeira = document.createElement("span");
+                bandeira.className = `linha-tempo-bandeira${onda.grande ? " grande" : ""}`;
+                bandeira.style.left = `${Math.min(100, onda.inicio / duracao * 100)}%`;
+                bandeira.title = `Onda ${indice + 1} - ${onda.nome}\nComeça em ${onda.inicio.toFixed(1)} s\n${onda.resumo}`;
+                trilho.appendChild(bandeira);
+            });
+            painel.hidden = false;
+            this._atualizarLinhaTempo();
+        }
+
+        _atualizarLinhaTempo() {
+            const painel = document.getElementById("linhaTempoFase");
+            if (!painel || painel.hidden || !this.eventosSpawn?.length) return;
+            const duracao = Math.max(0.001, this.eventosSpawn[this.eventosSpawn.length - 1].tempo);
+            const progresso = Math.max(0, Math.min(1, this.tempoCronograma / duracao));
+            const percentual = `${progresso * 100}%`;
+            const preenchimento = document.getElementById("linhaTempoPreenchimento");
+            const marcador = document.getElementById("linhaTempoMarcador");
+            if (preenchimento) preenchimento.style.width = percentual;
+            if (marcador) marcador.style.left = percentual;
+            const segundos = Math.floor(this.tempoCronograma);
+            const relogio = document.getElementById("linhaTempoRelogio");
+            if (relogio) relogio.textContent = `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, "0")}`;
+            const atual = [...(this.ondasCronograma || [])].reverse().find(o => o.inicio <= this.tempoCronograma);
+            const texto = document.getElementById("linhaTempoOndaAtual");
+            if (texto) texto.textContent = atual ? atual.nome : "Aguardando primeira onda";
+        }
+
+        _tocarMusicaDoGrupo(grupo) {
+            if (!Number.isInteger(grupo) || grupo < 0 || grupo > 2) return;
+            if (grupo <= this.grupoMusicalAtual) return;
+
+            const letra = ["A", "B", "C"][grupo];
+            const numeroFase = String(this.numeroFase).padStart(2, "0");
+            const caminho = new URL(`../audio/musica/fase${numeroFase}_${letra}.wav`, document.baseURI).href;
+
+            if (this.audioMusicaFase) {
+                this.audioMusicaFase.pause();
+                this.audioMusicaFase.currentTime = 0;
+                audiosDaBatalha.delete(this.audioMusicaFase);
+            }
+
+            const audio = registrarAudioDaBatalha(new Audio(caminho));
+            audio.loop = true;
+            audio.preload = "auto";
+            if (window.pvzAudioConfig) {
+                window.pvzAudioConfig.registrarAudio(audio, "musica", 1);
+            }
+
+            this.audioMusicaFase = audio;
+            this.grupoMusicalAtual = grupo;
+            audio.play().catch((erro) => {
+                console.warn(`Não foi possível reproduzir a música ${letra} da fase ${numeroFase}:`, erro);
+            });
         }
 
         _atualizarCronograma(dt) {
             if (this.encerrada || window.jogoPausado || !this.eventosSpawn?.length) return;
 
             this.tempoCronograma += dt;
+            this._atualizarLinhaTempo();
             while (
                 this.zumbisSpawnados < this.eventosSpawn.length &&
                 this.eventosSpawn[this.zumbisSpawnados].tempo <= this.tempoCronograma
             ) {
                 const evento = this.eventosSpawn[this.zumbisSpawnados];
+                // A troca acontece no instante em que começa o primeiro spawn
+                // de cada terço/onda, sem temporizadores independentes.
+                this._tocarMusicaDoGrupo(evento.grupoMusical ?? 0);
                 let linhaIdx = Math.floor(Math.random() * TOTAL_LINHAS);
 
                 // O Doutorando ocupa três linhas: seu centro só pode ser 1, 2 ou 3.
@@ -999,8 +1087,7 @@
         _removerZumbi(zumbi, contouDerrota = false) {
             if (!zumbi || zumbi._removido) return;
 
-            // Impede remoção/contagem duplicada quando diferentes efeitos
-            // tentam finalizar o mesmo zumbi no mesmo ciclo.
+            // Impede remoção/contagem duplicada quando diferentes efeitos tentam finalizar o mesmo zumbi no mesmo ciclo.
             zumbi._removido = true;
             zumbi.vivo = false;
             zumbi.el?.remove();
@@ -1020,7 +1107,7 @@
             const dtBruto = Math.min(0.1, Math.max(0, (agora - this.ultimoFrame) / 1000));
             this.ultimoFrame = agora;
 
-            if (!this.encerrada && !window.jogoPausado) {
+            if (!this.encerrada && !window.jogoPausado && !this.contagemRegressivaAtiva) {
                 const dt = dtBruto * (this.velocidadeJogo || 1);
                 this._atualizarCronograma(dt);
                 this._atualizarQuedasCafe(dt);
@@ -1420,9 +1507,87 @@
 
     window.FaseController = FaseController;
 
-    const iniciarJogo = () => {
+    async function confirmarEntradaFaseFinal() {
+        const overlay = document.getElementById("confirmacaoFaseFinal");
+        const texto = document.getElementById("textoConfirmacaoFinal");
+        const form = document.getElementById("formConfirmacaoFinal");
+        const campo = document.getElementById("respostaConfirmacaoFinal");
+        const botao = form?.querySelector("button[type=submit]");
+        if (!overlay || !texto || !form || !campo || !botao) return false;
+
+        const perguntas = [
+            'Você tem certeza que deseja jogar a última fase?\nDigite "Sim" para prosseguir.',
+            "Certeza absoluta?",
+            "De verdade?"
+        ];
+        overlay.hidden = false;
+
+        const digitarTexto = (mensagem) => new Promise((resolve) => {
+            texto.textContent = "";
+            let indice = 0;
+            const escrever = () => {
+                if (indice < mensagem.length) {
+                    texto.textContent += mensagem.charAt(indice++);
+                    window.setTimeout(escrever, 28);
+                } else resolve();
+            };
+            escrever();
+        });
+
+        const aguardarResposta = () => new Promise((resolve) => {
+            campo.value = "";
+            campo.disabled = false;
+            botao.disabled = false;
+            campo.focus();
+            const finalizar = (valor) => {
+                form.removeEventListener("submit", aoEnviar);
+                document.removeEventListener("keydown", aoEsc);
+                campo.disabled = true;
+                botao.disabled = true;
+                resolve(valor);
+            };
+            const aoEnviar = (evento) => {
+                evento.preventDefault();
+                finalizar(campo.value.trim());
+            };
+            const aoEsc = (evento) => {
+                if (evento.key === "Escape") finalizar("__CANCELAR__");
+            };
+            form.addEventListener("submit", aoEnviar);
+            document.addEventListener("keydown", aoEsc);
+        });
+
+        for (const pergunta of perguntas) {
+            await digitarTexto(pergunta);
+            while (true) {
+                const resposta = await aguardarResposta();
+                const normalizada = resposta.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+                if (normalizada === "nao" || resposta === "__CANCELAR__") {
+                    overlay.hidden = true;
+                    window.location.assign("./Fases.html");
+                    return false;
+                }
+                if (normalizada === "sim") break;
+                texto.textContent += "\nResposta inválida. Digite Sim ou Nao.";
+            }
+        }
+
+        await digitarTexto("Iniciando...");
+        await new Promise(resolve => window.setTimeout(resolve, 900));
+        overlay.hidden = true;
+        return true;
+    }
+
+    const iniciarJogo = async () => {
         const palco = document.getElementById("palcoJogo");
         if (!palco) return;
+
+        // A confirmação aparece apenas ao acessar a fase 8 pelo ponto secreto.
+        if (obterNumeroFase() === 8) {
+            const confirmado = await confirmarEntradaFaseFinal();
+            if (!confirmado) return;
+        }
+
         const controller = new FaseController();
         window.faseController = controller;
         controller.iniciar();

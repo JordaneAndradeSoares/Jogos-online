@@ -39,7 +39,7 @@
             recargaGolpe: 17,
             atrasoImpacto: 5 / 12,
             profile: "../images/game/personagens/profiles/lucas-profile.png",
-            sprites: criarSpritesProfessor("lucas", "lucas"),
+            sprites: criarSpritesProfessor("lucas", "lucas", 24),
             spriteTiro: "../images/weapons/lucas.png"
         },
 

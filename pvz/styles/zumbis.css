@@ -58,3 +58,9 @@
 .zumbi-sprite.dano-flash .zumbi-img {
     filter: brightness(1.55) saturate(1.35);
 }
+
+/* Doutorando: tamanho visual de três linhas */
+.zumbi-sprite.zumbi-doutorando.zumbi-gigante {
+    width: 510px;
+    height: 534px;
+}
