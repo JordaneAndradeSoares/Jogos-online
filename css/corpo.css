@@ -21,10 +21,6 @@ body {
     var(--bg);
 }
 
-button {
-  font-family: inherit;
-}
-
 .menu {
   background: oklch(from var(--panel) l c h / .35);
   color: white;
@@ -50,7 +46,8 @@ button {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
 
-  & button {
+  & button,
+  & .codigo-item {
     min-block-size: 8.125rem;
     padding-block: 1.125em;
     padding-inline: .9375em;
@@ -67,6 +64,8 @@ button {
     place-content: center;
     place-items: center;
     gap: .625rem;
+    text-align: center;
+    user-select: none;
 
     &:hover {
       scale: 1.05;
@@ -80,6 +79,11 @@ button {
     &:active {
       scale: .97;
     }
+  }
+
+  & .codigo-item:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
   }
 }
 
@@ -125,7 +129,7 @@ button {
   border: none;
 }
 
-/* ---------- Telas enormes (1400px) ---------- */
+/* ---------- Large screens (1400px) ---------- */
 @media (width >= 87.5em) {
   .botoes-container {
     max-inline-size: 87.5rem;
@@ -151,7 +155,8 @@ button {
     grid-template-columns: 1fr;
     gap: .625rem;
 
-    & button {
+    & button,
+    & .codigo-item {
       min-block-size: 5.625rem;
       padding-block: .8571em;
       padding-inline: .7143em;
@@ -177,7 +182,7 @@ button {
   }
 }
 
-/* ---------- Mobile pequeno (400px) ---------- */
+/* ---------- Small mobile (400px) ---------- */
 @media (width <= 25em) {
   .menu {
     padding-block: 1em 1.5625em;
@@ -192,7 +197,8 @@ button {
   .botoes-container {
     gap: .5rem;
 
-    & button {
+    & button,
+    & .codigo-item {
       padding-block: .7692em;
       padding-inline: .6154em;
       font-size: .8125rem;
