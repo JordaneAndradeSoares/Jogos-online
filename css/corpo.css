@@ -51,7 +51,9 @@ body {
     gap: 20px;
 }
 
-.botoes-container button {
+/* Aparência dos itens, preservando o visual original dos botões */
+.botoes-container button,
+.botoes-container .codigo-item {
     width: 100%;
     min-height: 130px;
     padding: 18px 15px;
@@ -70,6 +72,7 @@ body {
     justify-content: center;
     text-align: center;
     gap: 10px;
+    user-select: none;
 }
 
 .nome-codigo {
@@ -89,7 +92,9 @@ body {
     text-decoration: underline;
 }
 
-.botoes-container button:hover {
+/* Efeito ao passar o mouse */
+.botoes-container button:hover,
+.botoes-container .codigo-item:hover {
     transform: scale(1.05);
     background: rgba(21, 101, 192, 0.92);
     border-color: #00e5ff;
@@ -98,8 +103,16 @@ body {
         0 0 20px rgba(0, 229, 255, 0.2);
 }
 
-.botoes-container button:active {
+/* Efeito ao pressionar */
+.botoes-container button:active,
+.botoes-container .codigo-item:active {
     transform: scale(0.97);
+}
+
+/* Foco para navegação pelo teclado */
+.botoes-container .codigo-item:focus-visible {
+    outline: 2px solid #00e5ff;
+    outline-offset: 4px;
 }
 
 #jogo-aberto {
@@ -162,7 +175,8 @@ body {
     }
 
     .botoes-container button,
-    .botoes-container button:first-child {
+    .botoes-container button:first-child,
+    .botoes-container .codigo-item {
         display: flex;
         flex-direction: column;
         width: 100%;
@@ -182,7 +196,8 @@ body {
         font-size: 0.8rem;
     }
 
-    .botoes-container button:hover {
+    .botoes-container button:hover,
+    .botoes-container .codigo-item:hover {
         transform: none;
     }
 
@@ -216,7 +231,8 @@ body {
         gap: 8px;
     }
 
-    .botoes-container button {
+    .botoes-container button,
+    .botoes-container .codigo-item {
         min-height: 90px;
         padding: 10px 8px;
         font-size: 13px;
@@ -245,18 +261,4 @@ body {
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 20px;
     }
-}
-
-.codigo-item {
-   cursor: pointer;
-   user-select: none;
-}
-
-.codigo-item:hover {
-    filter: brightness(1.15);
-}
-
-.codigo-item:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
 }
