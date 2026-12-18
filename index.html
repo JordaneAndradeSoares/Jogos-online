@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,8 +11,23 @@
 
     <link rel="stylesheet" href="css/rodape.css">
     <link rel="stylesheet" href="css/corpo.css">
-
     <link rel="stylesheet" href="js/index.css">
+
+    <style>
+        .codigo-item {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .codigo-item:hover {
+            filter: brightness(1.15);
+        }
+
+        .codigo-item:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 4px;
+        }
+    </style>
 </head>
 
 <body>
@@ -24,161 +40,161 @@
 
         <div class="botoes-container">
 
-            <button onclick="abrirJogo('card_game/index.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('card_game/index.html')">
                 <span class="nome-codigo">TCG</span>
                 <span class="descricao-codigo">
                     Pequeno jogo de cartas em estilo TCG.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('amogus/amogus.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('amogus/amogus.html')">
                 <span class="nome-codigo">Amogus</span>
                 <span class="descricao-codigo">
                     Jogo endless runner inspirado em Among Us e T-Rex Game.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('sapo/sapo.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('sapo/sapo.html')">
                 <span class="nome-codigo">Sapo</span>
                 <span class="descricao-codigo">
                     Loop de animação de um sapo.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/corrida3D.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/corrida3D.html')">
                 <span class="nome-codigo">Corrida 3D</span>
                 <span class="descricao-codigo">
                     Jogo endless runner com um carro em um ambiente tridimensional.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/nave.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/nave.html')">
                 <span class="nome-codigo">Nave Espacial</span>
                 <span class="descricao-codigo">
                     Controle uma nave espacial e enfrente asteroides.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/jogo_da_velha.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/jogo_da_velha.html')">
                 <span class="nome-codigo">Jogo da Velha</span>
                 <span class="descricao-codigo">
                     Jogo da Velha PvE.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/jogo_da_vida.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/jogo_da_vida.html')">
                 <span class="nome-codigo">Jogo da Vida</span>
                 <span class="descricao-codigo">
                     Simulação baseada nas regras do autômato celular de Conway.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/transformador.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/transformador.html')">
                 <span class="nome-codigo">Transformador de Imagens</span>
                 <span class="descricao-codigo">
                     Ferramenta para transformar uma imagem em outra.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/treinador.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/treinador.html')">
                 <span class="nome-codigo">Comparador de Imagens</span>
                 <span class="descricao-codigo">
                     Ferramenta para comparar imagens (retorna o quanto parecida elas são).
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/damas.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/damas.html')">
                 <span class="nome-codigo">Damas</span>
                 <span class="descricao-codigo">
                     Jogo de damas PvP (local).
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/chuva_verde.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/chuva_verde.html')">
                 <span class="nome-codigo">Chuva verde</span>
                 <span class="descricao-codigo">
                     Capture o quadrado verde que cai para obter pontos.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/queda.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/queda.html')">
                 <span class="nome-codigo">Queda</span>
                 <span class="descricao-codigo">
                     Pule para sobreviver a ser esmagado no topo da tela.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/portas_logicas.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/portas_logicas.html')">
                 <span class="nome-codigo">Portas Lógicas</span>
                 <span class="descricao-codigo">
                     Experimente e visualize o funcionamento de portas lógicas.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/movimento.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/movimento.html')">
                 <span class="nome-codigo">Censor de movimento</span>
                 <span class="descricao-codigo">
                     Uze o censor de movimento para detectar movimento (pode não funcionar em qualquer aparelho).
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/snake/snake.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/snake/snake.html')">
                 <span class="nome-codigo">Snake</span>
                 <span class="descricao-codigo">
                     Controle uma cobra, coma maçãs e evite tocar no próprio corpo. Você pode deixar o bot jogar por você.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/gerador_de_qrcode.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/gerador_de_qrcode.html')">
                 <span class="nome-codigo">Gerador de QR Code</span>
                 <span class="descricao-codigo">
                     Crie códigos QR a partir do que fornecer.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/labirintoQRCode.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/labirintoQRCode.html')">
                 <span class="nome-codigo">Labirinto QR Code</span>
                 <span class="descricao-codigo">
                     Navegue por um labirinto no formato do QR Code que criar com sua entrada.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('jogos_simples/girar.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('jogos_simples/girar.html')">
                 <span class="nome-codigo">Girar</span>
                 <span class="descricao-codigo">
                     Imagens, texto e links girando em 3D e 2D.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('vpet/index.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('vpet/index.html')">
                 <span class="nome-codigo">Virtual pet</span>
                 <span class="descricao-codigo">
                     Virtual pet online simples.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('pvz/menu.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('pvz/menu.html')">
                 <span class="nome-codigo">Professores VS Zumbiversitários</span>
                 <span class="descricao-codigo">
                     Jogo simples baseado em Plants vs Zombies.
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('othello/index.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('othello/index.html')">
                 <span class="nome-codigo">Othello (também conhecido como Reversi)</span>
                 <span class="descricao-codigo">
                     Adaptação dessa implementação:
                     <span class="fonte-link" onclick="event.stopPropagation(); window.open('https://github.com/fchavonet/full_stack-othello_game', '_blank', 'noopener,noreferrer')">fonte</span>
                 </span>
-            </button>
+            </div>
 
-            <button onclick="abrirJogo('xadrez_com_multiverso/index.html')">
+            <div class="codigo-item" role="button" tabindex="0" onclick="abrirJogo('xadrez_com_multiverso/index.html')">
                 <span class="nome-codigo">Xadrez com multiverso</span>
                 <span class="descricao-codigo">
                     Adaptação dessa implementação:
                     <span class="fonte-link" onclick="event.stopPropagation(); window.open('https://github.com/L0laapk3/multiverse-chess', '_blank', 'noopener,noreferrer')">fonte</span>
                 </span>
-            </button>
+            </div>
 
         </div>
 
@@ -280,6 +296,17 @@
 
         </section>
     </footer>
+
+    <script>
+        document.querySelectorAll('.codigo-item').forEach(item => {
+            item.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    item.click();
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
