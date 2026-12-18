@@ -11,13 +11,9 @@
 
     <link rel="stylesheet" href="css/rodape.css">
     <link rel="stylesheet" href="css/corpo.css">
-    <link rel="stylesheet" href="js/index.css">
-
 </head>
 
 <body>
-
-    <script src="js/index.js"></script>
 
     <div class="menu">
 
@@ -169,7 +165,13 @@
                 <span class="nome-codigo">Othello (também conhecido como Reversi)</span>
                 <span class="descricao-codigo">
                     Adaptação dessa implementação:
-                    <span class="fonte-link" onclick="event.stopPropagation(); window.open('https://github.com/fchavonet/full_stack-othello_game', '_blank', 'noopener,noreferrer')">fonte</span>
+                    <a class="fonte-link"
+                       href="https://github.com/fchavonet/full_stack-othello_game"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       onclick="event.stopPropagation()">
+                        fonte
+                    </a>
                 </span>
             </div>
 
@@ -177,7 +179,13 @@
                 <span class="nome-codigo">Xadrez com multiverso</span>
                 <span class="descricao-codigo">
                     Adaptação dessa implementação:
-                    <span class="fonte-link" onclick="event.stopPropagation(); window.open('https://github.com/L0laapk3/multiverse-chess', '_blank', 'noopener,noreferrer')">fonte</span>
+                    <a class="fonte-link"
+                       href="https://github.com/L0laapk3/multiverse-chess"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       onclick="event.stopPropagation()">
+                        fonte
+                    </a>
                 </span>
             </div>
 
@@ -194,6 +202,7 @@
     </div>
 
     <footer class="faixa-rodape">
+
         <section class="cta-card">
 
             <h3>Contatos</h3>
@@ -280,18 +289,10 @@
             </div>
 
         </section>
+
     </footer>
 
-    <script>
-        document.querySelectorAll('.codigo-item').forEach(item => {
-            item.addEventListener('keydown', event => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    item.click();
-                }
-            });
-        });
-    </script>
+    <script src="js/index.js"></script>
 
 </body>
 </html>
