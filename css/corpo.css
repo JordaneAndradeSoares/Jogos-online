@@ -246,3 +246,17 @@ body {
         gap: 20px;
     }
 }
+
+.codigo-item {
+   cursor: pointer;
+   user-select: none;
+}
+
+.codigo-item:hover {
+    filter: brightness(1.15);
+}
+
+.codigo-item:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
